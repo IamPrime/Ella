@@ -1,27 +1,39 @@
 # Reality Competition Analytics Platform
 
-This repository is a vertical-slice analytics application for reality competition data, built around a canonical, normalized, provenance-aware model.
+A browser dashboard for exploring *The Traitors* across its franchises. It shows where contestants come from, how they voted, and how each season played out. Every record carries the source it came from.
 
-## Project overview
+**Live demo:** [ella-vkjb.onrender.com](https://ella-vkjb.onrender.com)
 
-The app presents a browser-based dashboard for exploring:
+![Desktop view: contestant map for The Traitors Australia](docs/screenshots/ella-desktop.png)
 
-- contestant geography by country and season
-- city-level origin breakdowns
-- voting and elimination analytics
-- player timelines
-- social/voting network graphs
-- source-backed contestant profiles
+<p align="center">
+  <img src="docs/screenshots/ella-mobile.png" alt="Mobile view: filters and season statistics" width="300">
+</p>
 
-The product direction is defined in [reality_competition_analytics_platform.md](reality_competition_analytics_platform.md), and the application is designed as a foundation for franchise-agnostic expansion beyond The Traitors.
+[Watch the demo video](docs/screenshots/ella-demo.mp4) (MP4, 7 MB)
 
-## Features
+## What you can explore
 
-- Canonical normalized domain model covering franchises, seasons, people, locations, participations, votes, and source claims
-- Interactive D3-powered map, leaderboard, voting summary, and network graph
-- Country and season scoping with role and outcome filters
-- Contestant profile panel with provenance metadata
-- Express API for filtering and analytics queries
+- **Contestant map**: hometowns plotted per country or season, with click-through profiles
+- **City leaderboard**: which cities produce the most contestants, shown as a chart or a table
+- **Voting analytics**: round-table summary, voting accuracy, and the raw vote log
+- **More analytics**: player timelines and a voting network graph
+- **Filters**: country, season, role (Traitor or Faithful) and outcome (winner, banished, murdered, quit, removed and more)
+- **Contestant profiles**: role at each point in the game, exit episode, and the source claims behind each fact
+- **22 interface languages**: switch between English and the selected country's own language (for example Dutch, Hungarian, Greek, Hebrew, Hindi or Russian)
+
+Views that hold more than one chart or table are split into sub-tabs, so each one gets the full panel.
+
+## Data coverage and sourcing
+
+The dataset covers 35 franchises and 104 seasons, with about 2,000 contestants and 2,700 recorded votes. That includes the five English-language franchises, Celebrity and New Blood editions, the international editions, and Russia's unlicensed adaptation (*Мастер игры*).
+
+- **99 of 104 seasons are verified** against Wikipedia (English or the local-language page) and official broadcaster pages. Each season links to the exact Wikipedia revision used.
+- Winners are cross-checked against each season's page. Seasons that fail the check are rejected rather than guessed.
+- Roles reflect what a player was at the time of each vote, so recruited Traitors are counted as Faithful before they were recruited.
+- Exits are typed: banished, murdered, quit, removed or eliminated.
+- Hometowns are geocoded with OpenStreetMap Nominatim, and the results are cached in `data/geocode-cache.json`.
+- Five seasons (Wallonia S1–3, Israel S1, Ukraine S1) are not yet verified. They come from earlier research and are flagged as unverified in the dataset.
 
 ## Quick start
 
@@ -30,10 +42,40 @@ npm install
 npm start
 ```
 
-Then open the printed local URL, usually:
+The server listens on port 3000 by default. To use another port, set `PORT`:
 
-- [http://localhost:3000](Localhost)
-- or the next available port if 3000 is in use
+```bash
+PORT=3100 npm start
+```
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm start` | Runs the Express server and API |
+| `npm test` | Runs dataset, role, parser and translation tests (`node --test`) |
+| `npm run build:data` | Rebuilds `data/canonical-data.json` from the source files |
+
+### Refreshing the data
+
+```bash
+node fetch_votes.js          # English-language seasons: votes from Wikipedia voting tables
+node fetch_international.js  # International seasons: rosters from Wikipedia, with winner checks
+node geocode_locations.js    # Geocodes any new hometowns
+npm run build:data           # Rebuilds the canonical dataset
+npm test
+```
+
+Wikipedia responses are cached in `.cache/wikipedia`, which is gitignored.
+
+## Deployment
+
+The live site runs on Render and deploys from the `release` branch. Work lands on `master`, and `release` is fast-forwarded to match:
+
+```bash
+git push origin master
+git push origin master:release
+```
 
 ## Documentation
 
@@ -42,7 +84,7 @@ Then open the printed local URL, usually:
 - [Contributing Guide](./docs/contributing.md)
 - [Documentation Index](./docs/README.md)
 
-## Key API endpoints
+## API endpoints
 
 - `GET /api/countries`
 - `GET /api/franchises`
@@ -60,22 +102,30 @@ Then open the printed local URL, usually:
 
 ```text
 .
-├── public/                  # Frontend UI assets
-├── data/                    # Canonical dataset files
-├── docs/                    # User and contribution docs
-├── server.js                # Express API and dataset loading
-├── build_dataset.js         # Builds data/canonical-data.json (npm run build:data)
-├── geocode_locations.js     # Caches hometown coordinates (OpenStreetMap Nominatim)
-├── merge_new_editions.js    # International editions merge helper
-├── test/                    # Dataset integrity tests (npm test)
-├── package.json             # App metadata and scripts
-├── README.md                # Root project guide
-├── reality_competition_analytics_platform.md
-└── server.js
+├── server.js                    # Express API; reads data/canonical-data.json
+├── build_dataset.js             # Builds the canonical dataset (npm run build:data)
+├── fetch_votes.js               # Votes for English-language seasons from Wikipedia
+├── fetch_international.js       # Verified international rosters from Wikipedia
+├── geocode_locations.js         # Hometown coordinates (OpenStreetMap Nominatim)
+├── merge_new_editions.js        # One-off helper for adding raw edition research
+├── data/
+│   ├── canonical-data.json          # Built dataset served by the API
+│   ├── english-editions.js          # Verified English-language rosters
+│   ├── english-votes.json           # Collected round-table votes
+│   ├── international-sources.js     # Wikipedia sources and checks per international season
+│   ├── international-verified.json  # Output of fetch_international.js
+│   ├── international-editions.js    # Unverified editions (used only where no verified data exists)
+│   └── geocode-cache.json
+├── public/
+│   ├── index.html
+│   ├── app.js                   # D3 dashboard
+│   ├── i18n.js                  # Interface translations (22 languages)
+│   └── styles.css
+├── test/                        # node:test suites (npm test)
+└── docs/                        # Guides and screenshots
 ```
 
 ## Notes
 
-- This is a vertical-slice MVP for product validation and architecture exploration.
-- The data model is intentionally normalized so new franchises and seasons can be added without redesigning the app.
-- Provenance is considered a first-class concern, not a later feature.
+- The data model is normalized: franchises, seasons, people, locations, participations, votes and source claims. New franchises can be added without changing the app.
+- Provenance comes first. If a fact can't be traced to a source, it stays out of the verified set.
