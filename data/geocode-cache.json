@@ -1,0 +1,3278 @@
+{
+  "United Kingdom": {
+    "label": "United Kingdom",
+    "precision": "country",
+    "country": "United Kingdom",
+    "region": null,
+    "latitude": 54.7023545,
+    "longitude": -3.2765753,
+    "osm_display_name": "United Kingdom"
+  },
+  "New South Wales": {
+    "label": "New South Wales",
+    "precision": "region",
+    "country": "Australia",
+    "region": "New South Wales",
+    "latitude": -32.1629594,
+    "longitude": 147.0320469,
+    "osm_display_name": "New South Wales, Australia"
+  },
+  "Queensland": {
+    "label": "Queensland",
+    "precision": "region",
+    "country": "Australia",
+    "region": "Queensland",
+    "latitude": -22.1646782,
+    "longitude": 144.5844903,
+    "osm_display_name": "Queensland, Australia"
+  },
+  "Victoria": {
+    "label": "Victoria",
+    "precision": "region",
+    "country": "Australia",
+    "region": "Victoria",
+    "latitude": -36.5986096,
+    "longitude": 144.6780052,
+    "osm_display_name": "Victoria, Australia"
+  },
+  "South Australia": {
+    "label": "South Australia",
+    "precision": "region",
+    "country": "Australia",
+    "region": "South Australia",
+    "latitude": -30.5343665,
+    "longitude": 135.6301212,
+    "osm_display_name": "South Australia, Australia"
+  },
+  "Tasmania": {
+    "label": "Tasmania",
+    "precision": "region",
+    "country": "Australia",
+    "region": "Tasmania",
+    "latitude": -42.035067,
+    "longitude": 146.6366887,
+    "osm_display_name": "Tasmania, Australia"
+  },
+  "Western Australia": {
+    "label": "Western Australia",
+    "precision": "region",
+    "country": "Australia",
+    "region": "Western Australia",
+    "latitude": -25.2303005,
+    "longitude": 121.0187246,
+    "osm_display_name": "Western Australia, Australia"
+  },
+  "Australian Capital Territory": {
+    "label": "Australian Capital Territory",
+    "precision": "region",
+    "country": "Australia",
+    "region": null,
+    "latitude": -35.4883502,
+    "longitude": 149.0026942,
+    "osm_display_name": "Australian Capital Territory, Australia"
+  },
+  "Manchester, England": {
+    "label": "Manchester, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 53.4424618,
+    "longitude": -2.2324547,
+    "osm_display_name": "Manchester, Greater Manchester, England, United Kingdom"
+  },
+  "South Croydon, England": {
+    "label": "South Croydon, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 51.3629173,
+    "longitude": -0.0933556,
+    "osm_display_name": "South Croydon, Blunt Road, Waddon, London Borough of Croydon, Greater London, England, CR2 7PA, United Kingdom"
+  },
+  "Hull, England": {
+    "label": "Hull, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 53.7623863,
+    "longitude": -0.3301214,
+    "osm_display_name": "Kingston upon Hull, Hull and East Yorkshire, England, United Kingdom"
+  },
+  "Burgess Hill, England": {
+    "label": "Burgess Hill, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 50.9575365,
+    "longitude": -0.1332853,
+    "osm_display_name": "Burgess Hill, Mid Sussex, West Sussex, England, United Kingdom"
+  },
+  "Polruan, England": {
+    "label": "Polruan, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 50.3286019,
+    "longitude": -4.6345762,
+    "osm_display_name": "Polruan, Cornwall, England, PL23 1PJ, United Kingdom"
+  },
+  "Edinburgh, Scotland": {
+    "label": "Edinburgh, Scotland",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "Scotland",
+    "latitude": 55.9533456,
+    "longitude": -3.1883749,
+    "osm_display_name": "City of Edinburgh, Scotland, United Kingdom"
+  },
+  "Chesham, England": {
+    "label": "Chesham, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 51.7062914,
+    "longitude": -0.6123113,
+    "osm_display_name": "Chesham, Chesham and Villages Community Board, Lye Green, Buckinghamshire, England, United Kingdom"
+  },
+  "Melbourn, England": {
+    "label": "Melbourn, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 52.0817224,
+    "longitude": 0.0186616,
+    "osm_display_name": "Melbourn, South Cambridgeshire, Cambridgeshire, Cambridgeshire and Peterborough, England, United Kingdom"
+  },
+  "Cork, Ireland": {
+    "label": "Cork, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Munster",
+    "latitude": 51.8985136,
+    "longitude": -8.4726423,
+    "osm_display_name": "Cork, County Cork, Munster, Ireland"
+  },
+  "London, England": {
+    "label": "London, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 51.5074456,
+    "longitude": -0.1277653,
+    "osm_display_name": "Greater London, England, United Kingdom"
+  },
+  "Leeds, England": {
+    "label": "Leeds, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 53.7974185,
+    "longitude": -1.5437941,
+    "osm_display_name": "Leeds, West Yorkshire, England, LS1 6AL, United Kingdom"
+  },
+  "Bury St Edmunds, England": {
+    "label": "Bury St Edmunds, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 52.2460367,
+    "longitude": 0.7125173,
+    "osm_display_name": "Bury St Edmunds, West Suffolk, Suffolk, England, United Kingdom"
+  },
+  "Swansea, Wales": {
+    "label": "Swansea, Wales",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "Wales",
+    "latitude": 51.6195955,
+    "longitude": -3.9459248,
+    "osm_display_name": "Swansea, Wales, SA1 3BN, United Kingdom"
+  },
+  "Brussels, Belgium": {
+    "label": "Brussels, Belgium",
+    "precision": "city",
+    "country": "Belgium",
+    "region": "Brussels-Capital",
+    "latitude": 50.8467372,
+    "longitude": 4.352493,
+    "osm_display_name": "Brussels, Brussels-Capital, Belgium"
+  },
+  "Swanley, England": {
+    "label": "Swanley, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 51.397509,
+    "longitude": 0.1802263,
+    "osm_display_name": "Swanley, Sevenoaks, Kent, England, United Kingdom"
+  },
+  "Stevenage, England": {
+    "label": "Stevenage, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 51.9016663,
+    "longitude": -0.2027155,
+    "osm_display_name": "Stevenage, Hertfordshire, England, United Kingdom"
+  },
+  "Portsmouth, England": {
+    "label": "Portsmouth, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 50.800031,
+    "longitude": -1.0906023,
+    "osm_display_name": "Portsmouth, England, United Kingdom"
+  },
+  "Loughborough, England": {
+    "label": "Loughborough, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 52.7723859,
+    "longitude": -1.2077985,
+    "osm_display_name": "Loughborough, Charnwood, Leicestershire, England, LE11 5BJ, United Kingdom"
+  },
+  "Poulton-le-Fylde, England": {
+    "label": "Poulton-le-Fylde, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 53.8461465,
+    "longitude": -2.9904844,
+    "osm_display_name": "Poulton-le-Fylde, Borough of Wyre, Lancashire, England, FY6 7BL, United Kingdom"
+  },
+  "Kent, England": {
+    "label": "Kent, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 51.2474823,
+    "longitude": 0.7105077,
+    "osm_display_name": "Kent, England, United Kingdom"
+  },
+  "Glasgow, Scotland": {
+    "label": "Glasgow, Scotland",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "Scotland",
+    "latitude": 55.861155,
+    "longitude": -4.2501687,
+    "osm_display_name": "Glasgow, Glasgow City, Scotland, G2 1AL, United Kingdom"
+  },
+  "Hereford, England": {
+    "label": "Hereford, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 52.0553813,
+    "longitude": -2.7151735,
+    "osm_display_name": "Hereford, Herefordshire, England, United Kingdom"
+  },
+  "Luton, England": {
+    "label": "Luton, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 51.891073,
+    "longitude": -0.4230304,
+    "osm_display_name": "Borough of Luton, England, United Kingdom"
+  },
+  "Inverness, Scotland": {
+    "label": "Inverness, Scotland",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "Scotland",
+    "latitude": 57.4790124,
+    "longitude": -4.225739,
+    "osm_display_name": "Inverness, Highland, Scotland, IV1 1AN, United Kingdom"
+  },
+  "Birmingham, England": {
+    "label": "Birmingham, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 52.4948994,
+    "longitude": -1.8518439,
+    "osm_display_name": "Birmingham, West Midlands, England, United Kingdom"
+  },
+  "Lytham St Annes, England": {
+    "label": "Lytham St Annes, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 53.7485046,
+    "longitude": -2.9990745,
+    "osm_display_name": "Lytham St Annes, Borough of Fylde, Lancashire, England, FY8 4AR, United Kingdom"
+  },
+  "Worcester, England": {
+    "label": "Worcester, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 52.1965281,
+    "longitude": -2.2095608,
+    "osm_display_name": "Worcester, Worcestershire, England, United Kingdom"
+  },
+  "Bristol, England": {
+    "label": "Bristol, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 51.4430141,
+    "longitude": -2.5816622,
+    "osm_display_name": "Bristol, West of England, England, United Kingdom"
+  },
+  "Atherstone, England": {
+    "label": "Atherstone, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 52.5772439,
+    "longitude": -1.5433954,
+    "osm_display_name": "Atherstone, North Warwickshire, Warwickshire, England, CV9 1JN, United Kingdom"
+  },
+  "Talbot Green, Wales": {
+    "label": "Talbot Green, Wales",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "Wales",
+    "latitude": 51.5364126,
+    "longitude": -3.3867954,
+    "osm_display_name": "Talbot Green, Rhondda Cynon Taf, Wales, CF72 8AA, United Kingdom"
+  },
+  "Slough, England": {
+    "label": "Slough, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 51.5111014,
+    "longitude": -0.5940682,
+    "osm_display_name": "Slough, England, United Kingdom"
+  },
+  "Bridlington, England": {
+    "label": "Bridlington, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 54.082242,
+    "longitude": -0.1908647,
+    "osm_display_name": "Bridlington, East Riding of Yorkshire, Hull and East Yorkshire, England, United Kingdom"
+  },
+  "Reading, England": {
+    "label": "Reading, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 51.4564242,
+    "longitude": -0.9700664,
+    "osm_display_name": "Reading, England, United Kingdom"
+  },
+  "Bournemouth, England": {
+    "label": "Bournemouth, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 50.7201514,
+    "longitude": -1.8799118,
+    "osm_display_name": "Bournemouth, Bournemouth, Christchurch and Poole, England, BH2 6EG, United Kingdom"
+  },
+  "Cardiff, Wales": {
+    "label": "Cardiff, Wales",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "Wales",
+    "latitude": 51.4816546,
+    "longitude": -3.1791934,
+    "osm_display_name": "Cardiff, Wales, CF10 2AF, United Kingdom"
+  },
+  "Epping, England": {
+    "label": "Epping, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 51.6982689,
+    "longitude": 0.1102918,
+    "osm_display_name": "Epping, Ivy Chimneys, Epping Forest, Essex, England, United Kingdom"
+  },
+  "Cambridge, England": {
+    "label": "Cambridge, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 52.1975846,
+    "longitude": 0.1391537,
+    "osm_display_name": "Cambridge, Cambridgeshire, Cambridgeshire and Peterborough, England, United Kingdom"
+  },
+  "Leicester, England": {
+    "label": "Leicester, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 52.6362,
+    "longitude": -1.1331969,
+    "osm_display_name": "Leicester, City of Leicester, England, LE1 4FB, United Kingdom"
+  },
+  "Horsham, England": {
+    "label": "Horsham, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 51.0630273,
+    "longitude": -0.3295028,
+    "osm_display_name": "Horsham, West Sussex, England, RH12 1HQ, United Kingdom"
+  },
+  "Liverpool, England": {
+    "label": "Liverpool, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 53.3933411,
+    "longitude": -2.9166389,
+    "osm_display_name": "Liverpool, Liverpool City Region, England, United Kingdom"
+  },
+  "Hitchin, England": {
+    "label": "Hitchin, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 51.9486943,
+    "longitude": -0.2779124,
+    "osm_display_name": "Hitchin, North Hertfordshire, Hertfordshire, England, SG5 1HP, United Kingdom"
+  },
+  "Blessington, Ireland": {
+    "label": "Blessington, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Leinster",
+    "latitude": 53.1726046,
+    "longitude": -6.5330892,
+    "osm_display_name": "Blessington, County Wicklow, Leinster, Ireland"
+  },
+  "Whitby, England": {
+    "label": "Whitby, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 54.4866202,
+    "longitude": -0.6135859,
+    "osm_display_name": "Whitby, North Yorkshire, York and North Yorkshire, England, United Kingdom"
+  },
+  "Mawgan-in-Meneage, England": {
+    "label": "Mawgan-in-Meneage, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 50.0806989,
+    "longitude": -5.2031914,
+    "osm_display_name": "Mawgan-in-Meneage, Cornwall, England, United Kingdom"
+  },
+  "Ilkeston, England": {
+    "label": "Ilkeston, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 52.970845,
+    "longitude": -1.3091628,
+    "osm_display_name": "Ilkeston, Erewash, Derbyshire, East Midlands, England, United Kingdom"
+  },
+  "Southampton, England": {
+    "label": "Southampton, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 50.9025349,
+    "longitude": -1.404189,
+    "osm_display_name": "Southampton, England, United Kingdom"
+  },
+  "Peterborough, England": {
+    "label": "Peterborough, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 52.5725769,
+    "longitude": -0.2427336,
+    "osm_display_name": "Peterborough, Cambridgeshire, Cambridgeshire and Peterborough, England, PE1 1XH, United Kingdom"
+  },
+  "Basingstoke, England": {
+    "label": "Basingstoke, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 51.262826,
+    "longitude": -1.0861976,
+    "osm_display_name": "Basingstoke, Basingstoke and Deane, Hampshire, England, United Kingdom"
+  },
+  "Rye, England": {
+    "label": "Rye, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 50.9511871,
+    "longitude": 0.7327667,
+    "osm_display_name": "Rye, Playden, Rother, East Sussex, England, United Kingdom"
+  },
+  "Barrow-in-Furness, England": {
+    "label": "Barrow-in-Furness, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 54.1113351,
+    "longitude": -3.2289494,
+    "osm_display_name": "Barrow, Westmorland and Furness, England, United Kingdom"
+  },
+  "Holywell, Wales": {
+    "label": "Holywell, Wales",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "Wales",
+    "latitude": 53.2714061,
+    "longitude": -3.2212991,
+    "osm_display_name": "Holywell, Flintshire, Wales, CH8 7UR, United Kingdom"
+  },
+  "Doncaster, England": {
+    "label": "Doncaster, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 53.5227681,
+    "longitude": -1.1335312,
+    "osm_display_name": "Doncaster, South Yorkshire, England, United Kingdom"
+  },
+  "Hampshire, England": {
+    "label": "Hampshire, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 51.083333,
+    "longitude": -1.166667,
+    "osm_display_name": "Hampshire, England, United Kingdom"
+  },
+  "Preston, England": {
+    "label": "Preston, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 53.7593363,
+    "longitude": -2.6992717,
+    "osm_display_name": "Preston, Lancashire, England, PR1 2AR, United Kingdom"
+  },
+  "Brighton, England": {
+    "label": "Brighton, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 50.8214626,
+    "longitude": -0.1400561,
+    "osm_display_name": "Brighton, Brighton and Hove, England, BN1 1HJ, United Kingdom"
+  },
+  "Sheffield, England": {
+    "label": "Sheffield, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 53.3806626,
+    "longitude": -1.4702278,
+    "osm_display_name": "Sheffield, South Yorkshire, England, United Kingdom"
+  },
+  "Romford, England": {
+    "label": "Romford, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 51.5760462,
+    "longitude": 0.1822646,
+    "osm_display_name": "Romford, Greater London, England, RM1 1RX, United Kingdom"
+  },
+  "Yarm, England": {
+    "label": "Yarm, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 54.5091419,
+    "longitude": -1.3543412,
+    "osm_display_name": "Yarm, Stockton-on-Tees, Tees Valley, England, United Kingdom"
+  },
+  "Amsterdam, Netherlands": {
+    "label": "Amsterdam, Netherlands",
+    "precision": "city",
+    "country": "Netherlands",
+    "region": "North Holland",
+    "latitude": 52.3730796,
+    "longitude": 4.8924534,
+    "osm_display_name": "Amsterdam, North Holland, Netherlands"
+  },
+  "Weymouth, England": {
+    "label": "Weymouth, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 50.6096257,
+    "longitude": -2.4543424,
+    "osm_display_name": "Weymouth, Dorset, England, United Kingdom"
+  },
+  "Warwick, England": {
+    "label": "Warwick, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 52.2821379,
+    "longitude": -1.5905593,
+    "osm_display_name": "Warwick, Warwickshire, England, United Kingdom"
+  },
+  "Middlesbrough, England": {
+    "label": "Middlesbrough, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 54.5760419,
+    "longitude": -1.2344047,
+    "osm_display_name": "Middlesbrough, Tees Valley, England, United Kingdom"
+  },
+  "Hatfield Heath, England": {
+    "label": "Hatfield Heath, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 51.8126123,
+    "longitude": 0.2065971,
+    "osm_display_name": "Hatfield Heath, Uttlesford, Essex, England, CM22 7EA, United Kingdom"
+  },
+  "Newry, Northern Ireland": {
+    "label": "Newry, Northern Ireland",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "Northern Ireland",
+    "latitude": 54.1775283,
+    "longitude": -6.337506,
+    "osm_display_name": "Newry, County Down, Northern Ireland, BT34 1BT, United Kingdom"
+  },
+  "Los Angeles, California": {
+    "label": "Los Angeles, California",
+    "precision": "city",
+    "country": "United States",
+    "region": "California",
+    "latitude": 34.0536923,
+    "longitude": -118.2427676,
+    "osm_display_name": "Los Angeles, Los Angeles County, California, United States"
+  },
+  "North Hollywood, California": {
+    "label": "North Hollywood, California",
+    "precision": "city",
+    "country": "United States",
+    "region": "California",
+    "latitude": 34.1649502,
+    "longitude": -118.374752,
+    "osm_display_name": "North Hollywood Neighborhood Council District, Los Angeles, Los Angeles County, California, United States"
+  },
+  "Rye, New York": {
+    "label": "Rye, New York",
+    "precision": "city",
+    "country": "United States",
+    "region": "New York",
+    "latitude": 40.9821371,
+    "longitude": -73.6840902,
+    "osm_display_name": "City of Rye, Westchester County, New York, United States"
+  },
+  "Beverly Hills, California": {
+    "label": "Beverly Hills, California",
+    "precision": "city",
+    "country": "United States",
+    "region": "California",
+    "latitude": 34.0696501,
+    "longitude": -118.3963062,
+    "osm_display_name": "Beverly Hills, Los Angeles County, California, United States"
+  },
+  "Oneida, Kentucky": {
+    "label": "Oneida, Kentucky",
+    "precision": "city",
+    "country": "United States",
+    "region": "Kentucky",
+    "latitude": 37.2695348,
+    "longitude": -83.6490818,
+    "osm_display_name": "Oneida, Clay County, Kentucky, 40972, United States"
+  },
+  "Gainesville, Florida": {
+    "label": "Gainesville, Florida",
+    "precision": "city",
+    "country": "United States",
+    "region": "Florida",
+    "latitude": 29.6519684,
+    "longitude": -82.3249846,
+    "osm_display_name": "Gainesville, Alachua County, Florida, United States"
+  },
+  "New York City, New York": {
+    "label": "New York City, New York",
+    "precision": "city",
+    "country": "United States",
+    "region": "New York",
+    "latitude": 40.7127281,
+    "longitude": -74.0060152,
+    "osm_display_name": "New York, United States"
+  },
+  "Carlisle, Pennsylvania": {
+    "label": "Carlisle, Pennsylvania",
+    "precision": "city",
+    "country": "United States",
+    "region": "Pennsylvania",
+    "latitude": 40.201499,
+    "longitude": -77.1890783,
+    "osm_display_name": "Carlisle, Cumberland County, Pennsylvania, 17013, United States"
+  },
+  "Staten Island, New York": {
+    "label": "Staten Island, New York",
+    "precision": "city",
+    "country": "United States",
+    "region": "New York",
+    "latitude": 40.5834557,
+    "longitude": -74.1496048,
+    "osm_display_name": "Staten Island, Richmond County, New York, United States"
+  },
+  "Beaumont, Texas": {
+    "label": "Beaumont, Texas",
+    "precision": "city",
+    "country": "United States",
+    "region": "Texas",
+    "latitude": 30.0829344,
+    "longitude": -94.0984277,
+    "osm_display_name": "Beaumont, Jefferson County, Texas, United States"
+  },
+  "Birmingham, Alabama": {
+    "label": "Birmingham, Alabama",
+    "precision": "city",
+    "country": "United States",
+    "region": "Alabama",
+    "latitude": 33.5206824,
+    "longitude": -86.8024326,
+    "osm_display_name": "Birmingham, Jefferson County, Alabama, United States"
+  },
+  "Dunedin, Florida": {
+    "label": "Dunedin, Florida",
+    "precision": "city",
+    "country": "United States",
+    "region": "Florida",
+    "latitude": 28.0116627,
+    "longitude": -82.7893788,
+    "osm_display_name": "Dunedin, Pinellas County, Florida, 34698, United States"
+  },
+  "Fort Lauderdale, Florida": {
+    "label": "Fort Lauderdale, Florida",
+    "precision": "city",
+    "country": "United States",
+    "region": "Florida",
+    "latitude": 26.1223084,
+    "longitude": -80.1433786,
+    "osm_display_name": "Fort Lauderdale, Broward County, Florida, United States"
+  },
+  "Scottsdale, Arizona": {
+    "label": "Scottsdale, Arizona",
+    "precision": "city",
+    "country": "United States",
+    "region": "Arizona",
+    "latitude": 33.5967034,
+    "longitude": -111.8910185,
+    "osm_display_name": "Scottsdale, Maricopa County, Arizona, United States"
+  },
+  "Houston, Texas": {
+    "label": "Houston, Texas",
+    "precision": "city",
+    "country": "United States",
+    "region": "Texas",
+    "latitude": 29.7589382,
+    "longitude": -95.3676974,
+    "osm_display_name": "Houston, Harris County, Texas, United States"
+  },
+  "Reno, Nevada": {
+    "label": "Reno, Nevada",
+    "precision": "city",
+    "country": "United States",
+    "region": "Nevada",
+    "latitude": 39.5261788,
+    "longitude": -119.812658,
+    "osm_display_name": "Reno, Washoe County, Nevada, United States"
+  },
+  "Jersey City, New Jersey": {
+    "label": "Jersey City, New Jersey",
+    "precision": "city",
+    "country": "United States",
+    "region": "New Jersey",
+    "latitude": 40.7215682,
+    "longitude": -74.047455,
+    "osm_display_name": "Jersey City, Hudson County, New Jersey, United States"
+  },
+  "Fullerton, California": {
+    "label": "Fullerton, California",
+    "precision": "city",
+    "country": "United States",
+    "region": "California",
+    "latitude": 33.8708215,
+    "longitude": -117.929416,
+    "osm_display_name": "Fullerton, Orange County, California, United States"
+  },
+  "Miami, Florida": {
+    "label": "Miami, Florida",
+    "precision": "city",
+    "country": "United States",
+    "region": "Florida",
+    "latitude": 25.7741566,
+    "longitude": -80.1935973,
+    "osm_display_name": "Miami, Miami-Dade County, Florida, United States"
+  },
+  "Tuscaloosa, Alabama": {
+    "label": "Tuscaloosa, Alabama",
+    "precision": "city",
+    "country": "United States",
+    "region": "Alabama",
+    "latitude": 33.2095614,
+    "longitude": -87.5675258,
+    "osm_display_name": "Tuscaloosa, Tuscaloosa County, Alabama, United States"
+  },
+  "London, United Kingdom": {
+    "label": "London, United Kingdom",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 51.5074456,
+    "longitude": -0.1277653,
+    "osm_display_name": "Greater London, England, United Kingdom"
+  },
+  "Orange County, California": {
+    "label": "Orange County, California",
+    "precision": "city",
+    "country": "United States",
+    "region": "California",
+    "latitude": 33.750631,
+    "longitude": -117.8722311,
+    "osm_display_name": "Orange County, California, United States"
+  },
+  "Lakeville, Minnesota": {
+    "label": "Lakeville, Minnesota",
+    "precision": "city",
+    "country": "United States",
+    "region": "Minnesota",
+    "latitude": 44.650051,
+    "longitude": -93.2432791,
+    "osm_display_name": "Lakeville, Dakota County, Minnesota, 55044, United States"
+  },
+  "Dearborn, Michigan": {
+    "label": "Dearborn, Michigan",
+    "precision": "city",
+    "country": "United States",
+    "region": "Michigan",
+    "latitude": 42.3222599,
+    "longitude": -83.1763145,
+    "osm_display_name": "Dearborn, Wayne County, Michigan, United States"
+  },
+  "Cottage Grove, Minnesota": {
+    "label": "Cottage Grove, Minnesota",
+    "precision": "city",
+    "country": "United States",
+    "region": "Minnesota",
+    "latitude": 44.8277446,
+    "longitude": -92.9438218,
+    "osm_display_name": "Cottage Grove, Washington County, Minnesota, 55016, United States"
+  },
+  "Westlake Village, California": {
+    "label": "Westlake Village, California",
+    "precision": "city",
+    "country": "United States",
+    "region": "California",
+    "latitude": 34.1460234,
+    "longitude": -118.8061794,
+    "osm_display_name": "Westlake Village, Los Angeles County, California, United States"
+  },
+  "Atlanta, Georgia": {
+    "label": "Atlanta, Georgia",
+    "precision": "city",
+    "country": "United States",
+    "region": "Georgia",
+    "latitude": 33.7544657,
+    "longitude": -84.3898151,
+    "osm_display_name": "Atlanta, Fulton County, Georgia, United States"
+  },
+  "Fayetteville, North Carolina": {
+    "label": "Fayetteville, North Carolina",
+    "precision": "city",
+    "country": "United States",
+    "region": "North Carolina",
+    "latitude": 35.0525759,
+    "longitude": -78.878292,
+    "osm_display_name": "Fayetteville, Cumberland County, North Carolina, United States"
+  },
+  "New Orleans, Louisiana": {
+    "label": "New Orleans, Louisiana",
+    "precision": "city",
+    "country": "United States",
+    "region": "Louisiana",
+    "latitude": 29.9574657,
+    "longitude": -90.0629493,
+    "osm_display_name": "New Orleans, Orleans Parish, Louisiana, United States"
+  },
+  "Boston, Massachusetts": {
+    "label": "Boston, Massachusetts",
+    "precision": "city",
+    "country": "United States",
+    "region": "Massachusetts",
+    "latitude": 42.3588336,
+    "longitude": -71.0578303,
+    "osm_display_name": "Boston, Suffolk County, Massachusetts, United States"
+  },
+  "Dubai, United Arab Emirates": {
+    "label": "Dubai, United Arab Emirates",
+    "precision": "city",
+    "country": "United Arab Emirates",
+    "region": "Dubai Emirate",
+    "latitude": 25.2647227,
+    "longitude": 55.2924146,
+    "osm_display_name": "Dubai, Dubai Emirate, United Arab Emirates"
+  },
+  "Allendale, New Jersey": {
+    "label": "Allendale, New Jersey",
+    "precision": "city",
+    "country": "United States",
+    "region": "New Jersey",
+    "latitude": 41.0413199,
+    "longitude": -74.1291407,
+    "osm_display_name": "Allendale, Bergen County, New Jersey, 07401, United States"
+  },
+  "Foxborough, Massachusetts": {
+    "label": "Foxborough, Massachusetts",
+    "precision": "city",
+    "country": "United States",
+    "region": "Massachusetts",
+    "latitude": 42.0653768,
+    "longitude": -71.2478308,
+    "osm_display_name": "Foxborough, Norfolk County, Massachusetts, 02035, United States"
+  },
+  "Columbia, Maryland": {
+    "label": "Columbia, Maryland",
+    "precision": "city",
+    "country": "United States",
+    "region": "Maryland",
+    "latitude": 39.2156213,
+    "longitude": -76.8582049,
+    "osm_display_name": "Columbia, Howard County, Maryland, 21044, United States"
+  },
+  "Napa, California": {
+    "label": "Napa, California",
+    "precision": "city",
+    "country": "United States",
+    "region": "California",
+    "latitude": 38.4898675,
+    "longitude": -122.3218414,
+    "osm_display_name": "Napa County, California, United States"
+  },
+  "Leawood, Kansas": {
+    "label": "Leawood, Kansas",
+    "precision": "city",
+    "country": "United States",
+    "region": "Kansas",
+    "latitude": 38.966673,
+    "longitude": -94.6169012,
+    "osm_display_name": "Leawood, Johnson County, Kansas, United States"
+  },
+  "Providence, Rhode Island": {
+    "label": "Providence, Rhode Island",
+    "precision": "city",
+    "country": "United States",
+    "region": "Rhode Island",
+    "latitude": 41.8239891,
+    "longitude": -71.4128343,
+    "osm_display_name": "Providence, Providence County, Rhode Island, United States"
+  },
+  "Pensacola, Florida": {
+    "label": "Pensacola, Florida",
+    "precision": "city",
+    "country": "United States",
+    "region": "Florida",
+    "latitude": 30.421309,
+    "longitude": -87.2169149,
+    "osm_display_name": "Pensacola, Escambia County, Florida, United States"
+  },
+  "Hugo, Minnesota": {
+    "label": "Hugo, Minnesota",
+    "precision": "city",
+    "country": "United States",
+    "region": "Minnesota",
+    "latitude": 45.1598509,
+    "longitude": -92.9932865,
+    "osm_display_name": "Hugo, Washington County, Minnesota, United States"
+  },
+  "San Francisco, California": {
+    "label": "San Francisco, California",
+    "precision": "city",
+    "country": "United States",
+    "region": "California",
+    "latitude": 37.7879363,
+    "longitude": -122.4075201,
+    "osm_display_name": "San Francisco, California, United States"
+  },
+  "Tulsa, Oklahoma": {
+    "label": "Tulsa, Oklahoma",
+    "precision": "city",
+    "country": "United States",
+    "region": "Oklahoma",
+    "latitude": 36.1563122,
+    "longitude": -95.9927516,
+    "osm_display_name": "Tulsa, Oklahoma, United States"
+  },
+  "Edgewater, New Jersey": {
+    "label": "Edgewater, New Jersey",
+    "precision": "city",
+    "country": "United States",
+    "region": "New Jersey",
+    "latitude": 40.8270448,
+    "longitude": -73.975694,
+    "osm_display_name": "Edgewater, Bergen County, New Jersey, 07020, United States"
+  },
+  "Manhattan Beach, California": {
+    "label": "Manhattan Beach, California",
+    "precision": "city",
+    "country": "United States",
+    "region": "California",
+    "latitude": 33.8872777,
+    "longitude": -118.4104324,
+    "osm_display_name": "Manhattan Beach, Los Angeles County, California, 90266, United States"
+  },
+  "Uffculme, England": {
+    "label": "Uffculme, England",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 50.9063636,
+    "longitude": -3.326527,
+    "osm_display_name": "Uffculme, Mid Devon, Devon, Devon and Torbay, England, United Kingdom"
+  },
+  "Wake Forest, North Carolina": {
+    "label": "Wake Forest, North Carolina",
+    "precision": "city",
+    "country": "United States",
+    "region": "North Carolina",
+    "latitude": 35.9775697,
+    "longitude": -78.5098471,
+    "osm_display_name": "Wake Forest, Wake County, North Carolina, United States"
+  },
+  "Orlando, Florida": {
+    "label": "Orlando, Florida",
+    "precision": "city",
+    "country": "United States",
+    "region": "Florida",
+    "latitude": 28.5421218,
+    "longitude": -81.379045,
+    "osm_display_name": "Orlando, Orange County, Florida, United States"
+  },
+  "Detroit, Michigan": {
+    "label": "Detroit, Michigan",
+    "precision": "city",
+    "country": "United States",
+    "region": "Michigan",
+    "latitude": 42.3315509,
+    "longitude": -83.0466403,
+    "osm_display_name": "Detroit, Wayne County, Michigan, United States"
+  },
+  "New York, New York": {
+    "label": "New York, New York",
+    "precision": "city",
+    "country": "United States",
+    "region": "New York",
+    "latitude": 40.7127281,
+    "longitude": -74.0060152,
+    "osm_display_name": "New York, United States"
+  },
+  "Portland, Oregon": {
+    "label": "Portland, Oregon",
+    "precision": "city",
+    "country": "United States",
+    "region": "Oregon",
+    "latitude": 45.5202471,
+    "longitude": -122.674194,
+    "osm_display_name": "Portland, Multnomah County, Oregon, United States"
+  },
+  "San Juan, Puerto Rico": {
+    "label": "San Juan, Puerto Rico",
+    "precision": "city",
+    "country": "United States",
+    "region": "Puerto Rico",
+    "latitude": 18.384239,
+    "longitude": -66.05344,
+    "osm_display_name": "San Juan, Puerto Rico, United States"
+  },
+  "Sherman Oaks, California": {
+    "label": "Sherman Oaks, California",
+    "precision": "city",
+    "country": "United States",
+    "region": "California",
+    "latitude": 34.1508718,
+    "longitude": -118.448986,
+    "osm_display_name": "Sherman Oaks Neighborhood Council District, Los Angeles, Los Angeles County, California, United States"
+  },
+  "Washington, District of Columbia": {
+    "label": "Washington, District of Columbia",
+    "precision": "city",
+    "country": "United States",
+    "region": "District of Columbia",
+    "latitude": 38.8950982,
+    "longitude": -77.0363849,
+    "osm_display_name": "Washington, District of Columbia, United States"
+  },
+  "Austin, Texas": {
+    "label": "Austin, Texas",
+    "precision": "city",
+    "country": "United States",
+    "region": "Texas",
+    "latitude": 30.2649261,
+    "longitude": -97.7474086,
+    "osm_display_name": "Austin, Travis County, Texas, United States"
+  },
+  "Greenville, Delaware": {
+    "label": "Greenville, Delaware",
+    "precision": "city",
+    "country": "United States",
+    "region": "Delaware",
+    "latitude": 39.7790012,
+    "longitude": -75.5982599,
+    "osm_display_name": "Greenville, New Castle County, Delaware, 19710, United States"
+  },
+  "Longford, Ireland": {
+    "label": "Longford, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Leinster",
+    "latitude": 53.7298787,
+    "longitude": -7.7885399,
+    "osm_display_name": "Longford, County Longford, Leinster, Ireland"
+  },
+  "Florence, Alabama": {
+    "label": "Florence, Alabama",
+    "precision": "city",
+    "country": "United States",
+    "region": "Alabama",
+    "latitude": 34.79981,
+    "longitude": -87.677251,
+    "osm_display_name": "Florence, Lauderdale County, Alabama, United States"
+  },
+  "San Diego, California": {
+    "label": "San Diego, California",
+    "precision": "city",
+    "country": "United States",
+    "region": "California",
+    "latitude": 32.7157062,
+    "longitude": -117.1638284,
+    "osm_display_name": "San Diego, San Diego County, California, United States"
+  },
+  "Wesley Chapel, Florida": {
+    "label": "Wesley Chapel, Florida",
+    "precision": "city",
+    "country": "United States",
+    "region": "Florida",
+    "latitude": 28.1866014,
+    "longitude": -82.366121,
+    "osm_display_name": "Wesley Chapel, Pasco County, Florida, United States"
+  },
+  "Gatlinburg, Tennessee": {
+    "label": "Gatlinburg, Tennessee",
+    "precision": "city",
+    "country": "United States",
+    "region": "Tennessee",
+    "latitude": 35.714259,
+    "longitude": -83.5101638,
+    "osm_display_name": "Gatlinburg, Sevier County, East Tennessee, Tennessee, United States"
+  },
+  "Indianapolis, Indiana": {
+    "label": "Indianapolis, Indiana",
+    "precision": "city",
+    "country": "United States",
+    "region": "Indiana",
+    "latitude": 39.7683331,
+    "longitude": -86.1583502,
+    "osm_display_name": "Indianapolis, Center Township, Marion County, Indiana, United States"
+  },
+  "Phillipsburg, New Jersey": {
+    "label": "Phillipsburg, New Jersey",
+    "precision": "city",
+    "country": "United States",
+    "region": "New Jersey",
+    "latitude": 40.6915611,
+    "longitude": -75.1952543,
+    "osm_display_name": "Phillipsburg, Warren County, New Jersey, 08865, United States"
+  },
+  "Saint Paul, Minnesota": {
+    "label": "Saint Paul, Minnesota",
+    "precision": "city",
+    "country": "United States",
+    "region": "Minnesota",
+    "latitude": 44.9497487,
+    "longitude": -93.0931028,
+    "osm_display_name": "Saint Paul, Ramsey County, Minnesota, United States"
+  },
+  "Midland, Michigan": {
+    "label": "Midland, Michigan",
+    "precision": "city",
+    "country": "United States",
+    "region": "Michigan",
+    "latitude": 43.6155825,
+    "longitude": -84.2472117,
+    "osm_display_name": "Midland, Midland County, Michigan, United States"
+  },
+  "Wantagh, New York": {
+    "label": "Wantagh, New York",
+    "precision": "city",
+    "country": "United States",
+    "region": "New York",
+    "latitude": 40.6837121,
+    "longitude": -73.5101258,
+    "osm_display_name": "Wantagh, Town of Hempstead, Nassau County, New York, 11793, United States"
+  },
+  "Granbury, Texas": {
+    "label": "Granbury, Texas",
+    "precision": "city",
+    "country": "United States",
+    "region": "Texas",
+    "latitude": 32.4426759,
+    "longitude": -97.7870525,
+    "osm_display_name": "Granbury, Hood County, Texas, 76048, United States"
+  },
+  "Oklahoma City, Oklahoma": {
+    "label": "Oklahoma City, Oklahoma",
+    "precision": "city",
+    "country": "United States",
+    "region": "Oklahoma",
+    "latitude": 35.4729886,
+    "longitude": -97.5170536,
+    "osm_display_name": "Oklahoma City, Oklahoma County, Oklahoma, United States"
+  },
+  "Charleston, South Carolina": {
+    "label": "Charleston, South Carolina",
+    "precision": "city",
+    "country": "United States",
+    "region": "South Carolina",
+    "latitude": 32.8210095,
+    "longitude": -79.9561147,
+    "osm_display_name": "Charleston, Charleston County, South Carolina, United States"
+  },
+  "Hattiesburg, Mississippi": {
+    "label": "Hattiesburg, Mississippi",
+    "precision": "city",
+    "country": "United States",
+    "region": "Mississippi",
+    "latitude": 31.3271189,
+    "longitude": -89.2903392,
+    "osm_display_name": "Hattiesburg, Forrest County, Mississippi, United States"
+  },
+  "Jacksonville, Florida": {
+    "label": "Jacksonville, Florida",
+    "precision": "city",
+    "country": "United States",
+    "region": "Florida",
+    "latitude": 30.3262247,
+    "longitude": -81.6579179,
+    "osm_display_name": "Jacksonville, Duval County, Florida, United States"
+  },
+  "Mangham, Louisiana": {
+    "label": "Mangham, Louisiana",
+    "precision": "city",
+    "country": "United States",
+    "region": "Louisiana",
+    "latitude": 32.3088688,
+    "longitude": -91.7759643,
+    "osm_display_name": "Mangham, Richland Parish, Louisiana, United States"
+  },
+  "Ligonier, Pennsylvania": {
+    "label": "Ligonier, Pennsylvania",
+    "precision": "city",
+    "country": "United States",
+    "region": "Pennsylvania",
+    "latitude": 40.2430966,
+    "longitude": -79.2376363,
+    "osm_display_name": "Ligonier, Westmoreland County, Pennsylvania, United States"
+  },
+  "Sydney, New South Wales": {
+    "label": "Sydney, New South Wales",
+    "precision": "city",
+    "country": "Australia",
+    "region": "New South Wales",
+    "latitude": -33.8698439,
+    "longitude": 151.2082848,
+    "osm_display_name": "Sydney, New South Wales, Australia"
+  },
+  "Adelaide, South Australia": {
+    "label": "Adelaide, South Australia",
+    "precision": "city",
+    "country": "Australia",
+    "region": "South Australia",
+    "latitude": -34.9281805,
+    "longitude": 138.5999312,
+    "osm_display_name": "Adelaide, South Australia, Australia"
+  },
+  "Bicheno, Tasmania": {
+    "label": "Bicheno, Tasmania",
+    "precision": "city",
+    "country": "Australia",
+    "region": "Tasmania",
+    "latitude": -41.8748974,
+    "longitude": 148.3038105,
+    "osm_display_name": "Bicheno, Tasmania, Australia"
+  },
+  "Melbourne, Victoria": {
+    "label": "Melbourne, Victoria",
+    "precision": "city",
+    "country": "Australia",
+    "region": "Victoria",
+    "latitude": -37.8142454,
+    "longitude": 144.9631732,
+    "osm_display_name": "Melbourne, Victoria, Australia"
+  },
+  "Sunshine Coast, Queensland": {
+    "label": "Sunshine Coast, Queensland",
+    "precision": "city",
+    "country": "Australia",
+    "region": "Queensland",
+    "latitude": -26.6544338,
+    "longitude": 153.0933668,
+    "osm_display_name": "Sunshine Coast, Queensland, 4558, Australia"
+  },
+  "Brisbane, Queensland": {
+    "label": "Brisbane, Queensland",
+    "precision": "city",
+    "country": "Australia",
+    "region": "Queensland",
+    "latitude": -27.4689623,
+    "longitude": 153.0235009,
+    "osm_display_name": "Brisbane, Queensland, Australia"
+  },
+  "Christchurch": {
+    "label": "Christchurch",
+    "precision": "city",
+    "country": "New Zealand",
+    "region": "Canterbury",
+    "latitude": -43.530955,
+    "longitude": 172.6364343,
+    "osm_display_name": "Christchurch, Christchurch City, Canterbury, New Zealand"
+  },
+  "Auckland": {
+    "label": "Auckland",
+    "precision": "city",
+    "country": "New Zealand",
+    "region": "Auckland",
+    "latitude": -36.852095,
+    "longitude": 174.7631803,
+    "osm_display_name": "Auckland, Waitematā, Auckland, 1010, New Zealand"
+  },
+  "Te Atatū Peninsula": {
+    "label": "Te Atatū Peninsula",
+    "precision": "city",
+    "country": "New Zealand",
+    "region": "Auckland",
+    "latitude": -36.8411219,
+    "longitude": 174.6518628,
+    "osm_display_name": "Te Atatū Peninsula, Henderson-Massey, Auckland, 1530, New Zealand"
+  },
+  "Dunedin": {
+    "label": "Dunedin",
+    "precision": "city",
+    "country": "New Zealand",
+    "region": "Otago",
+    "latitude": -45.8740984,
+    "longitude": 170.5035755,
+    "osm_display_name": "Dunedin, Dunedin City, Otago, 9054, New Zealand"
+  },
+  "Hamilton": {
+    "label": "Hamilton",
+    "precision": "city",
+    "country": "New Zealand",
+    "region": "Waikato",
+    "latitude": -37.7878809,
+    "longitude": 175.281788,
+    "osm_display_name": "Hamilton City, Waikato, New Zealand"
+  },
+  "Invercargill": {
+    "label": "Invercargill",
+    "precision": "city",
+    "country": "New Zealand",
+    "region": "Southland",
+    "latitude": -46.4118465,
+    "longitude": 168.3470632,
+    "osm_display_name": "Invercargill City, Southland, New Zealand"
+  },
+  "Tauranga": {
+    "label": "Tauranga",
+    "precision": "city",
+    "country": "New Zealand",
+    "region": "Bay of Plenty",
+    "latitude": -37.6829866,
+    "longitude": 176.1680617,
+    "osm_display_name": "Tauranga, Tauranga City, Bay of Plenty, 3110, New Zealand"
+  },
+  "Cromwell": {
+    "label": "Cromwell",
+    "precision": "city",
+    "country": "New Zealand",
+    "region": "Otago",
+    "latitude": -45.0371308,
+    "longitude": 169.1972881,
+    "osm_display_name": "Cromwell, Central Otago District, Otago, New Zealand"
+  },
+  "Sydney, Australia": {
+    "label": "Sydney, Australia",
+    "precision": "city",
+    "country": "Australia",
+    "region": "New South Wales",
+    "latitude": -33.8698439,
+    "longitude": 151.2082848,
+    "osm_display_name": "Sydney, New South Wales, Australia"
+  },
+  "Melbourne, Australia": {
+    "label": "Melbourne, Australia",
+    "precision": "city",
+    "country": "Australia",
+    "region": "Victoria",
+    "latitude": -37.8142454,
+    "longitude": 144.9631732,
+    "osm_display_name": "Melbourne, Victoria, Australia"
+  },
+  "Brisbane, Australia": {
+    "label": "Brisbane, Australia",
+    "precision": "city",
+    "country": "Australia",
+    "region": "Queensland",
+    "latitude": -27.4689623,
+    "longitude": 153.0235009,
+    "osm_display_name": "Brisbane, Queensland, Australia"
+  },
+  "Te Puke": {
+    "label": "Te Puke",
+    "precision": "city",
+    "country": "New Zealand",
+    "region": "Bay of Plenty",
+    "latitude": -37.7853294,
+    "longitude": 176.3270238,
+    "osm_display_name": "Te Puke, Western Bay of Plenty District, Bay of Plenty, 3182, New Zealand"
+  },
+  "Wellington": {
+    "label": "Wellington",
+    "precision": "city",
+    "country": "New Zealand",
+    "region": "Wellington",
+    "latitude": -41.2887953,
+    "longitude": 174.7772114,
+    "osm_display_name": "Wellington, Wellington City, Wellington, 6011, New Zealand"
+  },
+  "Nelson": {
+    "label": "Nelson",
+    "precision": "city",
+    "country": "New Zealand",
+    "region": "Nelson",
+    "latitude": -41.2710849,
+    "longitude": 173.2836756,
+    "osm_display_name": "Nelson, New Zealand"
+  },
+  "Täby, Sweden": {
+    "label": "Täby, Sweden",
+    "precision": "city",
+    "country": "Sweden",
+    "region": "Stockholm County",
+    "latitude": 59.4670482,
+    "longitude": 18.0658494,
+    "osm_display_name": "Täby kommun, Stockholm County, Sweden"
+  },
+  "Queenstown": {
+    "label": "Queenstown",
+    "precision": "city",
+    "country": "New Zealand",
+    "region": "Otago",
+    "latitude": -45.0321923,
+    "longitude": 168.661,
+    "osm_display_name": "Queenstown, Queenstown-Lakes District, Otago, 9348, New Zealand"
+  },
+  "Motueka": {
+    "label": "Motueka",
+    "precision": "city",
+    "country": "New Zealand",
+    "region": "Tasman",
+    "latitude": -41.112493,
+    "longitude": 173.0094875,
+    "osm_display_name": "Motueka, Tasman District, Tasman, 7120, New Zealand"
+  },
+  "Tokoroa": {
+    "label": "Tokoroa",
+    "precision": "city",
+    "country": "New Zealand",
+    "region": "Waikato",
+    "latitude": -38.2169362,
+    "longitude": 175.8705389,
+    "osm_display_name": "Tokoroa, South Waikato District, Waikato, 3444, New Zealand"
+  },
+  "Toronto, Ontario": {
+    "label": "Toronto, Ontario",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Ontario",
+    "latitude": 43.6534817,
+    "longitude": -79.3839347,
+    "osm_display_name": "Toronto, Ontario, Canada"
+  },
+  "Thunder Bay, Ontario": {
+    "label": "Thunder Bay, Ontario",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Ontario",
+    "latitude": 48.406414,
+    "longitude": -89.259796,
+    "osm_display_name": "Thunder Bay, Thunder Bay District, Northwestern Ontario, Ontario, Canada"
+  },
+  "Newmarket, Ontario": {
+    "label": "Newmarket, Ontario",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Ontario",
+    "latitude": 44.056258,
+    "longitude": -79.461708,
+    "osm_display_name": "Newmarket, York Region, Ontario, Canada"
+  },
+  "St. John's, Newfoundland and Labrador": {
+    "label": "St. John's, Newfoundland and Labrador",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Newfoundland and Labrador",
+    "latitude": 47.5646794,
+    "longitude": -52.7066964,
+    "osm_display_name": "St. John's, Newfoundland, Newfoundland and Labrador, Canada"
+  },
+  "Calgary, Alberta": {
+    "label": "Calgary, Alberta",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Alberta",
+    "latitude": 51.0456064,
+    "longitude": -114.057541,
+    "osm_display_name": "Calgary, Alberta, Canada"
+  },
+  "Burlington, Ontario": {
+    "label": "Burlington, Ontario",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Ontario",
+    "latitude": 43.3248924,
+    "longitude": -79.7966835,
+    "osm_display_name": "Burlington, Halton Region, Ontario, Canada"
+  },
+  "Saskatoon, Saskatchewan": {
+    "label": "Saskatoon, Saskatchewan",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Saskatchewan",
+    "latitude": 52.131802,
+    "longitude": -106.660767,
+    "osm_display_name": "Saskatoon, Saskatchewan, Canada"
+  },
+  "Hamilton, Ontario": {
+    "label": "Hamilton, Ontario",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Ontario",
+    "latitude": 43.2560802,
+    "longitude": -79.8728583,
+    "osm_display_name": "Hamilton, Ontario, Canada"
+  },
+  "Courtenay, British Columbia": {
+    "label": "Courtenay, British Columbia",
+    "precision": "city",
+    "country": "Canada",
+    "region": "British Columbia",
+    "latitude": 49.6894061,
+    "longitude": -124.9954959,
+    "osm_display_name": "Courtenay, Comox Valley Regional District, British Columbia, Canada"
+  },
+  "London, Ontario": {
+    "label": "London, Ontario",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Ontario",
+    "latitude": 42.9836747,
+    "longitude": -81.2496068,
+    "osm_display_name": "London, Southwestern Ontario, Ontario, Canada"
+  },
+  "Edmonton, Alberta": {
+    "label": "Edmonton, Alberta",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Alberta",
+    "latitude": 53.5462055,
+    "longitude": -113.491241,
+    "osm_display_name": "Edmonton, Alberta, Canada"
+  },
+  "Victoria, British Columbia": {
+    "label": "Victoria, British Columbia",
+    "precision": "city",
+    "country": "Canada",
+    "region": "British Columbia",
+    "latitude": 48.4283182,
+    "longitude": -123.364953,
+    "osm_display_name": "Victoria, Capital Regional District, British Columbia, Canada"
+  },
+  "Bala, Ontario": {
+    "label": "Bala, Ontario",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Ontario",
+    "latitude": 45.0176521,
+    "longitude": -79.6169784,
+    "osm_display_name": "Bala, Muskoka Lakes Township, District Municipality of Muskoka, Muskoka District, Central Ontario, Ontario, P0C 1A0, Canada"
+  },
+  "Halifax, Nova Scotia": {
+    "label": "Halifax, Nova Scotia",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Nova Scotia",
+    "latitude": 44.648618,
+    "longitude": -63.5859487,
+    "osm_display_name": "Halifax, Halifax Regional Municipality, Halifax County, Nova Scotia, Canada"
+  },
+  "Abbotsford, British Columbia": {
+    "label": "Abbotsford, British Columbia",
+    "precision": "city",
+    "country": "Canada",
+    "region": "British Columbia",
+    "latitude": 49.0521162,
+    "longitude": -122.329479,
+    "osm_display_name": "Abbotsford, Fraser Valley Regional District, British Columbia, Canada"
+  },
+  "Mississauga, Ontario": {
+    "label": "Mississauga, Ontario",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Ontario",
+    "latitude": 43.5884727,
+    "longitude": -79.643658,
+    "osm_display_name": "Mississauga, Peel Region, Ontario, Canada"
+  },
+  "Rosedale, British Columbia": {
+    "label": "Rosedale, British Columbia",
+    "precision": "city",
+    "country": "Canada",
+    "region": "British Columbia",
+    "latitude": 49.1830783,
+    "longitude": -121.8060222,
+    "osm_display_name": "Rosedale, Chilliwack, Kent, Fraser Valley Regional District, British Columbia, V2P 6H4, Canada"
+  },
+  "Montreal, Quebec": {
+    "label": "Montreal, Quebec",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Quebec",
+    "latitude": 45.5031824,
+    "longitude": -73.5698065,
+    "osm_display_name": "Montreal, Urban agglomeration of Montreal, Montreal (administrative region), Quebec, Canada"
+  },
+  "Langley, British Columbia": {
+    "label": "Langley, British Columbia",
+    "precision": "city",
+    "country": "Canada",
+    "region": "British Columbia",
+    "latitude": 49.1039289,
+    "longitude": -122.657047,
+    "osm_display_name": "Langley, Metro Vancouver Regional District, British Columbia, Canada"
+  },
+  "Bayswater, Nova Scotia": {
+    "label": "Bayswater, Nova Scotia",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Nova Scotia",
+    "latitude": 44.4991993,
+    "longitude": -64.0684894,
+    "osm_display_name": "Bayswater, Chester District Municipality, Lunenburg County, Nova Scotia, B0J 1T0, Canada"
+  },
+  "Windsor, Ontario": {
+    "label": "Windsor, Ontario",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Ontario",
+    "latitude": 42.2858536,
+    "longitude": -82.9780695,
+    "osm_display_name": "Windsor, Southwestern Ontario, Ontario, Canada"
+  },
+  "Tampa, Florida": {
+    "label": "Tampa, Florida",
+    "precision": "city",
+    "country": "United States",
+    "region": "Florida",
+    "latitude": 27.9495104,
+    "longitude": -82.4577068,
+    "osm_display_name": "Tampa, Hillsborough County, Florida, United States"
+  },
+  "Surrey, British Columbia": {
+    "label": "Surrey, British Columbia",
+    "precision": "city",
+    "country": "Canada",
+    "region": "British Columbia",
+    "latitude": 49.1913033,
+    "longitude": -122.849143,
+    "osm_display_name": "Surrey, Metro Vancouver Regional District, British Columbia, Canada"
+  },
+  "Ottawa, Ontario": {
+    "label": "Ottawa, Ontario",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Ontario",
+    "latitude": 45.4208777,
+    "longitude": -75.6901106,
+    "osm_display_name": "Ottawa, Eastern Ontario, Ontario, Canada"
+  },
+  "Lethbridge, Alberta": {
+    "label": "Lethbridge, Alberta",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Alberta",
+    "latitude": 49.6945782,
+    "longitude": -112.8331033,
+    "osm_display_name": "Lethbridge, Alberta, Canada"
+  },
+  "Brooklyn, New York": {
+    "label": "Brooklyn, New York",
+    "precision": "city",
+    "country": "United States",
+    "region": "New York",
+    "latitude": 40.6526006,
+    "longitude": -73.9497211,
+    "osm_display_name": "Brooklyn, Kings County, New York, United States"
+  },
+  "Paris, France": {
+    "label": "Paris, France",
+    "precision": "city",
+    "country": "France",
+    "region": "Ile-de-France",
+    "latitude": 48.8534951,
+    "longitude": 2.3483915,
+    "osm_display_name": "Paris, Ile-de-France, Metropolitan France, France"
+  },
+  "Fort McMurray, Alberta": {
+    "label": "Fort McMurray, Alberta",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Alberta",
+    "latitude": 56.7291997,
+    "longitude": -111.3885221,
+    "osm_display_name": "Fort McMurray, Wood Buffalo, Alberta, Canada"
+  },
+  "Vancouver, British Columbia": {
+    "label": "Vancouver, British Columbia",
+    "precision": "city",
+    "country": "Canada",
+    "region": "British Columbia",
+    "latitude": 49.2608724,
+    "longitude": -123.113952,
+    "osm_display_name": "Vancouver, Metro Vancouver Regional District, British Columbia, Canada"
+  },
+  "Whitby, Ontario": {
+    "label": "Whitby, Ontario",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Ontario",
+    "latitude": 43.87982,
+    "longitude": -78.9421751,
+    "osm_display_name": "Whitby, Durham Region, Ontario, Canada"
+  },
+  "Witless Bay, Newfoundland and Labrador": {
+    "label": "Witless Bay, Newfoundland and Labrador",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Newfoundland and Labrador",
+    "latitude": 47.2721903,
+    "longitude": -52.8296357,
+    "osm_display_name": "Witless Bay, Newfoundland, Newfoundland and Labrador, A0A 4K0, Canada"
+  },
+  "Winnipeg, Manitoba": {
+    "label": "Winnipeg, Manitoba",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Manitoba",
+    "latitude": 49.8955367,
+    "longitude": -97.1384584,
+    "osm_display_name": "Winnipeg, Manitoba, Canada"
+  },
+  "Guelph, Ontario": {
+    "label": "Guelph, Ontario",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Ontario",
+    "latitude": 43.5460516,
+    "longitude": -80.2493276,
+    "osm_display_name": "Guelph, Southwestern Ontario, Ontario, Canada"
+  },
+  "Amherst, Nova Scotia": {
+    "label": "Amherst, Nova Scotia",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Nova Scotia",
+    "latitude": 45.8286903,
+    "longitude": -64.2040548,
+    "osm_display_name": "Amherst, Town of Amherst, Cumberland County, Nova Scotia, Canada"
+  },
+  "Pickering, Ontario": {
+    "label": "Pickering, Ontario",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Ontario",
+    "latitude": 43.835765,
+    "longitude": -79.090576,
+    "osm_display_name": "Pickering, Durham Region, Ontario, Canada"
+  },
+  "The Blue Mountains, Ontario": {
+    "label": "The Blue Mountains, Ontario",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Ontario",
+    "latitude": 44.6721655,
+    "longitude": -80.4295796,
+    "osm_display_name": "The Blue Mountains, Grey County, Southwestern Ontario, Ontario, Canada"
+  },
+  "Stratford, Ontario": {
+    "label": "Stratford, Ontario",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Ontario",
+    "latitude": 43.3700899,
+    "longitude": -80.9818016,
+    "osm_display_name": "Stratford, Southwestern Ontario, Ontario, Canada"
+  },
+  "North Vancouver, British Columbia": {
+    "label": "North Vancouver, British Columbia",
+    "precision": "city",
+    "country": "Canada",
+    "region": "British Columbia",
+    "latitude": 49.3206294,
+    "longitude": -123.0737925,
+    "osm_display_name": "North Vancouver, Metro Vancouver Regional District, British Columbia, Canada"
+  },
+  "Cape Broyle, Newfoundland and Labrador": {
+    "label": "Cape Broyle, Newfoundland and Labrador",
+    "precision": "city",
+    "country": "Canada",
+    "region": "Newfoundland and Labrador",
+    "latitude": 47.0985784,
+    "longitude": -52.9382943,
+    "osm_display_name": "Cape Broyle, Newfoundland, Newfoundland and Labrador, A0A 1P0, Canada"
+  },
+  "West Vancouver, British Columbia": {
+    "label": "West Vancouver, British Columbia",
+    "precision": "city",
+    "country": "Canada",
+    "region": "British Columbia",
+    "latitude": 49.3311208,
+    "longitude": -123.159479,
+    "osm_display_name": "West Vancouver, Metro Vancouver Regional District, British Columbia, Canada"
+  },
+  "North London, England": {
+    "label": "North London, England",
+    "precision": "district",
+    "country": "United Kingdom",
+    "region": "England",
+    "latitude": 51.5074456,
+    "longitude": -0.1277653,
+    "osm_display_name": "Approximated as London (\"North London\" is not a single settlement): Greater London, England, United Kingdom"
+  },
+  "United States": {
+    "label": "United States",
+    "precision": "country",
+    "country": "United States",
+    "region": null,
+    "latitude": 39.7837304,
+    "longitude": -100.445882,
+    "osm_display_name": "United States"
+  },
+  "Netherlands": {
+    "label": "Netherlands",
+    "precision": "country",
+    "country": "Netherlands",
+    "region": null,
+    "latitude": 52.2434979,
+    "longitude": 5.6343227,
+    "osm_display_name": "Netherlands"
+  },
+  "Sofia, Bulgaria": {
+    "label": "Sofia, Bulgaria",
+    "precision": "city",
+    "country": "Bulgaria",
+    "region": "Sofia-City",
+    "latitude": 42.6977028,
+    "longitude": 23.3217359,
+    "osm_display_name": "Sofia, Sredets District, Stolichna, Sofia-City, Bulgaria"
+  },
+  "Sandanski, Bulgaria": {
+    "label": "Sandanski, Bulgaria",
+    "precision": "city",
+    "country": "Bulgaria",
+    "region": "Blagoevgrad",
+    "latitude": 41.5654156,
+    "longitude": 23.2786429,
+    "osm_display_name": "Sandanski, Blagoevgrad, 2800, Bulgaria"
+  },
+  "Svilengrad, Bulgaria": {
+    "label": "Svilengrad, Bulgaria",
+    "precision": "city",
+    "country": "Bulgaria",
+    "region": "Haskovo",
+    "latitude": 41.7681668,
+    "longitude": 26.1978704,
+    "osm_display_name": "Svilengrad, Haskovo, Bulgaria"
+  },
+  "Pazardzhik, Bulgaria": {
+    "label": "Pazardzhik, Bulgaria",
+    "precision": "city",
+    "country": "Bulgaria",
+    "region": "Pazardzhik",
+    "latitude": 42.1486841,
+    "longitude": 24.1531871,
+    "osm_display_name": "Pazardzhik, Bulgaria"
+  },
+  "Plovdiv, Bulgaria": {
+    "label": "Plovdiv, Bulgaria",
+    "precision": "city",
+    "country": "Bulgaria",
+    "region": "Plovdiv",
+    "latitude": 42.1418541,
+    "longitude": 24.7499297,
+    "osm_display_name": "Plovdiv, Tsentralen District, Plovdiv, 4000, Bulgaria"
+  },
+  "Stara Zagora, Bulgaria": {
+    "label": "Stara Zagora, Bulgaria",
+    "precision": "city",
+    "country": "Bulgaria",
+    "region": "Stara Zagora",
+    "latitude": 42.4248111,
+    "longitude": 25.6257479,
+    "osm_display_name": "Stara Zagora, 6000, Bulgaria"
+  },
+  "Varna, Bulgaria": {
+    "label": "Varna, Bulgaria",
+    "precision": "city",
+    "country": "Bulgaria",
+    "region": "Varna",
+    "latitude": 43.2073873,
+    "longitude": 27.9166653,
+    "osm_display_name": "Varna, Odessos District, Varna, Bulgaria"
+  },
+  "Vidin, Bulgaria": {
+    "label": "Vidin, Bulgaria",
+    "precision": "city",
+    "country": "Bulgaria",
+    "region": "Vidin",
+    "latitude": 43.9857242,
+    "longitude": 22.8772194,
+    "osm_display_name": "Vidin, Bulgaria"
+  },
+  "Gabrovo, Bulgaria": {
+    "label": "Gabrovo, Bulgaria",
+    "precision": "city",
+    "country": "Bulgaria",
+    "region": "Gabrovo",
+    "latitude": 42.9638895,
+    "longitude": 25.2119538,
+    "osm_display_name": "Gabrovo, Bulgaria"
+  },
+  "Bansko, Bulgaria": {
+    "label": "Bansko, Bulgaria",
+    "precision": "city",
+    "country": "Bulgaria",
+    "region": "Blagoevgrad",
+    "latitude": 41.8344086,
+    "longitude": 23.4841698,
+    "osm_display_name": "Bansko, Blagoevgrad, 2770, Bulgaria"
+  },
+  "Pleven, Bulgaria": {
+    "label": "Pleven, Bulgaria",
+    "precision": "city",
+    "country": "Bulgaria",
+    "region": "Pleven",
+    "latitude": 43.4809895,
+    "longitude": 24.6060665,
+    "osm_display_name": "Pleven, Bulgaria"
+  },
+  "Nesebar, Bulgaria": {
+    "label": "Nesebar, Bulgaria",
+    "precision": "city",
+    "country": "Bulgaria",
+    "region": "Burgas",
+    "latitude": 42.6607865,
+    "longitude": 27.7167464,
+    "osm_display_name": "Nesebar, Burgas, Bulgaria"
+  },
+  "Gotse Delchev, Bulgaria": {
+    "label": "Gotse Delchev, Bulgaria",
+    "precision": "city",
+    "country": "Bulgaria",
+    "region": "Blagoevgrad",
+    "latitude": 41.5733011,
+    "longitude": 23.7281082,
+    "osm_display_name": "Gotse Delchev, Blagoevgrad, 2900, Bulgaria"
+  },
+  "Burgas, Bulgaria": {
+    "label": "Burgas, Bulgaria",
+    "precision": "city",
+    "country": "Bulgaria",
+    "region": "Burgas",
+    "latitude": 42.4936616,
+    "longitude": 27.4721276,
+    "osm_display_name": "Burgas, Bulgaria"
+  },
+  "Kyustendil, Bulgaria": {
+    "label": "Kyustendil, Bulgaria",
+    "precision": "city",
+    "country": "Bulgaria",
+    "region": "Kyustendil",
+    "latitude": 42.3349427,
+    "longitude": 22.8884116,
+    "osm_display_name": "Kyustendil, Bulgaria"
+  },
+  "Pernik, Bulgaria": {
+    "label": "Pernik, Bulgaria",
+    "precision": "city",
+    "country": "Bulgaria",
+    "region": "Pernik",
+    "latitude": 42.628442,
+    "longitude": 22.8823119,
+    "osm_display_name": "Pernik, Bulgaria"
+  },
+  "Elin Pelin, Bulgaria": {
+    "label": "Elin Pelin, Bulgaria",
+    "precision": "city",
+    "country": "Bulgaria",
+    "region": "Sofia",
+    "latitude": 42.6691132,
+    "longitude": 23.6021426,
+    "osm_display_name": "Elin Pelin, Sofia, Bulgaria"
+  },
+  "Belgium (Flanders)": {
+    "label": "Belgium (Flanders)",
+    "precision": "country",
+    "country": "Belgium",
+    "region": null,
+    "latitude": 50.6402809,
+    "longitude": 4.6667145,
+    "osm_display_name": "Belgium"
+  },
+  "Czechia": {
+    "label": "Czechia",
+    "precision": "country",
+    "country": "Czechia",
+    "region": null,
+    "latitude": 49.7439047,
+    "longitude": 15.3381061,
+    "osm_display_name": "Czechia"
+  },
+  "Denmark": {
+    "label": "Denmark",
+    "precision": "country",
+    "country": "Denmark",
+    "region": null,
+    "latitude": 55.670249,
+    "longitude": 10.3333283,
+    "osm_display_name": "Denmark"
+  },
+  "Frederiksberg, Denmark": {
+    "label": "Frederiksberg, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Capital Region of Denmark",
+    "latitude": 55.678016,
+    "longitude": 12.5326186,
+    "osm_display_name": "Frederiksberg, Frederiksberg Municipality, Capital Region of Denmark, 1861, Denmark"
+  },
+  "Aarhus, Denmark": {
+    "label": "Aarhus, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Central Denmark Region",
+    "latitude": 56.1496278,
+    "longitude": 10.2134046,
+    "osm_display_name": "Aarhus, Aarhus Municipality, Central Denmark Region, 8000, Denmark"
+  },
+  "Vejle, Denmark": {
+    "label": "Vejle, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Region of Southern Denmark",
+    "latitude": 55.707931,
+    "longitude": 9.5329419,
+    "osm_display_name": "Vejle, Vejle Municipality, Region of Southern Denmark, 7100, Denmark"
+  },
+  "Copenhagen, Denmark": {
+    "label": "Copenhagen, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Capital Region of Denmark",
+    "latitude": 55.6867243,
+    "longitude": 12.5700724,
+    "osm_display_name": "Copenhagen, Copenhagen Municipality, Capital Region of Denmark, 1357, Denmark"
+  },
+  "Silkeborg, Denmark": {
+    "label": "Silkeborg, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Central Denmark Region",
+    "latitude": 56.169453,
+    "longitude": 9.5495141,
+    "osm_display_name": "Silkeborg, Silkeborg Municipality, Central Denmark Region, 8600, Denmark"
+  },
+  "Frederikssund, Denmark": {
+    "label": "Frederikssund, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Capital Region of Denmark",
+    "latitude": 55.8417752,
+    "longitude": 12.063595,
+    "osm_display_name": "Frederikssund, Frederikssund Municipality, Capital Region of Denmark, 3600, Denmark"
+  },
+  "Randers, Denmark": {
+    "label": "Randers, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Central Denmark Region",
+    "latitude": 56.4617545,
+    "longitude": 10.0371476,
+    "osm_display_name": "Randers, Randers Municipality, Central Denmark Region, 8900, Denmark"
+  },
+  "Aalborg, Denmark": {
+    "label": "Aalborg, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "North Denmark Region",
+    "latitude": 57.0462626,
+    "longitude": 9.9215263,
+    "osm_display_name": "Aalborg, Aalborg Municipality, North Denmark Region, 9000, Denmark"
+  },
+  "Valby, Denmark": {
+    "label": "Valby, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Capital Region of Denmark",
+    "latitude": 55.6618019,
+    "longitude": 12.5169523,
+    "osm_display_name": "Valby, Copenhagen, Copenhagen Municipality, Capital Region of Denmark, 1805, Denmark"
+  },
+  "Odense, Denmark": {
+    "label": "Odense, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Region of Southern Denmark",
+    "latitude": 55.3997225,
+    "longitude": 10.3852104,
+    "osm_display_name": "Odense, Odense Municipality, Region of Southern Denmark, 5000, Denmark"
+  },
+  "Hinnerup, Denmark": {
+    "label": "Hinnerup, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Central Denmark Region",
+    "latitude": 56.2678199,
+    "longitude": 10.0688688,
+    "osm_display_name": "Hinnerup, Favrskov Municipality, Central Denmark Region, 8382, Denmark"
+  },
+  "Amsterdam, Netherlands, Denmark": {
+    "label": "Amsterdam, Netherlands, Denmark",
+    "precision": "city",
+    "country": "Netherlands",
+    "region": "North Holland",
+    "latitude": 52.3730796,
+    "longitude": 4.8924534,
+    "osm_display_name": "Amsterdam, North Holland, Netherlands"
+  },
+  "Brøndbyøster, Denmark": {
+    "label": "Brøndbyøster, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Capital Region of Denmark",
+    "latitude": 55.659859,
+    "longitude": 12.4390554,
+    "osm_display_name": "Brøndbyøster, Brøndby Municipality, Glostrup, Capital Region of Denmark, 2605, Denmark"
+  },
+  "Malling, Denmark": {
+    "label": "Malling, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Central Denmark Region",
+    "latitude": 56.0387694,
+    "longitude": 10.1944889,
+    "osm_display_name": "Malling, Beder-Malling, Aarhus Municipality, Central Denmark Region, 8340, Denmark"
+  },
+  "Skovlunde, Denmark": {
+    "label": "Skovlunde, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Capital Region of Denmark",
+    "latitude": 55.7193538,
+    "longitude": 12.3962329,
+    "osm_display_name": "Skovlunde, Ballerup, Ballerup Municipality, Capital Region of Denmark, 2740, Denmark"
+  },
+  "Taastrup, Denmark": {
+    "label": "Taastrup, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Capital Region of Denmark",
+    "latitude": 55.6522136,
+    "longitude": 12.292049,
+    "osm_display_name": "Taastrup, Høje-Taastrup Municipality, Capital Region of Denmark, 2630, Denmark"
+  },
+  "Rødovre, Denmark": {
+    "label": "Rødovre, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Capital Region of Denmark",
+    "latitude": 55.6812495,
+    "longitude": 12.4547294,
+    "osm_display_name": "Rødovre, Rødovre Municipality, Capital Region of Denmark, 2610, Denmark"
+  },
+  "Søborg, Denmark": {
+    "label": "Søborg, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Capital Region of Denmark",
+    "latitude": 55.736468,
+    "longitude": 12.5088728,
+    "osm_display_name": "Søborg, Gladsaxe Municipality, Capital Region of Denmark, 2870, Denmark"
+  },
+  "Køge, Denmark": {
+    "label": "Køge, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Region Zealand",
+    "latitude": 55.4565009,
+    "longitude": 12.1818964,
+    "osm_display_name": "Køge, Køge Municipality, Region Zealand, 4600, Denmark"
+  },
+  "Svendborg, Denmark": {
+    "label": "Svendborg, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Region of Southern Denmark",
+    "latitude": 55.0636625,
+    "longitude": 10.6084725,
+    "osm_display_name": "Svendborg, Svendborg Municipality, Region of Southern Denmark, 5700, Denmark"
+  },
+  "Hellerup, Denmark": {
+    "label": "Hellerup, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Capital Region of Denmark",
+    "latitude": 55.7336657,
+    "longitude": 12.5655408,
+    "osm_display_name": "Hellerup, Gentofte Municipality, Capital Region of Denmark, 2900, Denmark"
+  },
+  "Rønne, Denmark": {
+    "label": "Rønne, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Capital Region of Denmark",
+    "latitude": 55.0994511,
+    "longitude": 14.7060906,
+    "osm_display_name": "Rønne, Bornholm Regional Municipality, Capital Region of Denmark, 3700, Denmark"
+  },
+  "Egå, Denmark": {
+    "label": "Egå, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Central Denmark Region",
+    "latitude": 56.2153497,
+    "longitude": 10.266729,
+    "osm_display_name": "Egå, Aarhus Municipality, Central Denmark Region, 8250, Denmark"
+  },
+  "Odder, Denmark": {
+    "label": "Odder, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Central Denmark Region",
+    "latitude": 55.975832,
+    "longitude": 10.1513202,
+    "osm_display_name": "Odder, Odder Municipality, Central Denmark Region, 8300, Denmark"
+  },
+  "Grindsted, Denmark": {
+    "label": "Grindsted, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Region of Southern Denmark",
+    "latitude": 55.7570833,
+    "longitude": 8.9277576,
+    "osm_display_name": "Grindsted, Billund Municipality, Region of Southern Denmark, 7200, Denmark"
+  },
+  "Næstved, Denmark": {
+    "label": "Næstved, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Region Zealand",
+    "latitude": 55.2328252,
+    "longitude": 11.7674102,
+    "osm_display_name": "Næstved, Naestved Municipality, Region Zealand, 4700, Denmark"
+  },
+  "Gilleleje, Denmark": {
+    "label": "Gilleleje, Denmark",
+    "precision": "city",
+    "country": "Denmark",
+    "region": "Capital Region of Denmark",
+    "latitude": 56.1244169,
+    "longitude": 12.3124485,
+    "osm_display_name": "Gilleleje, Gribskov Municipality, Capital Region of Denmark, 3250, Denmark"
+  },
+  "Tartu, Estonia": {
+    "label": "Tartu, Estonia",
+    "precision": "city",
+    "country": "Estonia",
+    "region": "Tartu County",
+    "latitude": 58.3779528,
+    "longitude": 26.7290023,
+    "osm_display_name": "Tartu, Tartu linn, Tartu County, Estonia"
+  },
+  "Viimsi, Estonia": {
+    "label": "Viimsi, Estonia",
+    "precision": "city",
+    "country": "Estonia",
+    "region": "Harju County",
+    "latitude": 59.5002216,
+    "longitude": 24.8413395,
+    "osm_display_name": "Viimsi alevik, Viimsi, Viimsi vald, Harju County, Estonia"
+  },
+  "Tallinn, Estonia": {
+    "label": "Tallinn, Estonia",
+    "precision": "city",
+    "country": "Estonia",
+    "region": "Harju County",
+    "latitude": 59.437242,
+    "longitude": 24.7572693,
+    "osm_display_name": "Tallinn, Harju County, Estonia"
+  },
+  "Pärnu, Estonia": {
+    "label": "Pärnu, Estonia",
+    "precision": "city",
+    "country": "Estonia",
+    "region": "Pärnu County",
+    "latitude": 58.3870659,
+    "longitude": 24.5026059,
+    "osm_display_name": "Pärnu linn, Pärnu County, Estonia"
+  },
+  "Finland": {
+    "label": "Finland",
+    "precision": "country",
+    "country": "Finland",
+    "region": null,
+    "latitude": 63.2467777,
+    "longitude": 25.9209164,
+    "osm_display_name": "Finland"
+  },
+  "France": {
+    "label": "France",
+    "precision": "country",
+    "country": "France",
+    "region": null,
+    "latitude": 46.603354,
+    "longitude": 1.8883335,
+    "osm_display_name": "France"
+  },
+  "Germany": {
+    "label": "Germany",
+    "precision": "country",
+    "country": "Germany",
+    "region": null,
+    "latitude": 51.1638175,
+    "longitude": 10.4478313,
+    "osm_display_name": "Germany"
+  },
+  "Athens, Greece": {
+    "label": "Athens, Greece",
+    "precision": "city",
+    "country": "Greece",
+    "region": "Attica",
+    "latitude": 37.9755648,
+    "longitude": 23.7348324,
+    "osm_display_name": "Athens, Municipality of Athens, Regional Unit of Central Athens, Attica, 105 57, Greece"
+  },
+  "Thessaloniki, Greece": {
+    "label": "Thessaloniki, Greece",
+    "precision": "city",
+    "country": "Greece",
+    "region": "Central Macedonia",
+    "latitude": 40.6403167,
+    "longitude": 22.9352716,
+    "osm_display_name": "Thessaloniki, Thessaloniki Municipal Unit, Municipality of Thessaloniki, Thessaloniki Regional Unit, Central Macedonia, Macedonia and Thrace, 540 12, Greece"
+  },
+  "Aigio, Greece": {
+    "label": "Aigio, Greece",
+    "precision": "city",
+    "country": "Greece",
+    "region": "Western Greece",
+    "latitude": 38.2505699,
+    "longitude": 22.0852909,
+    "osm_display_name": "Aigio, Municipal Unit of Aegio, Municipality of Aigialeia, Achaia Regional Unit, Western Greece, Peloponnese, Western Greece and the Ionian, 251 00, Greece"
+  },
+  "Miami, Greece": {
+    "label": "Miami, Greece",
+    "precision": "city",
+    "country": "United States",
+    "region": "Florida",
+    "latitude": 25.7741566,
+    "longitude": -80.1935973,
+    "osm_display_name": "Miami, Miami-Dade County, Florida, United States"
+  },
+  "Trikala, Greece": {
+    "label": "Trikala, Greece",
+    "precision": "city",
+    "country": "Greece",
+    "region": "Thessaly",
+    "latitude": 39.5560869,
+    "longitude": 21.7678844,
+    "osm_display_name": "Trikala, 2, Trikala Municipality, Trikala Regional Unit, Thessaly, Thessaly and Central Greece, 421 00, Greece"
+  },
+  "Drama, Greece": {
+    "label": "Drama, Greece",
+    "precision": "city",
+    "country": "Greece",
+    "region": "Eastern Macedonia and Thrace",
+    "latitude": 41.149912,
+    "longitude": 24.1468836,
+    "osm_display_name": "Drama, Drama Municipal Unit, Drama Municipality, Drama Regional Unit, Eastern Macedonia and Thrace, Macedonia and Thrace, 661 00, Greece"
+  },
+  "Crete, Greece": {
+    "label": "Crete, Greece",
+    "precision": "region",
+    "country": "Greece",
+    "region": "Region of Crete",
+    "latitude": 35.245389,
+    "longitude": 24.7390408,
+    "osm_display_name": "Region of Crete, Greece"
+  },
+  "Ioannina, Greece": {
+    "label": "Ioannina, Greece",
+    "precision": "city",
+    "country": "Greece",
+    "region": "Epirus",
+    "latitude": 39.6639818,
+    "longitude": 20.8522784,
+    "osm_display_name": "Ioannina, Δημοτική Ενότητα Ιωαννιτών, Ioannina Municipality, Ioannina Regional Unit, Epirus, Epirus and Western Macedonia, 454 44, Greece"
+  },
+  "Komotini, Greece": {
+    "label": "Komotini, Greece",
+    "precision": "city",
+    "country": "Greece",
+    "region": "Eastern Macedonia and Thrace",
+    "latitude": 41.1182,
+    "longitude": 25.4035708,
+    "osm_display_name": "Komotini, Komotini Municipality, Rodopi Regional Unit, Eastern Macedonia and Thrace, Macedonia and Thrace, 691 00, Greece"
+  },
+  "Nicosia, Greece": {
+    "label": "Nicosia, Greece",
+    "precision": "city",
+    "country": "Cyprus",
+    "region": "Cyprus",
+    "latitude": 35.1746503,
+    "longitude": 33.3638783,
+    "osm_display_name": "Nicosia, Nicosia Muncipality, Nicosia District, Cyprus, 1107, Cyprus"
+  },
+  "Pavliani, Greece": {
+    "label": "Pavliani, Greece",
+    "precision": "city",
+    "country": "Greece",
+    "region": "Central Greece",
+    "latitude": 38.7402921,
+    "longitude": 22.3368584,
+    "osm_display_name": "Pavliani, Δημοτική Ενότητα Παύλιανης, Lamia Municipality, Phthiotis Regional Unit, Central Greece, Thessaly and Central Greece, 351 00, Greece"
+  },
+  "Hungary": {
+    "label": "Hungary",
+    "precision": "country",
+    "country": "Hungary",
+    "region": null,
+    "latitude": 47.1817585,
+    "longitude": 19.5060937,
+    "osm_display_name": "Hungary"
+  },
+  "India": {
+    "label": "India",
+    "precision": "country",
+    "country": "India",
+    "region": null,
+    "latitude": 22.3511148,
+    "longitude": 78.6677428,
+    "osm_display_name": "India"
+  },
+  "Portlaoise, Ireland": {
+    "label": "Portlaoise, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "The Municipal District of Portlaoise",
+    "latitude": 53.0340093,
+    "longitude": -7.3000591,
+    "osm_display_name": "Portlaoise, The Municipal District of Portlaoise, County Laois, Leinster, Ireland"
+  },
+  "Dublin, Ireland": {
+    "label": "Dublin, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Leinster",
+    "latitude": 53.3493795,
+    "longitude": -6.2605593,
+    "osm_display_name": "Dublin, County Dublin, Leinster, Ireland"
+  },
+  "Kilronan, Ireland": {
+    "label": "Kilronan, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Conamara Municipal District",
+    "latitude": 53.1202153,
+    "longitude": -9.6694516,
+    "osm_display_name": "Kilronan, Conamara Municipal District, County Galway, Connacht, Ireland"
+  },
+  "Clonoe, Ireland": {
+    "label": "Clonoe, Ireland",
+    "precision": "city",
+    "country": "United Kingdom",
+    "region": "Northern Ireland",
+    "latitude": 54.5340303,
+    "longitude": -6.6720215,
+    "osm_display_name": "Clonoe, Mid-Ulster District, County Tyrone, Northern Ireland, BT71 4QB, United Kingdom"
+  },
+  "Wexford, Ireland": {
+    "label": "Wexford, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Leinster",
+    "latitude": 52.3367671,
+    "longitude": -6.4601397,
+    "osm_display_name": "Wexford, County Wexford, Leinster, Ireland"
+  },
+  "Lahardane, Ireland": {
+    "label": "Lahardane, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Castlebar Municipal District",
+    "latitude": 54.0282478,
+    "longitude": -9.3216581,
+    "osm_display_name": "Lahardane, Addergoole ED, Castlebar Municipal District, County Mayo, Connacht, Ireland"
+  },
+  "Cahir, Ireland": {
+    "label": "Cahir, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Munster",
+    "latitude": 52.3749915,
+    "longitude": -7.92424,
+    "osm_display_name": "Cahir, The Municipal District of Cahir — Cashel, County Tipperary, Munster, Ireland"
+  },
+  "Galway, Ireland": {
+    "label": "Galway, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Connacht",
+    "latitude": 53.2744122,
+    "longitude": -9.0490601,
+    "osm_display_name": "Galway, County Galway, Connacht, Ireland"
+  },
+  "Durrow, Ireland": {
+    "label": "Durrow, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "The Municipal District of Borris-in-Ossory — Mountmellick",
+    "latitude": 52.8456582,
+    "longitude": -7.3957085,
+    "osm_display_name": "Durrow, Durrow ED, The Municipal District of Borris-in-Ossory — Mountmellick, County Laois, Leinster, Ireland"
+  },
+  "Westport, Ireland": {
+    "label": "Westport, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Connacht",
+    "latitude": 53.8000645,
+    "longitude": -9.520218,
+    "osm_display_name": "Westport, County Mayo, Connacht, Ireland"
+  },
+  "Ballincollig, Ireland": {
+    "label": "Ballincollig, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Munster",
+    "latitude": 51.8882643,
+    "longitude": -8.5918414,
+    "osm_display_name": "Ballincollig, Ballincollig ED, Cork, County Cork, Munster, P31 PD95, Ireland"
+  },
+  "Kilmallock, Ireland": {
+    "label": "Kilmallock, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Munster",
+    "latitude": 52.4006456,
+    "longitude": -8.5712007,
+    "osm_display_name": "Kilmallock, The Municipal District of Cappamore — Kilmallock, County Limerick, Munster, Ireland"
+  },
+  "Kildare, Ireland": {
+    "label": "Kildare, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "The Municipal District of Kildare — Newbridge",
+    "latitude": 53.1568465,
+    "longitude": -6.9117199,
+    "osm_display_name": "Kildare, The Municipal District of Kildare — Newbridge, County Kildare, Leinster, Ireland"
+  },
+  "Wicklow, Ireland": {
+    "label": "Wicklow, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Leinster",
+    "latitude": 52.9802376,
+    "longitude": -6.0414184,
+    "osm_display_name": "Wicklow, County Wicklow, Leinster, Ireland"
+  },
+  "Letterkenny, Ireland": {
+    "label": "Letterkenny, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Letterkenny",
+    "latitude": 54.9517941,
+    "longitude": -7.7354368,
+    "osm_display_name": "Letterkenny, County Donegal, Ulster, Ireland"
+  },
+  "Tramore, Ireland": {
+    "label": "Tramore, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Waterford City Metropolitan District",
+    "latitude": 52.1835974,
+    "longitude": -7.1496199,
+    "osm_display_name": "Tramore, Waterford City Metropolitan District, County Waterford, Munster, Ireland"
+  },
+  "Culdaff, Ireland": {
+    "label": "Culdaff, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Ulster",
+    "latitude": 55.2869665,
+    "longitude": -7.166544,
+    "osm_display_name": "Culdaff, County Donegal, Ulster, Ireland"
+  },
+  "Fermoy, Ireland": {
+    "label": "Fermoy, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Munster",
+    "latitude": 52.1381665,
+    "longitude": -8.275223,
+    "osm_display_name": "Fermoy, The Municipal District of Fermoy, County Cork, Munster, Ireland"
+  },
+  "Claremorris, Ireland": {
+    "label": "Claremorris, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Claremorris-Swinford Municipal District",
+    "latitude": 53.7197301,
+    "longitude": -8.9987858,
+    "osm_display_name": "Claremorris, Claremorris-Swinford Municipal District, County Mayo, Connacht, Ireland"
+  },
+  "Ballyphehane, Ireland": {
+    "label": "Ballyphehane, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Munster",
+    "latitude": 51.8814481,
+    "longitude": -8.4727127,
+    "osm_display_name": "Ballyphehane, Ballyphehane B, Cork, County Cork, Munster, Ireland"
+  },
+  "Maynooth, Ireland": {
+    "label": "Maynooth, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Leinster",
+    "latitude": 53.3830239,
+    "longitude": -6.5922806,
+    "osm_display_name": "Maynooth, County Kildare, Leinster, Ireland"
+  },
+  "Knocknahur, Ireland": {
+    "label": "Knocknahur, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Sligo Municipal Borough District",
+    "latitude": 54.2376397,
+    "longitude": -8.5296012,
+    "osm_display_name": "Knocknahur South, Kilmacowen ED, Sligo Municipal Borough District, County Sligo, Connacht, F91 VH24, Ireland"
+  },
+  "Athlone, Ireland": {
+    "label": "Athlone, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Leinster",
+    "latitude": 53.4228434,
+    "longitude": -7.9425897,
+    "osm_display_name": "Athlone, County Westmeath, Leinster, Ireland"
+  },
+  "Carlow, Ireland": {
+    "label": "Carlow, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Leinster",
+    "latitude": 52.8408344,
+    "longitude": -6.9261131,
+    "osm_display_name": "Carlow, County Carlow, Leinster, Ireland"
+  },
+  "Leitrim, Ireland": {
+    "label": "Leitrim, Ireland",
+    "precision": "region",
+    "country": "Ireland",
+    "region": "Connacht",
+    "latitude": 54.1401622,
+    "longitude": -8.0524782,
+    "osm_display_name": "County Leitrim, Connacht, Ireland"
+  },
+  "Rathmines, Ireland": {
+    "label": "Rathmines, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Leinster",
+    "latitude": 53.3265199,
+    "longitude": -6.2648571,
+    "osm_display_name": "Rathmines, Rathmines West B ED, Dublin, County Dublin, Leinster, D06 Y5Y8, Ireland"
+  },
+  "Newmarket, Ireland": {
+    "label": "Newmarket, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "The Municipal District of Kanturk-Mallow",
+    "latitude": 52.2158934,
+    "longitude": -8.9814744,
+    "osm_display_name": "Newmarket, The Municipal District of Kanturk-Mallow, County Cork, Munster, Ireland"
+  },
+  "Passage West, Ireland": {
+    "label": "Passage West, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Munster",
+    "latitude": 51.8711088,
+    "longitude": -8.3354199,
+    "osm_display_name": "Passage West, County Cork, Munster, Ireland"
+  },
+  "Ballymun, Ireland": {
+    "label": "Ballymun, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "Leinster",
+    "latitude": 53.3948616,
+    "longitude": -6.2651936,
+    "osm_display_name": "Ballymun, Balbutcher, Ballymun D Ward 1986, Dublin, Dublin 11, Leinster, Ireland"
+  },
+  "Borrisokane, Ireland": {
+    "label": "Borrisokane, Ireland",
+    "precision": "city",
+    "country": "Ireland",
+    "region": "The Municipal District of Nenagh",
+    "latitude": 52.9997513,
+    "longitude": -8.1329107,
+    "osm_display_name": "Borrisokane, The Municipal District of Nenagh, County Tipperary, Munster, Ireland"
+  },
+  "Italy": {
+    "label": "Italy",
+    "precision": "country",
+    "country": "Italy",
+    "region": null,
+    "latitude": 42.6384261,
+    "longitude": 12.674297,
+    "osm_display_name": "Italy"
+  },
+  "Norway": {
+    "label": "Norway",
+    "precision": "country",
+    "country": "Norway",
+    "region": null,
+    "latitude": 61.1529386,
+    "longitude": 8.7876653,
+    "osm_display_name": "Norway"
+  },
+  "Poland": {
+    "label": "Poland",
+    "precision": "country",
+    "country": "Poland",
+    "region": null,
+    "latitude": 52.215933,
+    "longitude": 19.134422,
+    "osm_display_name": "Poland"
+  },
+  "Queluz, Portugal": {
+    "label": "Queluz, Portugal",
+    "precision": "city",
+    "country": "Portugal",
+    "region": "Lisbon",
+    "latitude": 38.7565837,
+    "longitude": -9.2545225,
+    "osm_display_name": "Queluz, Sintra, Lisbon, 2745-143, Portugal"
+  },
+  "Fernão Ferro, Portugal": {
+    "label": "Fernão Ferro, Portugal",
+    "precision": "city",
+    "country": "Portugal",
+    "region": "Setúbal",
+    "latitude": 38.5654433,
+    "longitude": -9.0907969,
+    "osm_display_name": "Fernão Ferro, Seixal, Setúbal, Portugal"
+  },
+  "Leça da Palmeira, Portugal": {
+    "label": "Leça da Palmeira, Portugal",
+    "precision": "city",
+    "country": "Portugal",
+    "region": "Porto",
+    "latitude": 41.1938981,
+    "longitude": -8.6977387,
+    "osm_display_name": "Leça da Palmeira, Matosinhos, Porto, Portugal"
+  },
+  "Aveiro, Portugal": {
+    "label": "Aveiro, Portugal",
+    "precision": "city",
+    "country": "Portugal",
+    "region": "Aveiro",
+    "latitude": 40.640496,
+    "longitude": -8.6537841,
+    "osm_display_name": "Aveiro, Portugal"
+  },
+  "Lisboa, Portugal": {
+    "label": "Lisboa, Portugal",
+    "precision": "city",
+    "country": "Portugal",
+    "region": "Lisbon",
+    "latitude": 38.7077507,
+    "longitude": -9.1365919,
+    "osm_display_name": "Lisbon, Portugal"
+  },
+  "Évora, Portugal": {
+    "label": "Évora, Portugal",
+    "precision": "city",
+    "country": "Portugal",
+    "region": "Évora",
+    "latitude": 38.5707742,
+    "longitude": -7.9092808,
+    "osm_display_name": "Évora, Portugal"
+  },
+  "Azeitão, Portugal": {
+    "label": "Azeitão, Portugal",
+    "precision": "city",
+    "country": "Portugal",
+    "region": "Setúbal",
+    "latitude": 38.5174405,
+    "longitude": -9.0086818,
+    "osm_display_name": "Azeitão (São Lourenço e São Simão), Setúbal, Portugal"
+  },
+  "Estoril, Portugal": {
+    "label": "Estoril, Portugal",
+    "precision": "city",
+    "country": "Portugal",
+    "region": "Lisbon",
+    "latitude": 38.7042261,
+    "longitude": -9.3983152,
+    "osm_display_name": "Estoril, Cascais, Lisbon, 2765-247, Portugal"
+  },
+  "Batalha, Portugal": {
+    "label": "Batalha, Portugal",
+    "precision": "city",
+    "country": "Portugal",
+    "region": "Leiria",
+    "latitude": 39.6578998,
+    "longitude": -8.8243713,
+    "osm_display_name": "Batalha, Leiria, Portugal"
+  },
+  "Montijo, Portugal": {
+    "label": "Montijo, Portugal",
+    "precision": "city",
+    "country": "Portugal",
+    "region": "Setúbal",
+    "latitude": 38.7060845,
+    "longitude": -8.9746372,
+    "osm_display_name": "Montijo, Setúbal, Portugal"
+  },
+  "Palmela, Portugal": {
+    "label": "Palmela, Portugal",
+    "precision": "city",
+    "country": "Portugal",
+    "region": "Setúbal",
+    "latitude": 38.569601,
+    "longitude": -8.9011653,
+    "osm_display_name": "Palmela, Setúbal, Portugal"
+  },
+  "Amarante, Portugal": {
+    "label": "Amarante, Portugal",
+    "precision": "city",
+    "country": "Portugal",
+    "region": "Porto",
+    "latitude": 41.2699316,
+    "longitude": -8.0804563,
+    "osm_display_name": "Amarante, Porto, Portugal"
+  },
+  "Porto, Portugal": {
+    "label": "Porto, Portugal",
+    "precision": "city",
+    "country": "Portugal",
+    "region": "Porto",
+    "latitude": 41.1502195,
+    "longitude": -8.6103497,
+    "osm_display_name": "Porto, Portugal"
+  },
+  "Bahia, Portugal": {
+    "label": "Bahia, Portugal",
+    "precision": "region",
+    "country": "Brazil",
+    "region": "Bahia",
+    "latitude": -12.285251,
+    "longitude": -41.9294776,
+    "osm_display_name": "Bahia, Northeast Region, Brazil"
+  },
+  "Faro, Portugal": {
+    "label": "Faro, Portugal",
+    "precision": "city",
+    "country": "Portugal",
+    "region": "Faro",
+    "latitude": 37.0162944,
+    "longitude": -7.935182,
+    "osm_display_name": "Faro, Portugal"
+  },
+  "Râmnicu Sărat, Buzău, Romania": {
+    "label": "Râmnicu Sărat, Buzău, Romania",
+    "precision": "city",
+    "country": "Romania",
+    "region": "Buzău",
+    "latitude": 45.3854458,
+    "longitude": 27.0417011,
+    "osm_display_name": "Râmnicu Sărat, Buzău, 125300, Romania"
+  },
+  "Bucharest, Romania": {
+    "label": "Bucharest, Romania",
+    "precision": "city",
+    "country": "Romania",
+    "region": null,
+    "latitude": 44.4361414,
+    "longitude": 26.102684,
+    "osm_display_name": "Bucharest, Romania"
+  },
+  "Uricani, Hunedoara, Romania": {
+    "label": "Uricani, Hunedoara, Romania",
+    "precision": "city",
+    "country": "Romania",
+    "region": "Hunedoara",
+    "latitude": 45.3310671,
+    "longitude": 23.1200605,
+    "osm_display_name": "Uricani, Hunedoara, Romania"
+  },
+  "Orăștie, Hunedoara, Romania": {
+    "label": "Orăștie, Hunedoara, Romania",
+    "precision": "city",
+    "country": "Romania",
+    "region": "Hunedoara",
+    "latitude": 45.8367637,
+    "longitude": 23.1958453,
+    "osm_display_name": "Orăștie, Hunedoara, 335700, Romania"
+  },
+  "Constanța, Constanța, Romania": {
+    "label": "Constanța, Constanța, Romania",
+    "precision": "city",
+    "country": "Romania",
+    "region": "Constanța",
+    "latitude": 44.1767161,
+    "longitude": 28.6507598,
+    "osm_display_name": "Constanța, Constanta Metropolitan Area, Constanța, Romania"
+  },
+  "Târgu Jiu, Gorj, Romania": {
+    "label": "Târgu Jiu, Gorj, Romania",
+    "precision": "city",
+    "country": "Romania",
+    "region": "Gorj",
+    "latitude": 45.0422947,
+    "longitude": 23.2728118,
+    "osm_display_name": "Târgu Jiu, Gorj, Romania"
+  },
+  "Hunedoara, Hunedoara, Romania": {
+    "label": "Hunedoara, Hunedoara, Romania",
+    "precision": "city",
+    "country": "Romania",
+    "region": "Hunedoara",
+    "latitude": 45.757454,
+    "longitude": 22.9073522,
+    "osm_display_name": "Hunedoara, Romania"
+  },
+  "Soveja, Vrancea, Romania": {
+    "label": "Soveja, Vrancea, Romania",
+    "precision": "city",
+    "country": "Romania",
+    "region": "Vrancea",
+    "latitude": 46.0148586,
+    "longitude": 26.6485361,
+    "osm_display_name": "Soveja, Vrancea, Romania"
+  },
+  "Iași, Iași, Romania": {
+    "label": "Iași, Iași, Romania",
+    "precision": "city",
+    "country": "Romania",
+    "region": "Iași",
+    "latitude": 47.1615598,
+    "longitude": 27.5837814,
+    "osm_display_name": "Iași, Iași Metropolitan Area, Iași, Romania"
+  },
+  "Huedin, Cluj, Romania": {
+    "label": "Huedin, Cluj, Romania",
+    "precision": "city",
+    "country": "Romania",
+    "region": "Cluj",
+    "latitude": 46.8656535,
+    "longitude": 23.0246871,
+    "osm_display_name": "Huedin, Cluj, Romania"
+  },
+  "Mangalia, Constanța, Romania": {
+    "label": "Mangalia, Constanța, Romania",
+    "precision": "city",
+    "country": "Romania",
+    "region": "Constanța",
+    "latitude": 43.8150793,
+    "longitude": 28.5830306,
+    "osm_display_name": "Mangalia, Constanța, Romania"
+  },
+  "Cara, Cluj, Romania": {
+    "label": "Cara, Cluj, Romania",
+    "precision": "city",
+    "country": "Romania",
+    "region": "Cluj",
+    "latitude": 46.7555699,
+    "longitude": 23.7800774,
+    "osm_display_name": "Cara, Cojocna, Cluj Metropolitan Area, Cluj, 407243, Romania"
+  },
+  "Cluj-Napoca, Cluj, Romania": {
+    "label": "Cluj-Napoca, Cluj, Romania",
+    "precision": "city",
+    "country": "Romania",
+    "region": "Cluj",
+    "latitude": 46.769379,
+    "longitude": 23.5899542,
+    "osm_display_name": "Cluj-Napoca, Cluj Metropolitan Area, Cluj, Romania"
+  },
+  "Chișinău, Moldova, Romania": {
+    "label": "Chișinău, Moldova, Romania",
+    "precision": "city",
+    "country": "Moldova",
+    "region": null,
+    "latitude": 47.0245117,
+    "longitude": 28.8322923,
+    "osm_display_name": "Chișinău, Buiucani Sector, Chișinău Municipality, Moldova"
+  },
+  "Satu Mare, Satu Mare, Romania": {
+    "label": "Satu Mare, Satu Mare, Romania",
+    "precision": "city",
+    "country": "Romania",
+    "region": "Satu Mare",
+    "latitude": 47.7891763,
+    "longitude": 22.8725598,
+    "osm_display_name": "Satu Mare, Romania"
+  },
+  "Baia Mare, Maramureș, Romania": {
+    "label": "Baia Mare, Maramureș, Romania",
+    "precision": "city",
+    "country": "Romania",
+    "region": "Maramureș",
+    "latitude": 47.6565584,
+    "longitude": 23.5719843,
+    "osm_display_name": "Baia Mare, Maramureș, 430282, Romania"
+  },
+  "Madrid, Spain": {
+    "label": "Madrid, Spain",
+    "precision": "city",
+    "country": "Spain",
+    "region": "Community of Madrid",
+    "latitude": 40.416782,
+    "longitude": -3.703507,
+    "osm_display_name": "Madrid, Community of Madrid, Spain"
+  },
+  "Barcelona, Spain": {
+    "label": "Barcelona, Spain",
+    "precision": "city",
+    "country": "Spain",
+    "region": "Catalonia",
+    "latitude": 41.3825802,
+    "longitude": 2.177073,
+    "osm_display_name": "Barcelona, Barcelonès, Barcelona, Catalonia, Spain"
+  },
+  "Sevilla, Spain": {
+    "label": "Sevilla, Spain",
+    "precision": "city",
+    "country": "Spain",
+    "region": "Andalusia",
+    "latitude": 37.3886303,
+    "longitude": -5.9953403,
+    "osm_display_name": "Seville, Sevilla, Andalusia, Spain"
+  },
+  "Chiclana de la Frontera, Spain": {
+    "label": "Chiclana de la Frontera, Spain",
+    "precision": "city",
+    "country": "Spain",
+    "region": "Andalusia",
+    "latitude": 36.4191096,
+    "longitude": -6.1460683,
+    "osm_display_name": "Chiclana de la Frontera, Bay of Cádiz, Cádiz, Andalusia, Spain"
+  },
+  "Alicante, Spain": {
+    "label": "Alicante, Spain",
+    "precision": "city",
+    "country": "Spain",
+    "region": "Valencian Community",
+    "latitude": 38.3436365,
+    "longitude": -0.4881708,
+    "osm_display_name": "Alicante, l'Alacantí, Alacant / Alicante, Valencian Community, Spain"
+  },
+  "Salt, Spain": {
+    "label": "Salt, Spain",
+    "precision": "city",
+    "country": "Spain",
+    "region": "Catalonia",
+    "latitude": 41.9741672,
+    "longitude": 2.7949886,
+    "osm_display_name": "Salt, Gironès, Girona, Catalonia, 17190, Spain"
+  },
+  "Deltebre, Spain": {
+    "label": "Deltebre, Spain",
+    "precision": "city",
+    "country": "Spain",
+    "region": "Catalonia",
+    "latitude": 40.7203938,
+    "longitude": 0.7243445,
+    "osm_display_name": "Deltebre, Baix Ebre, Tarragona, Catalonia, 43580, Spain"
+  },
+  "Huelva, Spain": {
+    "label": "Huelva, Spain",
+    "precision": "city",
+    "country": "Spain",
+    "region": "Andalusia",
+    "latitude": 37.2575874,
+    "longitude": -6.9484945,
+    "osm_display_name": "Huelva, Comarca Metropolitana de Huelva, Huelva, Andalusia, Spain"
+  },
+  "Albacete, Spain": {
+    "label": "Albacete, Spain",
+    "precision": "city",
+    "country": "Spain",
+    "region": "Castile-La Mancha",
+    "latitude": 38.9950921,
+    "longitude": -1.8559154,
+    "osm_display_name": "Albacete, Castile-La Mancha, Spain"
+  },
+  "Zamora, Spain": {
+    "label": "Zamora, Spain",
+    "precision": "city",
+    "country": "Spain",
+    "region": "Castile and León",
+    "latitude": 41.6857693,
+    "longitude": -5.942315,
+    "osm_display_name": "Zamora, Castile and León, Spain"
+  },
+  "Spain": {
+    "label": "Spain",
+    "precision": "country",
+    "country": "Spain",
+    "region": null,
+    "latitude": 39.3260685,
+    "longitude": -4.8379791,
+    "osm_display_name": "Spain"
+  },
+  "Murcia, Spain": {
+    "label": "Murcia, Spain",
+    "precision": "city",
+    "country": "Spain",
+    "region": "Region of Murcia",
+    "latitude": 37.9347521,
+    "longitude": -1.1131029,
+    "osm_display_name": "Murcia, Área Metropolitana de Murcia, Region of Murcia, Spain"
+  },
+  "Valladolid, Spain": {
+    "label": "Valladolid, Spain",
+    "precision": "city",
+    "country": "Spain",
+    "region": "Castile and León",
+    "latitude": 41.6200024,
+    "longitude": -4.7259906,
+    "osm_display_name": "Valladolid, Castile and León, Spain"
+  },
+  "Málaga, Spain": {
+    "label": "Málaga, Spain",
+    "precision": "city",
+    "country": "Spain",
+    "region": "Andalusia",
+    "latitude": 36.7647913,
+    "longitude": -4.4422005,
+    "osm_display_name": "Málaga, Málaga-Costa del Sol, Malaga, Andalusia, Spain"
+  },
+  "Ibiza, Spain": {
+    "label": "Ibiza, Spain",
+    "precision": "city",
+    "country": "Spain",
+    "region": "Balearic Islands",
+    "latitude": 38.910072,
+    "longitude": 1.430454,
+    "osm_display_name": "Ibiza, Balearic Islands, 07800, Spain"
+  },
+  "La Coruña, Spain": {
+    "label": "La Coruña, Spain",
+    "precision": "city",
+    "country": "Spain",
+    "region": "Galicia",
+    "latitude": 43.3454621,
+    "longitude": -8.4138519,
+    "osm_display_name": "A Coruña, Galicia, Spain"
+  },
+  "Granada, Spain": {
+    "label": "Granada, Spain",
+    "precision": "city",
+    "country": "Spain",
+    "region": "Andalusia",
+    "latitude": 37.1734995,
+    "longitude": -3.5995337,
+    "osm_display_name": "Granada, Comarca de la Vega de Granada, Granada, Andalusia, Spain"
+  },
+  "San Fernando de Henares, Spain": {
+    "label": "San Fernando de Henares, Spain",
+    "precision": "city",
+    "country": "Spain",
+    "region": "Community of Madrid",
+    "latitude": 40.4248548,
+    "longitude": -3.5350369,
+    "osm_display_name": "San Fernando de Henares, Community of Madrid, 28830, Spain"
+  },
+  "Sweden": {
+    "label": "Sweden",
+    "precision": "country",
+    "country": "Sweden",
+    "region": null,
+    "latitude": 59.6749712,
+    "longitude": 14.5208584,
+    "osm_display_name": "Sweden"
+  },
+  "Lesbos, Greece": {
+    "label": "Lesbos, Greece",
+    "precision": "region",
+    "country": "Greece",
+    "region": "Aegean",
+    "latitude": 39.1758419,
+    "longitude": 25.9989135,
+    "osm_display_name": "Lesbos, Aegean, Greece (queried as \"Lesbos, Greece\")"
+  },
+  "Cornellà del Llobregat, Spain": {
+    "label": "Cornellà del Llobregat, Spain",
+    "precision": "city",
+    "country": "Spain",
+    "region": "Catalonia",
+    "latitude": 41.355724,
+    "longitude": 2.0706225,
+    "osm_display_name": "Cornellà de Llobregat, Baix Llobregat, Barcelona, Catalonia, 08940, Spain (queried as \"Cornellà de Llobregat, Spain\")"
+  },
+  "Straja, Hunedoara, Romania": {
+    "label": "Straja, Hunedoara, Romania",
+    "precision": "region",
+    "country": "Romania",
+    "region": "Hunedoara",
+    "latitude": 45.7954068,
+    "longitude": 22.945243,
+    "osm_display_name": "Hunedoara, Romania (county level: Straja is a resort, not a settlement)"
+  },
+  "Russia": {
+    "label": "Russia",
+    "precision": "country",
+    "country": "Russia",
+    "region": null,
+    "latitude": 64.6863136,
+    "longitude": 97.7453061,
+    "osm_display_name": "Russia"
+  }
+}

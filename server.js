@@ -11,6 +11,17 @@ function loadData() {
   return JSON.parse(raw);
 }
 
+// A player's role at a given episode's round table. Recruitment noted as "episode N" happens that night,
+// after the round table, so a recruited player counts as a Traitor from episode N + 1. Returns null when
+// the role isn't known (e.g. a recruited Traitor whose recruitment episode isn't recorded).
+function roleAtEpisode(part, episode) {
+  if (!part) return null;
+  if (part.starting_role === "traitor") return "traitor";
+  if (part.final_role !== "traitor") return part.final_role || part.starting_role || null;
+  if (part.recruited_episode == null) return null;
+  return episode > part.recruited_episode ? "traitor" : "faithful";
+}
+
 function indexById(records) {
   return records.reduce((acc, record) => {
     acc[record.id] = record;
@@ -31,6 +42,8 @@ const COUNTRY_UI_LOCALE = {
   Czechia: "cs-CZ",
   Finland: "fi-FI",
   Denmark: "da-DK",
+  Russia: "ru-RU",
+  Estonia: "et-EE",
   Greece: "el-GR",
   France: "fr-FR",
   Germany: "de-DE",
@@ -475,6 +488,8 @@ app.get("/api/outcome-funnel", (req, res) => {
       murder: count((row) => row.exit_type === "murder"),
       banishment: count((row) => row.exit_type === "banishment"),
       quit: count((row) => row.exit_type === "quit"),
+      removed: count((row) => row.exit_type === "removed"),
+      eliminated: count((row) => row.exit_type === "eliminated"),
       finalists: count((row) => row.exit_type === "finale" || row.winner),
       winners: count((row) => row.winner)
     }
@@ -524,6 +539,8 @@ app.get("/api/advanced-analytics", (req, res) => {
     murder: group.filter((row) => row.exit_type === "murder").length,
     banishment: group.filter((row) => row.exit_type === "banishment").length,
     quit: group.filter((row) => row.exit_type === "quit").length,
+    removed: group.filter((row) => row.exit_type === "removed").length,
+    eliminated: group.filter((row) => row.exit_type === "eliminated").length,
     finale: group.filter((row) => row.exit_type === "finale" || row.winner).length
   })).sort((a, b) => (a.episode ?? Infinity) - (b.episode ?? Infinity));
 
@@ -566,9 +583,10 @@ app.get("/api/voting-analytics", (req, res) => {
   let correctTraitorVotes = 0;
   let votesOnFaithfuls = 0;
   const votesByEpisode = {};
+  const roundKey = (v) => `${v.season_id}_ep_${v.episode}_r${v.round || 1}`; // revotes are their own round
 
   allVotes.forEach((v) => {
-    const key = `${v.season_id}_ep_${v.episode}`;
+    const key = roundKey(v);
     if (!votesByEpisode[key]) votesByEpisode[key] = {};
     votesByEpisode[key][v.target_participation_id] = (votesByEpisode[key][v.target_participation_id] || 0) + 1;
   });
@@ -602,15 +620,16 @@ app.get("/api/voting-analytics", (req, res) => {
       voter.votes_cast += 1;
       totalVotes += 1;
 
-      if (targetPart && targetPart.final_role === "traitor") {
+      const targetRole = roleAtEpisode(targetPart, v.episode);
+      if (targetRole === "traitor") {
         voter.correct_traitor_votes += 1;
         correctTraitorVotes += 1;
-      } else if (targetPart && targetPart.final_role === "faithful") {
+      } else if (targetRole === "faithful") {
         voter.votes_on_faithfuls += 1;
         votesOnFaithfuls += 1;
       }
 
-      const epVotes = votesByEpisode[`${v.season_id}_ep_${v.episode}`] || {};
+      const epVotes = votesByEpisode[roundKey(v)] || {};
       let maxVotes = 0;
       let majorityTarget = null;
       Object.entries(epVotes).forEach(([tId, count]) => {
@@ -655,9 +674,9 @@ app.get("/api/voting-analytics", (req, res) => {
         episode: v.episode,
         vote_type: v.vote_type,
         voter_name: voterPart ? peopleMap[voterPart.person_id]?.name : "Unknown",
-        voter_role: voterPart ? voterPart.final_role : "unknown",
+        voter_role: roleAtEpisode(voterPart, v.episode) || "unknown",
         target_name: targetPart ? peopleMap[targetPart.person_id]?.name : "Unknown",
-        target_role: targetPart ? targetPart.final_role : "unknown"
+        target_role: roleAtEpisode(targetPart, v.episode) || "unknown"
       };
     })
   });
@@ -703,7 +722,7 @@ app.get("/api/people/:personId/timeline", (req, res) => {
       episode: v.episode,
       order: 2,
       type: "vote_cast",
-      title: `Voted for ${targetName} (${targetPart?.final_role || "unknown"})`,
+      title: `Voted for ${targetName} (${roleAtEpisode(targetPart, v.episode) || "unknown"})`,
       category: "vote_cast",
       result: "vote"
     });
@@ -793,4 +812,8 @@ function startServer(preferredPort) {
   });
 }
 
-startServer(basePort);
+if (require.main === module) {
+  startServer(basePort);
+}
+
+module.exports = { roleAtEpisode };

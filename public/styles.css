@@ -224,15 +224,60 @@ h1 {
   padding: 1rem 1.25rem;
 }
 
-/* Leaderboard */
-.leaderboard-container {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-  min-width: 0;
+/* Sub-tabs: one view at a time, each filling the tab's remaining height */
+.subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.subtab-btn {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.subtab-btn:hover,
+.subtab-btn:focus-visible {
+  background: #e4ecf2;
+}
+
+.subtab-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.subpanel {
+  display: none;
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
+  overflow: auto;
+}
+
+.subpanel.active {
+  display: block;
+}
+
+/* Beats panel-specific display rules (e.g. .sabermetrics-summary's grid) for inactive panels. */
+.tab-content .subpanel:not(.active) {
+  display: none;
+}
+
+.table-box.subpanel {
+  max-height: none;
+}
+
+.sabermetrics-summary.subpanel.active {
+  display: grid;
+  align-content: start;
 }
 
 .chart-box {
@@ -354,17 +399,6 @@ h1 {
   margin-top: 0.2rem;
 }
 
-.voting-section-title {
-  font-weight: 700;
-  font-size: 0.92rem;
-  margin: 0.9rem 0 0.45rem;
-  color: #1e293b;
-}
-
-.mini-log {
-  max-height: 200px;
-}
-
 .analytics-chart {
   display: grid;
   gap: 0.75rem;
@@ -389,7 +423,7 @@ h1 {
 .analytics-bar-line { display: grid; grid-template-columns: 4.5rem 1fr 2.5rem; gap: 0.45rem; align-items: center; font-size: 0.76rem; }
 .analytics-bar-track { height: 0.62rem; overflow: hidden; border-radius: 3px; background: #e2e8f0; }
 .analytics-bar { height: 100%; border-radius: inherit; }
-.analytics-bar.faithful { background: #0f766e; }.analytics-bar.traitor { background: #be123c; }.analytics-bar.murder { background: #7c3aed; }.analytics-bar.banishment { background: #d97706; }.analytics-bar.quit { background: #64748b; }.analytics-bar.finale { background: #2563eb; }.analytics-bar.cities { background: #0f766e; }.analytics-bar.regions { background: #ca8a04; }
+.analytics-bar.faithful { background: #0f766e; }.analytics-bar.traitor { background: #be123c; }.analytics-bar.murder { background: #7c3aed; }.analytics-bar.banishment { background: #d97706; }.analytics-bar.quit { background: #64748b; }.analytics-bar.removed { background: #475569; }.analytics-bar.eliminated { background: #94a3b8; }.analytics-bar.finale { background: #2563eb; }.analytics-bar.cities { background: #0f766e; }.analytics-bar.regions { background: #ca8a04; }
 
 @media (max-width: 620px) {
   .analytics-chart-row { grid-template-columns: 1fr; }
@@ -461,6 +495,8 @@ h1 {
 .funnel-bar.murder { background: #7c3aed; }
 .funnel-bar.banishment { background: #d97706; }
 .funnel-bar.quit { background: #64748b; }
+.funnel-bar.removed { background: #475569; }
+.funnel-bar.eliminated { background: #94a3b8; }
 .funnel-bar.finalists { background: #2563eb; }
 .funnel-bar.winners { background: #ca8a04; }
 

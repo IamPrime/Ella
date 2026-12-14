@@ -4,3 +4,4 @@ node_modules/
 
 # Internal planning doc — not part of the shipped implementation
 reality_competition_analytics_platform.md
+.cache/

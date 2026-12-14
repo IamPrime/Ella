@@ -64,9 +64,10 @@ Then open the printed local URL, usually:
 ├── data/                    # Canonical dataset files
 ├── docs/                    # User and contribution docs
 ├── server.js                # Express API and dataset loading
-├── build_full_dataset.js    # Dataset builder
-├── build_international_dataset.js
+├── build_dataset.js         # Builds data/canonical-data.json (npm run build:data)
+├── geocode_locations.js     # Caches hometown coordinates (OpenStreetMap Nominatim)
 ├── merge_new_editions.js    # International editions merge helper
+├── test/                    # Dataset integrity tests (npm test)
 ├── package.json             # App metadata and scripts
 ├── README.md                # Root project guide
 ├── reality_competition_analytics_platform.md

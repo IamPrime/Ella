@@ -28,7 +28,8 @@ Follow these rules when contributing:
 - `public/app.js` controls the interactive client behavior and D3 rendering.
 - `public/index.html` defines the app shell.
 - `data/` stores canonical JSON records.
-- `build_*.js` and `merge_new_editions.js` generate or extend the dataset.
+- `data/english-editions.js` holds the verified UK/US/AU/NZ/CA seasons, one row per contestant, each season citing its source page. Never fill in a value the source doesn't state: use `null`.
+- `geocode_locations.js` caches hometown coordinates in `data/geocode-cache.json`; `build_dataset.js` (`npm run build:data`) builds `data/canonical-data.json`; `npm test` checks it.
 
 ## Setup for local development
 

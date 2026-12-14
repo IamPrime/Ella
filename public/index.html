@@ -55,6 +55,7 @@
             <option id="outcomeOptionMurderText" value="murder">Murder</option>
             <option id="outcomeOptionQuitText" value="quit">Quit</option>
             <option id="outcomeOptionRemovedText" value="removed">Removed</option>
+            <option id="outcomeOptionEliminatedText" value="eliminated">Eliminated before the game</option>
           </select>
         </label>
         <div class="stats" id="seasonStats"></div>
@@ -105,10 +106,12 @@
               <p class="hint">Distribution and ranking of contestant hometowns & residences derived from canonical records.</p>
             </div>
           </div>
-          <div class="leaderboard-container">
-            <div id="leaderboardChart" class="chart-box"></div>
-            <div id="leaderboardTable" class="table-box"></div>
+          <div class="subtabs" role="tablist">
+            <button type="button" class="subtab-btn active" role="tab" aria-selected="true" aria-controls="leaderboardChart" id="subChartBtn">📊 Chart</button>
+            <button type="button" class="subtab-btn" role="tab" aria-selected="false" aria-controls="leaderboardTable" id="subTableBtn">📋 Table</button>
           </div>
+          <div id="leaderboardChart" class="chart-box subpanel active" role="tabpanel"></div>
+          <div id="leaderboardTable" class="table-box subpanel" role="tabpanel"></div>
         </div>
 
         <!-- Tab 3: Voting Analytics -->
@@ -119,11 +122,14 @@
               <p class="hint">Traitor detection accuracy, false accusation rate, and majority alignment metrics derived from roundtables.</p>
             </div>
           </div>
-          <div class="sabermetrics-summary" id="votingSummaryMetrics"></div>
-          <div class="voting-section-title">Contestant Voting Accuracy & Majority Alignment</div>
-          <div id="votingTableContainer" class="table-box"></div>
-          <div class="voting-section-title">Roundtable Vote Log</div>
-          <div id="rawVoteLogContainer" class="table-box mini-log"></div>
+          <div class="subtabs" role="tablist">
+            <button type="button" class="subtab-btn active" role="tab" aria-selected="true" aria-controls="votingSummaryMetrics" id="subSummaryBtn">📈 Summary</button>
+            <button type="button" class="subtab-btn" role="tab" aria-selected="false" aria-controls="votingTableContainer" id="subAccuracyBtn">🎯 Player accuracy</button>
+            <button type="button" class="subtab-btn" role="tab" aria-selected="false" aria-controls="rawVoteLogContainer" id="subVoteLogBtn">🗳️ Vote log</button>
+          </div>
+          <div class="sabermetrics-summary subpanel active" id="votingSummaryMetrics" role="tabpanel"></div>
+          <div id="votingTableContainer" class="table-box subpanel" role="tabpanel"></div>
+          <div id="rawVoteLogContainer" class="table-box subpanel" role="tabpanel"></div>
         </div>
 
         <div id="tab-outcomes" class="tab-content">
@@ -184,6 +190,7 @@
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <script src="/i18n.js"></script>
     <script src="/app.js"></script>
   </body>
 </html>

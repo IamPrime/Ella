@@ -55,9 +55,10 @@ You should receive a JSON array of countries such as United Kingdom and United S
 │   └── styles.css          # Presentation and layout styles
 ├── data/                   # Canonical dataset JSON files
 ├── server.js               # Express server and API layer
-├── build_full_dataset.js   # Builds the core dataset
-├── build_international_dataset.js
+├── build_dataset.js        # Builds the dataset (npm run build:data)
+├── geocode_locations.js    # Caches hometown coordinates
 ├── merge_new_editions.js   # Merges additional franchise data
+├── test/                   # Dataset integrity tests (npm test)
 ├── package.json            # Node scripts and dependencies
 ├── README.md               # Top-level project overview
 ├── reality_competition_analytics_platform.md
