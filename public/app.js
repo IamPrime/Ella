@@ -374,7 +374,7 @@ function applyStaticTranslations() {
 }
 
 function humanizeLocationType(locationType) {
-  if (!locationType) return "Unknown";
+  if (!locationType) return tr("unknown");
   return locationType
     .split("_")
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
@@ -424,7 +424,7 @@ function applyCountryLanguageKit(country) {
 }
 
 function humanizeTimestamp(isoValue) {
-  if (!isoValue) return "Unknown";
+  if (!isoValue) return tr("unknown");
   const parsed = new Date(isoValue);
   if (Number.isNaN(parsed.getTime())) return isoValue;
 
@@ -538,9 +538,9 @@ function renderShowContext(context) {
 function tooltipHtml(point) {
   return [
     `<strong>${point.name}</strong>`,
-    `${point.franchise_name || ""} S${point.season_number || ""} | <span style="text-transform:capitalize">${point.final_role || ""}</span>`,
+    `${point.franchise_name || ""} S${point.season_number || ""} | <span style="text-transform:capitalize">${point.final_role ? tr(point.final_role) : ""}</span>`,
     `${point.city || ""}, ${point.region || ""}`,
-    `Outcome: ${point.exit_type || "active"}`
+    `${tr("outcome")}: ${tr(point.exit_type || "active")}`
   ].join("<br />");
 }
 
@@ -1278,14 +1278,14 @@ function renderProfileDetails(payload, activeContestant) {
     .map((part) => {
       return `
         <div class="claim">
-          <div><strong>Season:</strong> ${part.season_title}</div>
-          <div><strong>Country:</strong> ${part.country || "Unknown"}</div>
-          <div><strong>Start role:</strong> ${part.starting_role || "Unknown"}</div>
-          <div><strong>Final role:</strong> ${part.final_role || "Unknown"}</div>
-          <div><strong>Episodes:</strong> ${part.starting_episode ?? "?"} to ${part.exit_episode ?? "?"}</div>
-          <div><strong>Placement:</strong> ${part.placement ?? "Unknown"}</div>
-          <div><strong>Outcome:</strong> ${part.exit_type || "Unknown"}</div>
-          <div><strong>Winner:</strong> ${part.winner ? "Yes" : "No"}</div>
+          <div><strong>${tr("season")}:</strong> ${part.season_title}</div>
+          <div><strong>${tr("country")}:</strong> ${part.country || tr("unknown")}</div>
+          <div><strong>${tr("startRole")}:</strong> ${tr(part.starting_role || "unknown")}</div>
+          <div><strong>${tr("finalRole")}:</strong> ${tr(part.final_role || "unknown")}</div>
+          <div><strong>${tr("episodes")}:</strong> ${part.starting_episode ?? "?"}–${part.exit_episode ?? "?"}</div>
+          <div><strong>${tr("placement")}:</strong> ${part.placement ?? tr("unknown")}</div>
+          <div><strong>${tr("outcome")}:</strong> ${tr(part.exit_type || "unknown")}</div>
+          <div><strong>${tr("winner")}:</strong> ${tr(part.winner ? "yes" : "no")}</div>
         </div>
       `;
     })
@@ -1297,12 +1297,12 @@ function renderProfileDetails(payload, activeContestant) {
       const source = locationRow.source;
       return `
         <div class="claim">
-          <div><strong>Type:</strong> ${humanizeLocationType(locationRow.location_type)}</div>
-          <div><strong>Location:</strong> ${location ? `${location.city}, ${location.region}, ${location.country}` : "Unknown"}</div>
-          <div><strong>Coordinates:</strong> ${location ? `${location.latitude}, ${location.longitude}` : "Unknown"}</div>
-          <div><strong>Primary:</strong> ${locationRow.is_primary ? "Yes" : "No"}</div>
-          ${showSources ? `<div><strong>Source:</strong> ${source ? `<a href="${source.url}" target="_blank" rel="noreferrer">${source.title || source.url}</a>` : "Unknown"}</div>` : ""}
-          ${showSources ? `<div><strong>Retrieved:</strong> ${source ? humanizeTimestamp(source.retrieved_at) : "Unknown"}</div>` : ""}
+          <div><strong>${tr("locationType")}:</strong> ${locationRow.location_type === "based_in" ? tr("basedIn") : humanizeLocationType(locationRow.location_type)}</div>
+          <div><strong>${tr("location")}:</strong> ${location ? `${location.city}, ${location.region}, ${location.country}` : tr("unknown")}</div>
+          <div><strong>${tr("coordinates")}:</strong> ${location ? `${location.latitude}, ${location.longitude}` : tr("unknown")}</div>
+          <div><strong>${tr("primary")}:</strong> ${tr(locationRow.is_primary ? "yes" : "no")}</div>
+          ${showSources ? `<div><strong>${tr("source")}:</strong> ${source ? `<a href="${source.url}" target="_blank" rel="noreferrer">${source.title || source.url}</a>` : tr("unknown")}</div>` : ""}
+          ${showSources ? `<div><strong>${tr("retrieved")}:</strong> ${source ? humanizeTimestamp(source.retrieved_at) : tr("unknown")}</div>` : ""}
         </div>
       `;
     })
@@ -1313,31 +1313,31 @@ function renderProfileDetails(payload, activeContestant) {
         .map((claim) => {
           return `
             <div class="claim">
-              <div><strong>Entity:</strong> ${claim.entity_type}</div>
-              <div><strong>Field:</strong> ${claim.field}</div>
-              <div><strong>Value:</strong> ${claim.value}</div>
-              <div><strong>Confidence:</strong> ${claim.confidence ?? "n/a"}</div>
-              <div><strong>Source:</strong> ${claim.source ? `<a href="${claim.source.url}" target="_blank" rel="noreferrer">${claim.source.title || claim.source.url}</a>` : "Unknown"}</div>
+              <div><strong>${tr("entity")}:</strong> ${claim.entity_type}</div>
+              <div><strong>${tr("field")}:</strong> ${claim.field}</div>
+              <div><strong>${tr("value")}:</strong> ${claim.value}</div>
+              <div><strong>${tr("confidence")}:</strong> ${claim.confidence ?? "n/a"}</div>
+              <div><strong>${tr("source")}:</strong> ${claim.source ? `<a href="${claim.source.url}" target="_blank" rel="noreferrer">${claim.source.title || claim.source.url}</a>` : tr("unknown")}</div>
             </div>
           `;
         })
         .join("")
-    : "<p class=\"profile-empty\">No provenance claims found.</p>";
+    : `<p class="profile-empty">${tr("noClaims")}</p>`;
 
   return `
     <div class="profile-head">
       <p class="profile-name">${person.name}</p>
-      <p class="profile-sub">${person.occupation || "Unknown occupation"}</p>
+      <p class="profile-sub">${person.occupation || tr("unknownOccupation")}</p>
       <p class="profile-sub">${activeContestant.city || ""}, ${activeContestant.region || ""}, ${activeContestant.country || ""}</p>
     </div>
-    <div class="row"><strong>Season:</strong> ${activeContestant.franchise_name || ""} Season ${activeContestant.season_number || ""}</div>
-    <div class="row"><strong>Outcome:</strong> ${activeContestant.exit_type || "Unknown"}</div>
-    <div class="row"><strong>Participations:</strong> ${participations.length}</div>
-    <h3>Season Participation History</h3>
-    ${participationRows || "<p class=\"profile-empty\">No participation records.</p>"}
-    <h3>Locations</h3>
-    ${locationRows || "<p class=\"profile-empty\">No location records.</p>"}
-    ${showSources ? `<h3>Provenance Claims</h3>${claimRows}` : ""}
+    <div class="row"><strong>${tr("season")}:</strong> ${activeContestant.franchise_name || ""} S${activeContestant.season_number || ""}</div>
+    <div class="row"><strong>${tr("outcome")}:</strong> ${tr(activeContestant.exit_type || "unknown")}</div>
+    <div class="row"><strong>${tr("participations")}:</strong> ${participations.length}</div>
+    <h3>${tr("participationHistory")}</h3>
+    ${participationRows || `<p class="profile-empty">${tr("noParticipations")}</p>`}
+    <h3>${tr("locationsTitle")}</h3>
+    ${locationRows || `<p class="profile-empty">${tr("noLocations")}</p>`}
+    ${showSources ? `<h3>${tr("provenanceClaims")}</h3>${claimRows}` : ""}
   `;
 }
 
@@ -1374,7 +1374,7 @@ function renderContestantList(contestants) {
             <span class="contestant-title">${row.name}</span>
             <span class="contestant-summary">${profileSummary(row)}</span>
           </button>
-          <div class="contestant-body" data-detail-id="${row.participation_id}">${isActive ? "<div class=\"profile-empty\">Loading profile...</div>" : ""}</div>
+          <div class="contestant-body" data-detail-id="${row.participation_id}">${isActive ? `<div class="profile-empty">${tr("loadingProfile")}</div>` : ""}</div>
         </div>
       `;
     })
@@ -1423,10 +1423,10 @@ async function hydrateActiveContestant() {
   const detailNode = profilePanel.querySelector(`[data-detail-id="${selectedParticipationId}"]`);
   if (!detailNode) return;
 
-  detailNode.innerHTML = "<div class=\"profile-empty\">Loading profile...</div>";
+  detailNode.innerHTML = `<div class="profile-empty">${tr("loadingProfile")}</div>`;
   const payload = await loadProfile(activeContestant.person_id);
   if (!payload) {
-    detailNode.innerHTML = "<div class=\"profile-empty\">Contestant profile unavailable for this selection.</div>";
+    detailNode.innerHTML = `<div class="profile-empty">${tr("profileUnavailable")}</div>`;
     return;
   }
 
