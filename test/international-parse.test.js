@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert");
-const { parseRole, classifyExit } = require("../fetch_international.js");
+const { parseRole, classifyExit, cellText } = require("../fetch_international.js");
 
 test("finish cells in several languages map to exit types", () => {
   assert.strictEqual(classifyExit("Murdered (Episode 2)"), "murder");
@@ -22,4 +22,9 @@ test("role cells give starting role, final role and recruitment episode", () => 
   assert.deepStrictEqual(parseRole("TraitorFaithful (ep 1–4)"), { start: "faithful", final: "traitor", recruited: 4 });
   assert.deepStrictEqual(parseRole("Loyal (1-2) puis Traître"), { start: "faithful", final: "traitor", recruited: 2 });
   assert.deepStrictEqual(parseRole("Žádná"), { start: null, final: null, recruited: null });
+});
+
+test("cellText keeps multi-line cells apart", () => {
+  assert.strictEqual(cellText("Singer<hr />Voice actor"), "Singer / Voice actor");
+  assert.strictEqual(cellText("Writer<br/>Director"), "Writer / Director");
 });

@@ -535,11 +535,16 @@ function renderShowContext(context) {
   `;
 }
 
+// "Ghent, , Belgium" / "India, null, India" -> "Ghent, Belgium" / "India"
+function placeLabel(...parts) {
+  return [...new Set(parts.filter((part) => part && part !== "null"))].join(", ") || tr("unknown");
+}
+
 function tooltipHtml(point) {
   return [
     `<strong>${point.name}</strong>`,
     `${point.franchise_name || ""} S${point.season_number || ""} | <span style="text-transform:capitalize">${point.final_role ? tr(point.final_role) : ""}</span>`,
-    `${point.city || ""}, ${point.region || ""}`,
+    placeLabel(point.city, point.region),
     `${tr("outcome")}: ${tr(point.exit_type || "active")}`
   ].join("<br />");
 }
@@ -1282,7 +1287,9 @@ function renderProfileDetails(payload, activeContestant) {
           <div><strong>${tr("country")}:</strong> ${part.country || tr("unknown")}</div>
           <div><strong>${tr("startRole")}:</strong> ${tr(part.starting_role || "unknown")}</div>
           <div><strong>${tr("finalRole")}:</strong> ${tr(part.final_role || "unknown")}</div>
-          <div><strong>${tr("episodes")}:</strong> ${part.starting_episode ?? "?"}–${part.exit_episode ?? "?"}</div>
+          ${part.starting_episode != null
+            ? `<div><strong>${tr("episodes")}:</strong> ${part.starting_episode}–${part.exit_episode ?? "?"}</div>`
+            : `<div><strong>${tr("exitEpisode")}:</strong> ${part.exit_episode ?? tr("unknown")}</div>`}
           <div><strong>${tr("placement")}:</strong> ${part.placement ?? tr("unknown")}</div>
           <div><strong>${tr("outcome")}:</strong> ${tr(part.exit_type || "unknown")}</div>
           <div><strong>${tr("winner")}:</strong> ${tr(part.winner ? "yes" : "no")}</div>
@@ -1298,7 +1305,7 @@ function renderProfileDetails(payload, activeContestant) {
       return `
         <div class="claim">
           <div><strong>${tr("locationType")}:</strong> ${locationRow.location_type === "based_in" ? tr("basedIn") : humanizeLocationType(locationRow.location_type)}</div>
-          <div><strong>${tr("location")}:</strong> ${location ? `${location.city}, ${location.region}, ${location.country}` : tr("unknown")}</div>
+          <div><strong>${tr("location")}:</strong> ${location ? placeLabel(location.city, location.region, location.country) : tr("unknown")}</div>
           <div><strong>${tr("coordinates")}:</strong> ${location ? `${location.latitude}, ${location.longitude}` : tr("unknown")}</div>
           <div><strong>${tr("primary")}:</strong> ${tr(locationRow.is_primary ? "yes" : "no")}</div>
           ${showSources ? `<div><strong>${tr("source")}:</strong> ${source ? `<a href="${source.url}" target="_blank" rel="noreferrer">${source.title || source.url}</a>` : tr("unknown")}</div>` : ""}
@@ -1328,7 +1335,7 @@ function renderProfileDetails(payload, activeContestant) {
     <div class="profile-head">
       <p class="profile-name">${person.name}</p>
       <p class="profile-sub">${person.occupation || tr("unknownOccupation")}</p>
-      <p class="profile-sub">${activeContestant.city || ""}, ${activeContestant.region || ""}, ${activeContestant.country || ""}</p>
+      <p class="profile-sub">${placeLabel(activeContestant.city, activeContestant.region, activeContestant.country)}</p>
     </div>
     <div class="row"><strong>${tr("season")}:</strong> ${activeContestant.franchise_name || ""} S${activeContestant.season_number || ""}</div>
     <div class="row"><strong>${tr("outcome")}:</strong> ${tr(activeContestant.exit_type || "unknown")}</div>

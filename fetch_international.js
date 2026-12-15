@@ -19,7 +19,7 @@ const decode = (s) => s
   .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const cellText = (html) => decode(html
   .replace(/<sup[\s\S]*?<\/sup>/g, '').replace(/<style[\s\S]*?<\/style>/g, '')
-  .replace(/<br\s*\/?>/g, ' / ').replace(/<[^>]+>/g, ''))
+  .replace(/<(?:br|hr)\s*\/?>|<\/li>\s*<li[^>]*>/g, ' / ').replace(/<[^>]+>/g, ''))
   .replace(/\s*\[[a-z]{2,3}\]/g, '').replace(/\s+/g, ' ').trim();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -247,4 +247,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { parseRole, classifyExit };
+module.exports = { parseRole, classifyExit, cellText };
