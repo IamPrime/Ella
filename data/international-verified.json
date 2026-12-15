@@ -1,5 +1,5 @@
 {
- "retrieved_at": "2026-12-14T05:21:45.429Z",
+ "retrieved_at": "2026-12-15T01:39:15.114Z",
  "franchises": [
   {
    "id": "fr_nl_traitors",
@@ -130,7 +130,7 @@
   {
    "id": "fr_in_traitors",
    "name": "The Traitors (Hindi)",
-   "country": "India",
+   "country": "India (Hindi)",
    "host": "Karan Johar",
    "language": "Hindi",
    "network": "Prime Video",
@@ -139,7 +139,7 @@
   {
    "id": "fr_in_te_traitors",
    "name": "The Traitors (Telugu)",
-   "country": "India",
+   "country": "India (Telugu)",
    "host": "Teja Sajja",
    "language": "Telugu",
    "network": "Prime Video",

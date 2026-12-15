@@ -3274,5 +3274,23 @@
     "latitude": 64.6863136,
     "longitude": 97.7453061,
     "osm_display_name": "Russia"
+  },
+  "India (Hindi)": {
+    "label": "India (Hindi)",
+    "precision": "country",
+    "country": "India",
+    "region": null,
+    "latitude": 22.3511148,
+    "longitude": 78.6677428,
+    "osm_display_name": "India"
+  },
+  "India (Telugu)": {
+    "label": "India (Telugu)",
+    "precision": "country",
+    "country": "India",
+    "region": null,
+    "latitude": 22.3511148,
+    "longitude": 78.6677428,
+    "osm_display_name": "India"
   }
 }

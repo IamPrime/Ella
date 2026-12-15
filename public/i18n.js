@@ -18,7 +18,8 @@ const TRANSLATIONS = {
     placements: "▥ Placement Distribution", placementsTitle: "Placement Distribution", placementsHint: "Finishing placements by starting role.",
     diversity: "◎ Geographic Diversity", diversityTitle: "Geographic Diversity", diversityHint: "Distinct contestant cities and regions by season.",
     subChart: "📊 Chart", subTable: "📋 Table", subSummary: "📈 Summary", subAccuracy: "🎯 Player accuracy", subVoteLog: "🗳️ Vote log",
-    citiesLabel: "Cities", regionsLabel: "Regions", episode: "Episode"
+    citiesLabel: "Cities", regionsLabel: "Regions", episode: "Episode",
+    mapHint: "Hover a point for quick details. Click to open a contestant profile with source claims.", contestantsFound: "{n} contestants found"
   },
   nl: {
     appSubtitle: "Geografie van deelnemers per land en per seizoen, met canonieke data en bronvermelding.",
@@ -37,7 +38,8 @@ const TRANSLATIONS = {
     placements: "▥ Verdeling van eindplaatsen", placementsTitle: "Verdeling van eindplaatsen", placementsHint: "Eindplaatsen per startrol.",
     diversity: "◎ Geografische diversiteit", diversityTitle: "Geografische diversiteit", diversityHint: "Unieke steden en regio's van deelnemers per seizoen.",
     subChart: "📊 Grafiek", subTable: "📋 Tabel", subSummary: "📈 Overzicht", subAccuracy: "🎯 Nauwkeurigheid per speler", subVoteLog: "🗳️ Stemlogboek",
-    citiesLabel: "Steden", regionsLabel: "Regio's", episode: "Aflevering"
+    citiesLabel: "Steden", regionsLabel: "Regio's", episode: "Aflevering",
+    mapHint: "Beweeg over een punt voor snelle details. Klik om een kandidaatprofiel met bronnen te openen.", contestantsFound: "{n} kandidaten gevonden"
   },
   bg: {
     appSubtitle: "География на участниците по държава и сезон с канонични данни и източници.",
@@ -56,7 +58,8 @@ const TRANSLATIONS = {
     placements: "▥ Разпределение на местата", placementsTitle: "Разпределение на местата", placementsHint: "Крайни места според началната роля.",
     diversity: "◎ Географско разнообразие", diversityTitle: "Географско разнообразие", diversityHint: "Различни градове и региони на участниците по сезон.",
     subChart: "📊 Графика", subTable: "📋 Таблица", subSummary: "📈 Обобщение", subAccuracy: "🎯 Точност по играч", subVoteLog: "🗳️ Дневник на гласовете",
-    citiesLabel: "Градове", regionsLabel: "Региони", episode: "Епизод"
+    citiesLabel: "Градове", regionsLabel: "Региони", episode: "Епизод",
+    mapHint: "Задръжте курсора върху точка за кратка информация. Щракнете, за да отворите профила на участника с източници.", contestantsFound: "Намерени участници: {n}"
   },
   cs: {
     appSubtitle: "Geografie soutěžících podle země a řady s kanonickými daty a zdroji.",
@@ -75,7 +78,8 @@ const TRANSLATIONS = {
     placements: "▥ Rozdělení umístění", placementsTitle: "Rozdělení umístění", placementsHint: "Konečná umístění podle počáteční role.",
     diversity: "◎ Geografická rozmanitost", diversityTitle: "Geografická rozmanitost", diversityHint: "Různá města a regiony soutěžících podle řady.",
     subChart: "📊 Graf", subTable: "📋 Tabulka", subSummary: "📈 Přehled", subAccuracy: "🎯 Přesnost hráčů", subVoteLog: "🗳️ Záznam hlasování",
-    citiesLabel: "Města", regionsLabel: "Regiony", episode: "Epizoda"
+    citiesLabel: "Města", regionsLabel: "Regiony", episode: "Epizoda",
+    mapHint: "Najeďte na bod pro rychlé informace. Kliknutím otevřete profil soutěžícího se zdroji.", contestantsFound: "Nalezení soutěžící: {n}"
   },
   et: {
     appSubtitle: "Osalejate geograafia riikide ja hooaegade kaupa, kanooniliste andmete ja allikatega.",
@@ -94,7 +98,8 @@ const TRANSLATIONS = {
     placements: "▥ Kohtade jaotus", placementsTitle: "Kohtade jaotus", placementsHint: "Lõppkohad algrolli järgi.",
     diversity: "◎ Geograafiline mitmekesisus", diversityTitle: "Geograafiline mitmekesisus", diversityHint: "Osalejate erinevad linnad ja piirkonnad hooaegade kaupa.",
     subChart: "📊 Diagramm", subTable: "📋 Tabel", subSummary: "📈 Kokkuvõte", subAccuracy: "🎯 Mängijate täpsus", subVoteLog: "🗳️ Häälte logi",
-    citiesLabel: "Linnad", regionsLabel: "Piirkonnad", episode: "Episood"
+    citiesLabel: "Linnad", regionsLabel: "Piirkonnad", episode: "Episood",
+    mapHint: "Liigu punktile kiirteabe nägemiseks. Klõpsa, et avada osaleja profiil koos allikatega.", contestantsFound: "Leitud osalejaid: {n}"
   },
   fi: {
     appSubtitle: "Kilpailijoiden maantiede maittain ja kausittain kanonisella datalla ja lähteillä.",
@@ -113,7 +118,8 @@ const TRANSLATIONS = {
     placements: "▥ Sijoitusten jakauma", placementsTitle: "Sijoitusten jakauma", placementsHint: "Loppusijoitukset aloitusroolin mukaan.",
     diversity: "◎ Maantieteellinen monimuotoisuus", diversityTitle: "Maantieteellinen monimuotoisuus", diversityHint: "Kilpailijoiden eri kaupungit ja alueet kausittain.",
     subChart: "📊 Kaavio", subTable: "📋 Taulukko", subSummary: "📈 Yhteenveto", subAccuracy: "🎯 Pelaajien osuvuus", subVoteLog: "🗳️ Äänestysloki",
-    citiesLabel: "Kaupungit", regionsLabel: "Alueet", episode: "Jakso"
+    citiesLabel: "Kaupungit", regionsLabel: "Alueet", episode: "Jakso",
+    mapHint: "Vie osoitin pisteen päälle nähdäksesi tiedot. Napsauta avataksesi kilpailijan profiilin lähteineen.", contestantsFound: "Kilpailijoita löytyi: {n}"
   },
   da: {
     appSubtitle: "Deltagernes geografi på lande- og sæsonniveau med kanoniske data og kilder.",
@@ -132,7 +138,8 @@ const TRANSLATIONS = {
     placements: "▥ Fordeling af placeringer", placementsTitle: "Fordeling af placeringer", placementsHint: "Slutplaceringer efter startrolle.",
     diversity: "◎ Geografisk mangfoldighed", diversityTitle: "Geografisk mangfoldighed", diversityHint: "Forskellige byer og regioner blandt deltagerne pr. sæson.",
     subChart: "📊 Diagram", subTable: "📋 Tabel", subSummary: "📈 Oversigt", subAccuracy: "🎯 Spillernes træfsikkerhed", subVoteLog: "🗳️ Stemmelog",
-    citiesLabel: "Byer", regionsLabel: "Regioner", episode: "Episode"
+    citiesLabel: "Byer", regionsLabel: "Regioner", episode: "Episode",
+    mapHint: "Hold markøren over et punkt for hurtige detaljer. Klik for at åbne en deltagerprofil med kilder.", contestantsFound: "{n} deltagere fundet"
   },
   el: {
     appSubtitle: "Γεωγραφία παικτών ανά χώρα και σεζόν, με κανονικά δεδομένα και πηγές.",
@@ -151,7 +158,8 @@ const TRANSLATIONS = {
     placements: "▥ Κατανομή θέσεων", placementsTitle: "Κατανομή θέσεων", placementsHint: "Τελικές θέσεις ανά αρχικό ρόλο.",
     diversity: "◎ Γεωγραφική ποικιλομορφία", diversityTitle: "Γεωγραφική ποικιλομορφία", diversityHint: "Διαφορετικές πόλεις και περιφέρειες παικτών ανά σεζόν.",
     subChart: "📊 Γράφημα", subTable: "📋 Πίνακας", subSummary: "📈 Σύνοψη", subAccuracy: "🎯 Ακρίβεια παικτών", subVoteLog: "🗳️ Αρχείο ψήφων",
-    citiesLabel: "Πόλεις", regionsLabel: "Περιφέρειες", episode: "Επεισόδιο"
+    citiesLabel: "Πόλεις", regionsLabel: "Περιφέρειες", episode: "Επεισόδιο",
+    mapHint: "Περάστε τον δείκτη πάνω από ένα σημείο για γρήγορες λεπτομέρειες. Κάντε κλικ για να ανοίξετε το προφίλ του παίκτη με πηγές.", contestantsFound: "Βρέθηκαν {n} παίκτες"
   },
   fr: {
     appSubtitle: "Géographie des candidats par pays et par saison, avec données canoniques et sources.",
@@ -170,7 +178,8 @@ const TRANSLATIONS = {
     placements: "▥ Répartition des classements", placementsTitle: "Répartition des classements", placementsHint: "Classements finaux selon le rôle initial.",
     diversity: "◎ Diversité géographique", diversityTitle: "Diversité géographique", diversityHint: "Villes et régions distinctes des candidats par saison.",
     subChart: "📊 Graphique", subTable: "📋 Tableau", subSummary: "📈 Résumé", subAccuracy: "🎯 Précision par joueur", subVoteLog: "🗳️ Journal des votes",
-    citiesLabel: "Villes", regionsLabel: "Régions", episode: "Épisode"
+    citiesLabel: "Villes", regionsLabel: "Régions", episode: "Épisode",
+    mapHint: "Survolez un point pour un aperçu. Cliquez pour ouvrir le profil du candidat avec ses sources.", contestantsFound: "{n} candidats trouvés"
   },
   de: {
     appSubtitle: "Geografie der Kandidaten nach Land und Staffel, mit kanonischen Daten und Quellen.",
@@ -189,7 +198,8 @@ const TRANSLATIONS = {
     placements: "▥ Verteilung der Platzierungen", placementsTitle: "Verteilung der Platzierungen", placementsHint: "Endplatzierungen nach Startrolle.",
     diversity: "◎ Geografische Vielfalt", diversityTitle: "Geografische Vielfalt", diversityHint: "Verschiedene Städte und Regionen der Kandidaten je Staffel.",
     subChart: "📊 Diagramm", subTable: "📋 Tabelle", subSummary: "📈 Übersicht", subAccuracy: "🎯 Trefferquote je Spieler", subVoteLog: "🗳️ Stimmprotokoll",
-    citiesLabel: "Städte", regionsLabel: "Regionen", episode: "Folge"
+    citiesLabel: "Städte", regionsLabel: "Regionen", episode: "Folge",
+    mapHint: "Fahre über einen Punkt für Details. Klicke, um ein Kandidatenprofil mit Quellen zu öffnen.", contestantsFound: "{n} Kandidaten gefunden"
   },
   hu: {
     appSubtitle: "A játékosok földrajzi megoszlása országonként és évadonként, kanonikus adatokkal és forrásokkal.",
@@ -208,7 +218,8 @@ const TRANSLATIONS = {
     placements: "▥ Helyezések eloszlása", placementsTitle: "Helyezések eloszlása", placementsHint: "Végső helyezések kezdő szerep szerint.",
     diversity: "◎ Földrajzi sokszínűség", diversityTitle: "Földrajzi sokszínűség", diversityHint: "A játékosok különböző városai és régiói évadonként.",
     subChart: "📊 Diagram", subTable: "📋 Táblázat", subSummary: "📈 Összegzés", subAccuracy: "🎯 Játékosok pontossága", subVoteLog: "🗳️ Szavazási napló",
-    citiesLabel: "Városok", regionsLabel: "Régiók", episode: "Epizód"
+    citiesLabel: "Városok", regionsLabel: "Régiók", episode: "Epizód",
+    mapHint: "Vidd az egeret egy pont fölé a gyors részletekért. Kattints a játékos forrásokkal ellátott profiljáért.", contestantsFound: "{n} játékos található"
   },
   hi: {
     appSubtitle: "देश और सीज़न के स्तर पर प्रतियोगियों का भूगोल, प्रामाणिक डेटा और स्रोतों के साथ।",
@@ -227,7 +238,28 @@ const TRANSLATIONS = {
     placements: "▥ स्थान वितरण", placementsTitle: "स्थान वितरण", placementsHint: "शुरुआती भूमिका के अनुसार अंतिम स्थान।",
     diversity: "◎ भौगोलिक विविधता", diversityTitle: "भौगोलिक विविधता", diversityHint: "हर सीज़न में प्रतियोगियों के अलग-अलग शहर और क्षेत्र।",
     subChart: "📊 चार्ट", subTable: "📋 तालिका", subSummary: "📈 सारांश", subAccuracy: "🎯 खिलाड़ियों की सटीकता", subVoteLog: "🗳️ वोट लॉग",
-    citiesLabel: "शहर", regionsLabel: "क्षेत्र", episode: "एपिसोड"
+    citiesLabel: "शहर", regionsLabel: "क्षेत्र", episode: "एपिसोड",
+    mapHint: "त्वरित जानकारी के लिए किसी बिंदु पर कर्सर रखें। स्रोतों सहित प्रतियोगी की प्रोफ़ाइल खोलने के लिए क्लिक करें।", contestantsFound: "{n} प्रतियोगी मिले"
+  },
+  te: {
+    appSubtitle: "దేశం మరియు సీజన్ స్థాయిలో పోటీదారుల భౌగోళిక వివరాలు, ప్రామాణిక డేటా మరియు మూలాలతో.",
+    filters: "ఫిల్టర్లు", country: "దేశం", season: "సీజన్", role: "పాత్ర", outcome: "ఫలితం",
+    allRoles: "అన్ని పాత్రలు", faithful: "విశ్వాసపాత్రులు", traitor: "ద్రోహి", allOutcomes: "అన్ని ఫలితాలు",
+    winner: "విజేత", finale: "ఫైనల్", banishment: "బహిష్కరణ", murder: "హత్య", quit: "తప్పుకున్నారు", removed: "తొలగించబడ్డారు", eliminated: "ఆటకు ముందే నిష్క్రమించారు",
+    tabMap: "🗺️ పోటీదారుల మ్యాప్", tabLeaderboard: "📊 నగరాల ర్యాంకింగ్", tabVoting: "🎯 ఓటింగ్ విశ్లేషణ", tabTimeline: "⏳ ఆటగాడి కాలక్రమం", tabGraph: "🕸️ సామాజిక నెట్‌వర్క్",
+    allSeasonsInCountry: "దేశంలోని అన్ని సీజన్లు", modeEnglish: "ఇంగ్లీష్", modeCountry: "దేశం", languageModeLabel: "భాష", kitLabel: "భాషా ప్యాక్", localeLabel: "లోకేల్",
+    franchises: "వెర్షన్లు", seasons: "సీజన్లు", contestants: "పోటీదారులు", traitors: "ద్రోహులు", faithfuls: "విశ్వాసపాత్రులు", winners: "విజేతలు", cities: "నగరాలు", countries: "దేశాలు", host: "హోస్ట్", location: "ప్రదేశం", unknown: "తెలియదు",
+    contestantGeography: "పోటీదారుల భౌగోళికం", contestantProfile: "పోటీదారుడి ప్రొఫైల్", showSources: "మూలాలు చూపించు", reset: "రీసెట్", moreAnalytics: "☰ మరిన్ని విశ్లేషణలు",
+    outcomeFunnel: "📉 ఫలితాల ఫన్నెల్", outcomeFunnelTitle: "ఫలితాల ఫన్నెల్", outcomeFunnelHint: "ఫిల్టర్ చేసిన బృందంలో ప్రారంభ పాత్రలు, నిష్క్రమణలు, ఫైనలిస్టులు మరియు విజేతలను పోల్చండి.",
+    fullCast: "ఫిల్టర్ చేసిన బృందం", startingRoles: "ప్రారంభ పాత్రలు", eliminations: "నిష్క్రమణలు", endgame: "చివరి దశ", murdered: "హత్యకు గురయ్యారు", banished: "బహిష్కరించబడ్డారు", finalists: "ఫైనలిస్టులు",
+    survival: "⌛ పాత్ర వారీగా నిలకడ", survivalTitle: "పాత్ర వారీగా నిలకడ", survivalHint: "ప్రారంభ పాత్ర ప్రకారం నిష్క్రమించిన మధ్యస్థ (మీడియన్) ఎపిసోడ్.",
+    winRates: "🏆 గెలుపు రేటు", winRatesTitle: "గెలుపు రేటు", winRatesHint: "ప్రారంభ పాత్ర మరియు వెర్షన్ ప్రకారం గెలుపు శాతం.",
+    eliminationTimeline: "📅 నిష్క్రమణల కాలక్రమం", eliminationsTitle: "నిష్క్రమణల కాలక్రమం", eliminationsHint: "ఎపిసోడ్ వారీగా ఫలితాలు.",
+    placements: "▥ స్థానాల పంపిణీ", placementsTitle: "స్థానాల పంపిణీ", placementsHint: "ప్రారంభ పాత్ర ప్రకారం చివరి స్థానాలు.",
+    diversity: "◎ భౌగోళిక వైవిధ్యం", diversityTitle: "భౌగోళిక వైవిధ్యం", diversityHint: "ప్రతి సీజన్‌లో పోటీదారుల వేర్వేరు నగరాలు మరియు ప్రాంతాలు.",
+    subChart: "📊 చార్ట్", subTable: "📋 పట్టిక", subSummary: "📈 సారాంశం", subAccuracy: "🎯 ఆటగాళ్ల ఖచ్చితత్వం", subVoteLog: "🗳️ ఓట్ల లాగ్",
+    citiesLabel: "నగరాలు", regionsLabel: "ప్రాంతాలు", episode: "ఎపిసోడ్",
+    mapHint: "త్వరిత వివరాల కోసం ఒక బిందువుపై కర్సర్ ఉంచండి. మూలాలతో కూడిన పోటీదారుడి ప్రొఫైల్ తెరవడానికి క్లిక్ చేయండి.", contestantsFound: "{n} పోటీదారులు కనుగొనబడ్డారు"
   },
   he: {
     appSubtitle: "הגאוגרפיה של המתמודדים לפי מדינה ועונה, עם נתונים קנוניים ומקורות.",
@@ -246,7 +278,8 @@ const TRANSLATIONS = {
     placements: "▥ התפלגות מיקומים", placementsTitle: "התפלגות מיקומים", placementsHint: "מיקומים סופיים לפי תפקיד הפתיחה.",
     diversity: "◎ גיוון גאוגרפי", diversityTitle: "גיוון גאוגרפי", diversityHint: "ערים ואזורים שונים של מתמודדים בכל עונה.",
     subChart: "📊 תרשים", subTable: "📋 טבלה", subSummary: "📈 סיכום", subAccuracy: "🎯 דיוק השחקנים", subVoteLog: "🗳️ יומן הצבעות",
-    citiesLabel: "ערים", regionsLabel: "אזורים", episode: "פרק"
+    citiesLabel: "ערים", regionsLabel: "אזורים", episode: "פרק",
+    mapHint: "רחפו מעל נקודה לפרטים מהירים. לחצו כדי לפתוח את פרופיל המתמודד עם מקורות.", contestantsFound: "נמצאו {n} מתמודדים"
   },
   it: {
     appSubtitle: "Geografia dei concorrenti per paese e per stagione, con dati canonici e fonti.",
@@ -265,7 +298,8 @@ const TRANSLATIONS = {
     placements: "▥ Distribuzione dei piazzamenti", placementsTitle: "Distribuzione dei piazzamenti", placementsHint: "Piazzamenti finali per ruolo iniziale.",
     diversity: "◎ Diversità geografica", diversityTitle: "Diversità geografica", diversityHint: "Città e regioni diverse dei concorrenti per stagione.",
     subChart: "📊 Grafico", subTable: "📋 Tabella", subSummary: "📈 Riepilogo", subAccuracy: "🎯 Precisione dei giocatori", subVoteLog: "🗳️ Registro dei voti",
-    citiesLabel: "Città", regionsLabel: "Regioni", episode: "Episodio"
+    citiesLabel: "Città", regionsLabel: "Regioni", episode: "Episodio",
+    mapHint: "Passa sopra un punto per i dettagli. Fai clic per aprire il profilo del concorrente con le fonti.", contestantsFound: "{n} concorrenti trovati"
   },
   nb: {
     appSubtitle: "Deltakernes geografi per land og sesong, med kanoniske data og kilder.",
@@ -284,7 +318,8 @@ const TRANSLATIONS = {
     placements: "▥ Fordeling av plasseringer", placementsTitle: "Fordeling av plasseringer", placementsHint: "Sluttplasseringer etter startrolle.",
     diversity: "◎ Geografisk mangfold", diversityTitle: "Geografisk mangfold", diversityHint: "Ulike byer og regioner blant deltakerne per sesong.",
     subChart: "📊 Diagram", subTable: "📋 Tabell", subSummary: "📈 Oversikt", subAccuracy: "🎯 Spillernes treffsikkerhet", subVoteLog: "🗳️ Stemmelogg",
-    citiesLabel: "Byer", regionsLabel: "Regioner", episode: "Episode"
+    citiesLabel: "Byer", regionsLabel: "Regioner", episode: "Episode",
+    mapHint: "Hold pekeren over et punkt for raske detaljer. Klikk for å åpne en deltakerprofil med kilder.", contestantsFound: "{n} deltakere funnet"
   },
   pl: {
     appSubtitle: "Geografia uczestników według kraju i sezonu, z danymi kanonicznymi i źródłami.",
@@ -303,7 +338,8 @@ const TRANSLATIONS = {
     placements: "▥ Rozkład miejsc", placementsTitle: "Rozkład miejsc", placementsHint: "Miejsca końcowe według roli początkowej.",
     diversity: "◎ Różnorodność geograficzna", diversityTitle: "Różnorodność geograficzna", diversityHint: "Różne miasta i regiony uczestników w każdym sezonie.",
     subChart: "📊 Wykres", subTable: "📋 Tabela", subSummary: "📈 Podsumowanie", subAccuracy: "🎯 Trafność graczy", subVoteLog: "🗳️ Rejestr głosów",
-    citiesLabel: "Miasta", regionsLabel: "Regiony", episode: "Odcinek"
+    citiesLabel: "Miasta", regionsLabel: "Regiony", episode: "Odcinek",
+    mapHint: "Najedź na punkt, aby zobaczyć szczegóły. Kliknij, aby otworzyć profil uczestnika ze źródłami.", contestantsFound: "Znaleziono uczestników: {n}"
   },
   pt: {
     appSubtitle: "Geografia dos concorrentes por país e por temporada, com dados canónicos e fontes.",
@@ -322,7 +358,8 @@ const TRANSLATIONS = {
     placements: "▥ Distribuição das classificações", placementsTitle: "Distribuição das classificações", placementsHint: "Classificações finais por papel inicial.",
     diversity: "◎ Diversidade geográfica", diversityTitle: "Diversidade geográfica", diversityHint: "Cidades e regiões distintas dos concorrentes por temporada.",
     subChart: "📊 Gráfico", subTable: "📋 Tabela", subSummary: "📈 Resumo", subAccuracy: "🎯 Precisão por jogador", subVoteLog: "🗳️ Registo de votos",
-    citiesLabel: "Cidades", regionsLabel: "Regiões", episode: "Episódio"
+    citiesLabel: "Cidades", regionsLabel: "Regiões", episode: "Episódio",
+    mapHint: "Passe o cursor sobre um ponto para ver detalhes. Clique para abrir o perfil do concorrente com fontes.", contestantsFound: "{n} concorrentes encontrados"
   },
   ro: {
     appSubtitle: "Geografia concurenților pe țări și sezoane, cu date canonice și surse.",
@@ -341,7 +378,8 @@ const TRANSLATIONS = {
     placements: "▥ Distribuția clasamentelor", placementsTitle: "Distribuția clasamentelor", placementsHint: "Clasamente finale după rolul inițial.",
     diversity: "◎ Diversitate geografică", diversityTitle: "Diversitate geografică", diversityHint: "Orașe și regiuni distincte ale concurenților pe sezon.",
     subChart: "📊 Grafic", subTable: "📋 Tabel", subSummary: "📈 Rezumat", subAccuracy: "🎯 Precizia jucătorilor", subVoteLog: "🗳️ Jurnalul voturilor",
-    citiesLabel: "Orașe", regionsLabel: "Regiuni", episode: "Episod"
+    citiesLabel: "Orașe", regionsLabel: "Regiuni", episode: "Episod",
+    mapHint: "Treceți cu cursorul peste un punct pentru detalii. Faceți clic pentru a deschide profilul concurentului cu surse.", contestantsFound: "{n} concurenți găsiți"
   },
   es: {
     appSubtitle: "Geografía de los concursantes por país y temporada, con datos canónicos y fuentes.",
@@ -360,7 +398,8 @@ const TRANSLATIONS = {
     placements: "▥ Distribución de posiciones", placementsTitle: "Distribución de posiciones", placementsHint: "Posiciones finales según el rol inicial.",
     diversity: "◎ Diversidad geográfica", diversityTitle: "Diversidad geográfica", diversityHint: "Ciudades y regiones distintas de los concursantes por temporada.",
     subChart: "📊 Gráfico", subTable: "📋 Tabla", subSummary: "📈 Resumen", subAccuracy: "🎯 Precisión por jugador", subVoteLog: "🗳️ Registro de votos",
-    citiesLabel: "Ciudades", regionsLabel: "Regiones", episode: "Episodio"
+    citiesLabel: "Ciudades", regionsLabel: "Regiones", episode: "Episodio",
+    mapHint: "Pasa el cursor sobre un punto para ver detalles. Haz clic para abrir el perfil del concursante con fuentes.", contestantsFound: "{n} concursantes encontrados"
   },
   ru: {
     appSubtitle: "География участников по странам и сезонам — с каноническими данными и источниками.",
@@ -379,7 +418,8 @@ const TRANSLATIONS = {
     placements: "▥ Распределение мест", placementsTitle: "Распределение мест", placementsHint: "Итоговые места по стартовой роли.",
     diversity: "◎ Географическое разнообразие", diversityTitle: "Географическое разнообразие", diversityHint: "Разные города и регионы участников по сезонам.",
     subChart: "📊 Диаграмма", subTable: "📋 Таблица", subSummary: "📈 Сводка", subAccuracy: "🎯 Точность игроков", subVoteLog: "🗳️ Журнал голосований",
-    citiesLabel: "Города", regionsLabel: "Регионы", episode: "Выпуск"
+    citiesLabel: "Города", regionsLabel: "Регионы", episode: "Выпуск",
+    mapHint: "Наведите курсор на точку для краткой информации. Нажмите, чтобы открыть профиль участника с источниками.", contestantsFound: "Найдено участников: {n}"
   },
   sv: {
     appSubtitle: "Deltagarnas geografi per land och säsong, med kanoniska data och källor.",
@@ -398,7 +438,8 @@ const TRANSLATIONS = {
     placements: "▥ Fördelning av placeringar", placementsTitle: "Fördelning av placeringar", placementsHint: "Slutplaceringar per startroll.",
     diversity: "◎ Geografisk mångfald", diversityTitle: "Geografisk mångfald", diversityHint: "Olika städer och regioner bland deltagarna per säsong.",
     subChart: "📊 Diagram", subTable: "📋 Tabell", subSummary: "📈 Översikt", subAccuracy: "🎯 Spelarnas träffsäkerhet", subVoteLog: "🗳️ Röstlogg",
-    citiesLabel: "Städer", regionsLabel: "Regioner", episode: "Avsnitt"
+    citiesLabel: "Städer", regionsLabel: "Regioner", episode: "Avsnitt",
+    mapHint: "Håll muspekaren över en punkt för snabb info. Klicka för att öppna en deltagarprofil med källor.", contestantsFound: "{n} deltagare hittades"
   },
   uk: {
     appSubtitle: "Географія учасників за країною та сезоном на основі канонічних даних і джерел.",
@@ -417,7 +458,8 @@ const TRANSLATIONS = {
     placements: "▥ Розподіл місць", placementsTitle: "Розподіл місць", placementsHint: "Підсумкові місця за стартовою роллю.",
     diversity: "◎ Географічна різноманітність", diversityTitle: "Географічна різноманітність", diversityHint: "Різні міста й регіони учасників за сезонами.",
     subChart: "📊 Діаграма", subTable: "📋 Таблиця", subSummary: "📈 Підсумок", subAccuracy: "🎯 Точність гравців", subVoteLog: "🗳️ Журнал голосувань",
-    citiesLabel: "Міста", regionsLabel: "Регіони", episode: "Епізод"
+    citiesLabel: "Міста", regionsLabel: "Регіони", episode: "Епізод",
+    mapHint: "Наведіть курсор на точку для короткої інформації. Натисніть, щоб відкрити профіль учасника з джерелами.", contestantsFound: "Знайдено учасників: {n}"
   }
 };
 

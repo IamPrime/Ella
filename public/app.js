@@ -22,6 +22,8 @@ const tabNav = document.querySelector(".tab-nav");
 const analyticsMenuHost = analyticsMenuBtn?.closest(".analytics-menu");
 
 const COUNTRY_NAME_LOOKUP = {
+  "India (Hindi)": ["India"],
+  "India (Telugu)": ["India"],
   "United Kingdom": [
     "United Kingdom",
     "UK",
@@ -65,7 +67,8 @@ const COUNTRY_UI_LOCALE_FALLBACK = {
   France: "fr-FR",
   Germany: "de-DE",
   Hungary: "hu-HU",
-  India: "hi-IN",
+  "India (Hindi)": "hi-IN",
+  "India (Telugu)": "te-IN",
   Ireland: "en-IE",
   Israel: "he-IL",
   Italy: "it-IT",
@@ -105,6 +108,7 @@ const LANGUAGE_TO_LOCALE = {
   german: "de-DE",
   hungarian: "hu-HU",
   hindi: "hi-IN",
+  telugu: "te-IN",
   hebrew: "he-IL",
   italian: "it-IT",
   norwegian: "nb-NO",
@@ -342,6 +346,7 @@ function applyStaticTranslations() {
   update("tabDiversityBtnText", tr("diversity"));
   update("tabTimelineBtnText", tr("tabTimeline"));
   update("tabGraphBtnText", tr("tabGraph"));
+  update("mapHintText", tr("mapHint"));
   update("contestantGeographyTitle", tr("contestantGeography"));
   update("contestantProfileTitle", tr("contestantProfile"));
   update("zoomResetBtn", tr("reset"));
@@ -1255,8 +1260,8 @@ async function loadAndRenderSocialGraph() {
    Profile Accordion & List Management
    ========================================================================== */
 function profileSummary(row) {
-  const role = `${row.starting_role || "unknown"} -> ${row.final_role || "unknown"}`;
-  const outcome = row.exit_type || "unknown";
+  const role = `${tr(row.starting_role || "unknown")} -> ${tr(row.final_role || "unknown")}`;
+  const outcome = tr(row.exit_type || "unknown");
   return `${row.franchise_name} S${row.season_number} | ${role} | ${outcome}`;
 }
 
@@ -1381,7 +1386,7 @@ function renderContestantList(contestants) {
         <input id="sourcesToggle" type="checkbox" ${showSources ? "checked" : ""} />
         ${tr("showSources")}
       </label>
-      <span class="profile-count">${currentContestants.length} contestants found</span>
+      <span class="profile-count">${tr("contestantsFound").replace("{n}", currentContestants.length)}</span>
     </div>
     <div class="contestant-list">${itemsHtml}</div>
   `;

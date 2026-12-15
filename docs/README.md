@@ -7,6 +7,7 @@ This folder contains the project documentation for the Reality Competition Analy
 - [Getting Started](./getting-started.md) — install, run, and verify the app locally
 - [User Guide](./user-guide.md) — how to use filters, tabs, and analytics views
 - [Contributing Guide](./contributing.md) — repository workflow, standards, and validation
+- [Data refresh proposal](./data-refresh.md) — refreshing the dataset with a GitHub Action and pull-request review
 
 ## Product specification
 
