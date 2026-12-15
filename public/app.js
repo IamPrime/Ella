@@ -723,14 +723,14 @@ function renderMap(contestants) {
 async function loadAndRenderLeaderboard() {
   const chartBox = document.getElementById("leaderboardChart");
   const tableBox = document.getElementById("leaderboardTable");
-  chartBox.innerHTML = "<div class='profile-empty'>Loading city rankings...</div>";
+  chartBox.innerHTML = `<div class='profile-empty'>${tr("loadingCityRankings")}</div>`;
 
   try {
     const query = buildQueryString();
     const data = await jsonFetch(`/api/leaderboard?${query}`);
 
     if (!data.length) {
-      chartBox.innerHTML = "<div class='profile-empty'>No city data available for this filter.</div>";
+      chartBox.innerHTML = `<div class='profile-empty'>${tr("noCityData")}</div>`;
       tableBox.innerHTML = "";
       return;
     }
@@ -825,7 +825,7 @@ async function loadAndRenderLeaderboard() {
     `;
   } catch (err) {
     console.error("Failed to load leaderboard:", err);
-    chartBox.innerHTML = "<div class='profile-empty'>Unable to load the leaderboard right now. Please try again later.</div>";
+    chartBox.innerHTML = `<div class='profile-empty'>${tr("loadError")}</div>`;
     tableBox.innerHTML = "";
   }
 }
@@ -838,7 +838,7 @@ async function loadAndRenderVotingAnalytics() {
   const tableBox = document.getElementById("votingTableContainer");
   const logBox = document.getElementById("rawVoteLogContainer");
 
-  summaryBox.innerHTML = "<div class='profile-empty'>Computing voting metrics...</div>";
+  summaryBox.innerHTML = `<div class='profile-empty'>${tr("computingVoting")}</div>`;
 
   try {
     const query = buildQueryString();
@@ -933,7 +933,7 @@ async function loadAndRenderVotingAnalytics() {
     `;
   } catch (err) {
     console.error("Failed to load voting analytics:", err);
-    summaryBox.innerHTML = "<div class='profile-empty'>Unable to load voting analytics right now. Please try again later.</div>";
+    summaryBox.innerHTML = `<div class='profile-empty'>${tr("loadError")}</div>`;
   }
 }
 
@@ -942,12 +942,12 @@ async function loadAndRenderVotingAnalytics() {
    =========================================================================== */
 async function loadAndRenderOutcomeFunnel() {
   const root = document.getElementById("outcomeFunnelRoot");
-  root.innerHTML = "<div class='profile-empty'>Loading outcome funnel...</div>";
+  root.innerHTML = `<div class='profile-empty'>${tr("loadingFunnel")}</div>`;
 
   try {
     const funnel = await jsonFetch(`/api/outcome-funnel?${buildQueryString()}`);
     if (!funnel.total) {
-      root.innerHTML = "<div class='profile-empty'>No contestants match the current filters.</div>";
+      root.innerHTML = `<div class='profile-empty'>${tr("noMatchingContestants")}</div>`;
       return;
     }
 
@@ -968,7 +968,7 @@ async function loadAndRenderOutcomeFunnel() {
     `;
   } catch (err) {
     console.error("Failed to load outcome funnel:", err);
-    root.innerHTML = "<div class='profile-empty'>Unable to load the outcome funnel right now. Please try again later.</div>";
+    root.innerHTML = `<div class='profile-empty'>${tr("loadError")}</div>`;
   }
 }
 
@@ -982,14 +982,14 @@ async function loadAndRenderAdvancedAnalytics(tabId) {
   };
   const root = document.getElementById(rootByTab[tabId]);
   if (!root) return;
-  root.innerHTML = "<div class='profile-empty'>Loading analytics...</div>";
+  root.innerHTML = `<div class='profile-empty'>${tr("loadingAnalytics")}</div>`;
 
   try {
     const data = await jsonFetch(`/api/advanced-analytics?${buildQueryString()}`);
     const bar = (label, value, max, type, suffix = "") => `
       <div class="analytics-bar-line"><span>${label}</span><div class="analytics-bar-track"><div class="analytics-bar ${type}" style="width: ${max ? Math.round((value / max) * 100) : 0}%"></div></div><strong>${value}${suffix}</strong></div>`;
     const section = (label, bars) => `<section class="analytics-chart-row"><div class="analytics-chart-label">${label}</div><div class="analytics-bars">${bars}</div></section>`;
-    const empty = "<div class='profile-empty'>No data matches the current filters.</div>";
+    const empty = `<div class='profile-empty'>${tr("noMatchingData")}</div>`;
 
     if (tabId === "tab-survival") {
       const max = Math.max(1, ...data.survival.flatMap((row) => [row.faithful || 0, row.traitor || 0]));
@@ -1014,7 +1014,7 @@ async function loadAndRenderAdvancedAnalytics(tabId) {
     root.innerHTML = data.diversity.length ? data.diversity.map((row) => section(row.label, `${bar(tr("citiesLabel"), row.cities, max, "cities")}${bar(tr("regionsLabel"), row.regions, max, "regions")}`)).join("") : empty;
   } catch (err) {
     console.error("Failed to load advanced analytics:", err);
-    root.innerHTML = "<div class='profile-empty'>Unable to load analytics right now. Please try again later.</div>";
+    root.innerHTML = `<div class='profile-empty'>${tr("loadError")}</div>`;
   }
 }
 
@@ -1050,18 +1050,18 @@ async function loadAndRenderTimeline() {
   const container = document.getElementById("playerTimelineRoot");
 
   if (!personId) {
-    container.innerHTML = "<div class='profile-empty'>No contestants available for this selection.</div>";
+    container.innerHTML = `<div class='profile-empty'>${tr("noContestantsSelection")}</div>`;
     return;
   }
 
-  container.innerHTML = "<div class='profile-empty'>Loading player timeline...</div>";
+  container.innerHTML = `<div class='profile-empty'>${tr("loadingTimeline")}</div>`;
 
   try {
     const data = await jsonFetch(`/api/people/${personId}/timeline`);
     const { person, timeline } = data;
 
     if (!timeline.length) {
-      container.innerHTML = `<div class='profile-empty'>No detailed events recorded for ${person.name}.</div>`;
+      container.innerHTML = `<div class='profile-empty'>${tr("noEvents").replace("{name}", person.name)}</div>`;
       return;
     }
 
@@ -1087,7 +1087,7 @@ async function loadAndRenderTimeline() {
       .join("");
   } catch (err) {
     console.error("Failed to load timeline:", err);
-    container.innerHTML = "<div class='profile-empty'>Unable to load the timeline right now. Please try again later.</div>";
+    container.innerHTML = `<div class='profile-empty'>${tr("loadError")}</div>`;
   }
 }
 
@@ -1118,7 +1118,7 @@ function forceContain(width, height, padding = 40, strength = 0.06) {
 
 async function loadAndRenderSocialGraph() {
   const root = document.getElementById("graphRoot");
-  root.innerHTML = "<div class='profile-empty'>Generating voting network graph...</div>";
+  root.innerHTML = `<div class='profile-empty'>${tr("generatingGraph")}</div>`;
 
   try {
     const query = buildQueryString();
@@ -1126,7 +1126,7 @@ async function loadAndRenderSocialGraph() {
     const { nodes = [], links = [] } = data;
 
     if (!nodes.length) {
-      root.innerHTML = "<div class='profile-empty'>No contestants available for this selection.</div>";
+      root.innerHTML = `<div class='profile-empty'>${tr("noContestantsSelection")}</div>`;
       return;
     }
 
@@ -1257,7 +1257,7 @@ async function loadAndRenderSocialGraph() {
     });
   } catch (err) {
     console.error("Failed to load social graph:", err);
-    root.innerHTML = "<div class='profile-empty'>Unable to load the social graph right now. Please try again later.</div>";
+    root.innerHTML = `<div class='profile-empty'>${tr("loadError")}</div>`;
   }
 }
 
@@ -1364,7 +1364,7 @@ function renderContestantList(contestants) {
   currentContestants = contestants;
 
   if (!currentContestants.length) {
-    profilePanel.innerHTML = "<div class=\"profile-empty\">No contestant profile available for the current filters.</div>";
+    profilePanel.innerHTML = `<div class="profile-empty">${tr("noMatchingContestants")}</div>`;
     return;
   }
 
@@ -1529,6 +1529,6 @@ window.addEventListener("resize", () => {
     await refresh();
   } catch (error) {
     console.error("Failed to initialize app:", error);
-    profilePanel.innerHTML = "<div class=\"profile-empty\">Unable to load data right now. Please refresh the page or try again later.</div>";
+    profilePanel.innerHTML = `<div class="profile-empty">${tr("appLoadError")}</div>`;
   }
 })();
