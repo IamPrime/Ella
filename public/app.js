@@ -14,14 +14,58 @@ const graphZoomInBtn = document.getElementById("graphZoomInBtn");
 const graphZoomOutBtn = document.getElementById("graphZoomOutBtn");
 const graphZoomResetBtn = document.getElementById("graphZoomResetBtn");
 const timelinePlayerSelect = document.getElementById("timelinePlayerSelect");
-const languageKitBadge = document.getElementById("languageKitBadge");
 const languageModeToggle = document.getElementById("languageModeToggle");
 const analyticsMenuBtn = document.getElementById("analyticsMenuBtn");
 const analyticsMenu = document.getElementById("analyticsMenu");
 const tabNav = document.querySelector(".tab-nav");
 const analyticsMenuHost = analyticsMenuBtn?.closest(".analytics-menu");
+const liveStatus = document.getElementById("liveStatus");
+const mapNote = document.getElementById("mapNote");
+const leaderboardNote = document.getElementById("leaderboardNote");
+const rankBySelect = document.getElementById("rankBySelect");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const narrowScreen = window.matchMedia("(max-width: 620px)");
+const filtersBox = document.getElementById("filtersBox");
+const filtersSummary = document.getElementById("filtersSummary");
+// Phones start with the filters folded into their one-line summary; wider screens always show them.
+if (filtersBox && narrowScreen.matches) filtersBox.open = false;
+narrowScreen.addEventListener("change", (event) => {
+  if (!event.matches && filtersBox) filtersBox.open = true;
+  requestAnimationFrame(updateResponsiveTabs);
+});
 
+// Data comes from scraped sources, so every value interpolated into innerHTML goes through esc().
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+}
+
+// Only http(s) links are rendered; anything else (javascript:, data:) becomes no link.
+function safeUrl(url) {
+  try {
+    const parsed = new URL(url, window.location.href);
+    return ["http:", "https:"].includes(parsed.protocol) ? parsed.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function sourceLink(source) {
+  if (!source) return tr("unknown");
+  const href = safeUrl(source.url);
+  const label = esc(source.title || source.url);
+  return href ? `<a href="${esc(href)}" target="_blank" rel="noreferrer">${label}</a>` : label;
+}
+
+// Zoom animations collapse to an instant jump for people who ask for reduced motion.
+function motionMs(ms) {
+  return reduceMotion.matches ? 0 : ms;
+}
+
+// Edition names that differ from the map's country names (the world map calls Czechia "Czech Republic").
 const COUNTRY_NAME_LOOKUP = {
+  "Belgium (Flanders)": ["Belgium"],
+  "Belgium (Wallonia)": ["Belgium"],
+  Czechia: ["Czechia", "Czech Republic"],
   "India (Hindi)": ["India"],
   "India (Telugu)": ["India"],
   "United Kingdom": [
@@ -93,6 +137,7 @@ let activeCountryLanguages = ["English"];
 let useCountryLanguageUi = true;
 let activeUiLanguage = "en";
 const languageKitsByCountry = new Map();
+const RTL_LANGUAGES = ["he"];
 const profileCache = new Map();
 
 const LANGUAGE_TO_LOCALE = {
@@ -125,6 +170,7 @@ const LANGUAGE_TO_LOCALE = {
 const svg = d3
   .select("#mapRoot")
   .append("svg")
+  .attr("role", "group")
   .style("width", "100%")
   .style("height", "100%");
 
@@ -143,15 +189,15 @@ const zoomBehavior = d3.zoom().scaleExtent([0.1, 40]).on("zoom", (event) => {
 svg.call(zoomBehavior).on("dblclick.zoom", null);
 
 zoomInBtn.addEventListener("click", () => {
-  svg.transition().duration(180).call(zoomBehavior.scaleBy, 1.4);
+  svg.transition().duration(motionMs(180)).call(zoomBehavior.scaleBy, 1.4);
 });
 
 zoomOutBtn.addEventListener("click", () => {
-  svg.transition().duration(180).call(zoomBehavior.scaleBy, 0.7);
+  svg.transition().duration(motionMs(180)).call(zoomBehavior.scaleBy, 0.7);
 });
 
 zoomResetBtn.addEventListener("click", () => {
-  svg.transition().duration(220).call(zoomBehavior.transform, d3.zoomIdentity);
+  svg.transition().duration(motionMs(220)).call(zoomBehavior.transform, d3.zoomIdentity);
 });
 
 /* Social Graph pan/zoom (re-bound each render since the graph SVG is rebuilt) */
@@ -160,17 +206,17 @@ let graphSvgSelection = null;
 
 graphZoomInBtn.addEventListener("click", () => {
   if (!graphSvgSelection || !graphZoomBehavior) return;
-  graphSvgSelection.transition().duration(180).call(graphZoomBehavior.scaleBy, 1.4);
+  graphSvgSelection.transition().duration(motionMs(180)).call(graphZoomBehavior.scaleBy, 1.4);
 });
 
 graphZoomOutBtn.addEventListener("click", () => {
   if (!graphSvgSelection || !graphZoomBehavior) return;
-  graphSvgSelection.transition().duration(180).call(graphZoomBehavior.scaleBy, 0.7);
+  graphSvgSelection.transition().duration(motionMs(180)).call(graphZoomBehavior.scaleBy, 0.7);
 });
 
 graphZoomResetBtn.addEventListener("click", () => {
   if (!graphSvgSelection || !graphZoomBehavior) return;
-  graphSvgSelection.transition().duration(220).call(graphZoomBehavior.transform, d3.zoomIdentity);
+  graphSvgSelection.transition().duration(motionMs(220)).call(graphZoomBehavior.transform, d3.zoomIdentity);
 });
 
 /* Tab Switching */
@@ -182,16 +228,21 @@ tabButtons.forEach((btn) => {
     if (!targetTab) return;
     if (activeTab === targetTab) return;
 
-    tabButtons.forEach((b) => b.classList.remove("active"));
+    tabButtons.forEach((b) => {
+      b.classList.remove("active");
+      b.removeAttribute("aria-current");
+    });
     document.querySelectorAll(".tab-content").forEach((panel) => panel.classList.remove("active"));
 
     btn.classList.add("active");
+    btn.setAttribute("aria-current", "true");
     const activePanel = document.getElementById(targetTab);
     if (activePanel) activePanel.classList.add("active");
 
     activeTab = targetTab;
     if (analyticsMenu) analyticsMenu.hidden = true;
     if (analyticsMenuBtn) analyticsMenuBtn.setAttribute("aria-expanded", "false");
+    syncAnalyticsMenuActive();
     handleTabActivation(targetTab);
   });
 });
@@ -211,11 +262,28 @@ document.querySelectorAll(".subtabs").forEach((group) => {
   });
 });
 
-analyticsMenuBtn?.addEventListener("click", () => {
-  const open = analyticsMenu.hidden;
+function setAnalyticsMenuOpen(open) {
   analyticsMenu.hidden = !open;
   analyticsMenuBtn.setAttribute("aria-expanded", String(open));
+}
+
+analyticsMenuBtn?.addEventListener("click", () => setAnalyticsMenuOpen(analyticsMenu.hidden));
+
+// Escape closes the menu and returns focus to its button; a click anywhere outside closes it.
+analyticsMenuHost?.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || analyticsMenu.hidden) return;
+  setAnalyticsMenuOpen(false);
+  analyticsMenuBtn.focus();
 });
+
+document.addEventListener("click", (event) => {
+  if (analyticsMenu && !analyticsMenu.hidden && !analyticsMenuHost.contains(event.target)) setAnalyticsMenuOpen(false);
+});
+
+// Highlight "More analytics" while the active view is one of the tabs folded into its menu.
+function syncAnalyticsMenuActive() {
+  analyticsMenuBtn?.classList.toggle("active", Boolean(analyticsMenu?.querySelector(".active")));
+}
 
 function updateResponsiveTabs() {
   if (!tabNav || !analyticsMenu || !analyticsMenuHost || !analyticsMenuBtn) return;
@@ -227,26 +295,29 @@ function updateResponsiveTabs() {
   const gap = Number.parseFloat(getComputedStyle(tabNav).gap) || 0;
   const availableWidth = tabNav.clientWidth;
   const tabWidth = (buttons) => buttons.reduce((width, button) => width + button.offsetWidth, 0) + Math.max(0, buttons.length - 1) * gap;
-  const allFit = tabWidth(analyticsTabButtons) <= availableWidth;
+  const shownTabs = analyticsTabButtons.filter((button) => !button.hidden);
+  const allFit = tabWidth(shownTabs) <= availableWidth || narrowScreen.matches;
 
   if (allFit) {
     analyticsMenuHost.hidden = true;
     analyticsMenu.hidden = true;
     analyticsMenuBtn.setAttribute("aria-expanded", "false");
+    syncAnalyticsMenuActive();
     return;
   }
 
   const visibleTabs = [];
-  for (const button of analyticsTabButtons) {
+  for (const button of shownTabs) {
     const candidateTabs = [...visibleTabs, button];
     const itemCount = candidateTabs.length + 1;
     if (tabWidth(candidateTabs) + analyticsMenuBtn.offsetWidth + itemCount * gap > availableWidth && visibleTabs.length) break;
     visibleTabs.push(button);
   }
 
-  analyticsTabButtons.slice(visibleTabs.length).forEach((button) => analyticsMenu.appendChild(button));
+  shownTabs.slice(visibleTabs.length).forEach((button) => analyticsMenu.appendChild(button));
   analyticsMenu.hidden = true;
   analyticsMenuBtn.setAttribute("aria-expanded", "false");
+  syncAnalyticsMenuActive();
 }
 
 if (typeof ResizeObserver !== "undefined" && document.querySelector(".main-display")) {
@@ -275,10 +346,21 @@ function handleTabActivation(tabId) {
   }
 }
 
+// Reads a colour token from styles.css :root, so SVG attributes and CSS share one palette.
+// Attributes (not inline styles) keep CSS rules such as the keyboard focus ring able to override them.
+function cssVar(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
 function roleColor(role) {
-  if (role === "traitor") return "#be123c";
-  if (role === "faithful") return "#0f766e";
-  return "#334155";
+  if (role === "traitor") return cssVar("--role-traitor");
+  if (role === "faithful") return cssVar("--role-faithful");
+  return cssVar("--role-unknown");
+}
+
+function rolePill(role) {
+  const known = role === "faithful" || role === "traitor" ? role : "unknown";
+  return `<span class="role-pill ${known}">${esc(tr(role || "unknown"))}</span>`;
 }
 
 function tr(key) {
@@ -365,12 +447,42 @@ function applyStaticTranslations() {
   update("diversityHint", tr("diversityHint"));
   update("subChartBtn", tr("subChart"));
   update("subTableBtn", tr("subTable"));
+  update("subRoundTableBtn", tr("roundtable"));
   update("subSummaryBtn", tr("subSummary"));
   update("subAccuracyBtn", tr("subAccuracy"));
   update("subVoteLogBtn", tr("subVoteLog"));
   update("languageModeEnglishText", tr("modeEnglish"));
   update("languageModeCountryText", tr("modeCountry"));
+  update("leaderboardTitle", tr("leaderboardTitle"));
+  update("leaderboardHint", tr("leaderboardHint"));
+  update("votingTitle", tr("votingTitle"));
+  update("votingHint", tr("votingHint"));
+  update("timelineTitle", tr("timelineTitle"));
+  update("timelineHint", tr("timelineHint"));
+  update("selectPlayerText", tr("selectPlayer"));
+  update("graphTitle", tr("graphTitle"));
+  update("graphHint", tr("graphHint"));
+  update("rankByLabel", tr("rankBy"));
+  update("languageLabelText", tr("languageModeLabel"));
+  update("legendFaithful", tr("faithful"));
+  update("legendTraitor", tr("traitor"));
+  update("legendWinner", tr("winner"));
+  if (rankBySelect) ["total", "traitors", "faithfuls", "winners"].forEach((key, i) => { rankBySelect.options[i].textContent = tr(key); });
+  ["zoomInBtn", "graphZoomInBtn"].forEach((id) => setLabel(id, tr("zoomIn")));
+  ["zoomOutBtn", "graphZoomOutBtn"].forEach((id) => setLabel(id, tr("zoomOut")));
+  // The name keeps the visible words (WCAG 2.5.3); the longer explanation is the description.
+  if (languageModeToggle) languageModeToggle.setAttribute("aria-label", `${tr("modeEnglish")} / ${tr("modeCountry")}`);
+  update("languageSwitchHint", tr("languageSwitchLabel"));
+  mapRoot.querySelector("svg")?.setAttribute("aria-label", tr("contestantGeography"));
   requestAnimationFrame(updateResponsiveTabs);
+}
+
+// Icon-only buttons: the accessible name and the hover tooltip say the same thing.
+function setLabel(id, label) {
+  const node = document.getElementById(id);
+  if (!node) return;
+  node.setAttribute("aria-label", label);
+  node.title = label;
 }
 
 function humanizeLocationType(locationType) {
@@ -413,14 +525,9 @@ function applyCountryLanguageKit(country) {
   const languagePrefix = String(activeLocale).split("-")[0].toLowerCase();
   activeUiLanguage = TRANSLATIONS[languagePrefix] ? languagePrefix : "en";
   document.documentElement.lang = String(activeLocale).split("-")[0];
+  document.documentElement.dir = RTL_LANGUAGES.includes(activeUiLanguage) ? "rtl" : "ltr";
 
   applyStaticTranslations();
-
-  if (languageKitBadge) {
-    const kitText = kit.languages.join(", ");
-    const mode = useCountryLanguageUi ? tr("modeCountry") : tr("modeEnglish");
-    languageKitBadge.textContent = `${tr("languageModeLabel")}: ${mode} | ${tr("kitLabel")}: ${kitText} | ${tr("localeLabel")}: ${activeLocale}`;
-  }
 }
 
 function humanizeTimestamp(isoValue) {
@@ -494,7 +601,7 @@ function fillSeasonFilter(seasons) {
     .forEach((season) => {
       const option = document.createElement("option");
       option.value = season.id;
-      option.textContent = `${season.franchise_name} - Season ${season.season_number}`;
+      option.textContent = `${season.franchise_name} - ${tr("season")} ${season.season_number}`;
       seasonFilter.appendChild(option);
     });
 
@@ -530,30 +637,58 @@ function renderShowContext(context) {
   const venues = context.venues && context.venues.length ? context.venues.join(", ") : tr("unknown");
 
   showContextPanel.innerHTML = `
-    <div><strong>${tr("host")}:</strong> ${hosts}</div>
-    <div><strong>${tr("location")}:</strong> ${venues}</div>
+    <div><strong>${tr("host")}:</strong> ${esc(hosts)}</div>
+    <div><strong>${tr("location")}:</strong> ${esc(venues)}</div>
   `;
 }
 
-// "Ghent, , Belgium" / "India, null, India" -> "Ghent, Belgium" / "India"
+// "Ghent, , Belgium" / "India, null, India" -> "Ghent, Belgium" / "India". Returns escaped HTML.
+// A birthplace says so: it is where someone came from, not necessarily where they live.
+function bornPrefix(row) {
+  return row.location_type === "born_in" ? `${tr("bornIn")}: ` : "";
+}
+
 function placeLabel(...parts) {
-  return [...new Set(parts.filter((part) => part && part !== "null"))].join(", ") || tr("unknown");
+  return esc([...new Set(parts.filter((part) => part && part !== "null"))].join(", ") || tr("unknown"));
 }
 
 function tooltipHtml(point) {
   return [
-    `<strong>${point.name}</strong>`,
-    `${point.franchise_name || ""} S${point.season_number || ""} | <span style="text-transform:capitalize">${point.final_role ? tr(point.final_role) : ""}</span>`,
-    placeLabel(point.city, point.region),
+    `<strong>${esc(point.name)}</strong>`,
+    `${esc(point.franchise_name)} S${esc(point.season_number)} | <span style="text-transform:capitalize">${point.final_role ? tr(point.final_role) : ""}</span>`,
+    bornPrefix(point) + placeLabel(point.city, point.region),
     `${tr("outcome")}: ${tr(point.exit_type || "active")}`
   ].join("<br />");
 }
 
 function showTooltip(event, htmlContent) {
+  showTooltipAt(event.clientX, event.clientY, htmlContent);
+}
+
+function showTooltipAt(x, y, htmlContent) {
   tooltip.hidden = false;
   tooltip.innerHTML = htmlContent;
-  tooltip.style.left = `${event.clientX + 14}px`;
-  tooltip.style.top = `${event.clientY + 14}px`;
+  tooltip.style.left = `${x + 14}px`;
+  tooltip.style.top = `${y + 14}px`;
+}
+
+// Map points and graph nodes: focusable, named, and opened with Enter or Space, with the
+// hover tooltip shown next to the focused element.
+function makeKeyboardTarget(selection, label, html, onActivate) {
+  selection
+    .attr("tabindex", 0)
+    .attr("role", "button")
+    .attr("aria-label", label)
+    .on("focus", (event, d) => {
+      const box = event.currentTarget.getBoundingClientRect();
+      showTooltipAt(box.right, box.top, html(d));
+    })
+    .on("blur", hideTooltip)
+    .on("keydown", (event, d) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      onActivate(d);
+    });
 }
 
 function hideTooltip() {
@@ -609,6 +744,13 @@ function isCountrySelectedFeature(feature, country, selectedFeature) {
   return featureMatchesCountry(feature, aliases, codes);
 }
 
+// A country's largest landmass: France without French Guiana, the United States without Alaska.
+function mainland(feature) {
+  if (feature.geometry.type !== "MultiPolygon") return feature;
+  const polygons = feature.geometry.coordinates.map((coordinates) => ({ type: "Polygon", coordinates }));
+  return { type: "Feature", properties: feature.properties, geometry: d3.greatest(polygons, (polygon) => d3.geoArea(polygon)) };
+}
+
 function pointFeatureCollection(contestants) {
   return {
     type: "FeatureCollection",
@@ -629,6 +771,9 @@ function pointFeatureCollection(contestants) {
 function renderMap(contestants) {
   if (!worldGeoJson) return;
   const mapContestants = (contestants || []).filter((c) => c.latitude !== null && c.longitude !== null);
+  const unplaced = (contestants || []).length - mapContestants.length;
+  mapNote.hidden = !unplaced;
+  mapNote.textContent = tr("noCityOnRecord").replace("{n}", unplaced);
   const { width, height } = dimensions(mapRoot);
   svg.attr("viewBox", `0 0 ${width} ${height}`);
 
@@ -637,12 +782,15 @@ function renderMap(contestants) {
 
   const activeCountry = countryFilter.value;
   const countryFeature = featureForCountry(countryFilter.value);
-  const usePointFitForCountry = activeCountry === "United Kingdom" && mapContestants.length > 1;
+  // Fit to the contestants inside the country (a cast member from abroad would zoom out to the world).
+  const home = countryFeature ? mapContestants.filter((c) => d3.geoContains(countryFeature, [c.longitude, c.latitude])) : [];
+  const spread = new Set(home.map((c) => `${c.longitude},${c.latitude}`)).size > 1;
+  const pad = Math.min(128, width / 6, height / 6);
 
-  if (usePointFitForCountry) {
-    projection.fitExtent([[128, 128], [width - 128, height - 128]], pointFeatureCollection(mapContestants));
+  if (countryFeature && spread) {
+    projection.fitExtent([[pad, pad], [width - pad, height - pad]], pointFeatureCollection(home));
   } else if (countryFeature) {
-    projection.fitExtent([[64, 64], [width - 64, height - 64]], countryFeature);
+    projection.fitExtent([[64, 64], [width - 64, height - 64]], mainland(countryFeature));
   } else if (mapContestants.length > 1) {
     projection.fitExtent([[72, 72], [width - 72, height - 72]], pointFeatureCollection(mapContestants));
   } else {
@@ -664,7 +812,7 @@ function renderMap(contestants) {
     .attr("y", 0)
     .attr("width", width)
     .attr("height", height)
-    .attr("fill", "#dff5ff");
+    .attr("fill", cssVar("--map-ocean"));
 
   mapLayer
     .selectAll("path.country")
@@ -674,11 +822,11 @@ function renderMap(contestants) {
     .attr("d", pathGenerator)
     .attr("fill", (feature) => {
       if (isCountrySelectedFeature(feature, activeCountry, countryFeature)) {
-        return "#d0f5e8";
+        return cssVar("--map-land-selected");
       }
-      return "#f8fbff";
+      return cssVar("--map-land");
     })
-    .attr("stroke", "#97a6b5")
+    .attr("stroke", cssVar("--map-border"))
     .attr("stroke-width", (feature) => {
       if (isCountrySelectedFeature(feature, activeCountry, countryFeature)) {
         return 1.8;
@@ -686,35 +834,85 @@ function renderMap(contestants) {
       return 0.6;
     });
 
-  mapContestants.forEach((point) => {
+  // Labels keep clear of every point and of each other.
+  const placed = mapContestants.map((c) => projection([c.longitude, c.latitude])).filter(Boolean)
+    .map(([px, py]) => ({ x: px - 8, y: py - 8, width: 16, height: 16 }));
+  const labelled = new Set();
+  const clear = (box) => !placed.some((b) => box.x < b.x + b.width && b.x < box.x + box.width && box.y < b.y + b.height && b.y < box.y + box.height);
+  [...mapContestants].sort((a, b) => !a.city - !b.city).forEach((point) => {
     const projected = projection([point.longitude, point.latitude]);
     if (!projected) return;
 
     const [x, y] = projected;
 
-    pointsLayer
+    if (point.winner) {
+      pointsLayer
+        .append("circle")
+        .attr("cx", x)
+        .attr("cy", y)
+        .attr("r", 11)
+        .attr("fill", "none")
+        .attr("stroke", cssVar("--winner-ring"))
+        .attr("stroke-width", 2)
+        .attr("pointer-events", "none");
+    }
+
+    const circle = pointsLayer
       .append("circle")
+      .datum(point)
       .attr("class", "contestant-point")
       .attr("cx", x)
       .attr("cy", y)
       .attr("r", 7)
       .attr("fill", roleColor(point.final_role))
       .attr("fill-opacity", 0.9)
-      .attr("stroke", point.winner ? "#f59e0b" : "#ffffff")
-      .attr("stroke-width", point.winner ? 3 : 1.4)
+      .attr("stroke", cssVar("--point-stroke"))
+      .attr("stroke-width", 1.4)
       .style("cursor", "pointer")
       .on("mousemove", (event) => showTooltip(event, tooltipHtml(point)))
       .on("mouseleave", hideTooltip)
       .on("click", () => selectContestantByPerson(point.person_id));
+    makeKeyboardTarget(
+      circle,
+      `${point.name}, ${point.final_role ? tr(point.final_role) : ""}, ${[point.city, point.region].filter(Boolean).join(", ")}`,
+      tooltipHtml,
+      (d) => selectContestantByPerson(d.person_id)
+    );
 
-    labelsLayer
+    const place = `${x},${y},${point.city || point.region}`;
+    if (labelled.has(place)) return;
+    labelled.add(place);
+    const label = labelsLayer
       .append("text")
       .attr("x", x + 10)
       .attr("y", y - 9)
-      .attr("font-size", 10)
-      .attr("fill", "#1f2937")
-      .text(point.city);
+      .attr("font-size", 12)
+      .attr("fill", cssVar("--chart-label"))
+      .text(point.city || point.region);
+    // Right of the point, else left of it, else no label (the point still has its tooltip).
+    let box = label.node().getBBox();
+    if (box.x + box.width > width - 4 || !clear(box)) {
+      label.attr("x", x - 10).attr("text-anchor", "end");
+      box = label.node().getBBox();
+    }
+    if (box.x < 4 || !clear(box)) label.remove();
+    else placed.push(box);
   });
+
+  // When nobody in the country has a city, they get one marker in the middle of it, not a dot each at a
+  // made-up spot. Where some do have dots, the note under the map counts the rest.
+  const centre = countryFeature && unplaced && !home.length ? projection(d3.geoCentroid(mainland(countryFeature))) : null;
+  if (centre) {
+    const [x, y] = centre;
+    const marker = pointsLayer.append("g").attr("class", "country-marker").attr("pointer-events", "none");
+    marker.append("circle").attr("cx", x).attr("cy", y).attr("r", 16)
+      .attr("fill", cssVar("--map-ocean")).attr("fill-opacity", 0.75)
+      .attr("stroke", cssVar("--chart-label")).attr("stroke-width", 1.4).attr("stroke-dasharray", "3 3");
+    marker.append("text").attr("x", x).attr("y", y).attr("dy", "0.35em").attr("text-anchor", "middle")
+      .attr("font-size", 12).attr("font-weight", 700).attr("fill", cssVar("--chart-label")).text(unplaced);
+    marker.append("text").attr("x", x).attr("y", y + 32).attr("text-anchor", "middle")
+      .attr("font-size", 12).attr("fill", cssVar("--chart-label")).text(tr("noCityOnRecord").replace("{n}", unplaced));
+  }
 }
 
 /* ==========================================================================
@@ -727,18 +925,29 @@ async function loadAndRenderLeaderboard() {
 
   try {
     const query = buildQueryString();
-    const data = await jsonFetch(`/api/leaderboard?${query}`);
+    const metric = rankBySelect?.value || "total_contestants";
+    const data = (await jsonFetch(`/api/leaderboard?${query}`))
+      .filter((d) => d[metric] > 0)
+      .sort((a, b) => b[metric] - a[metric] || b.total_contestants - a.total_contestants || a.city.localeCompare(b.city, activeLocale || undefined));
+    // Tied cities share a rank (1, 1, 3), so alphabetical order is never read as a ranking.
+    data.forEach((d, i) => { d.rank = i && d[metric] === data[i - 1][metric] ? data[i - 1].rank : i + 1; });
+
+    const noCity = currentContestants.filter((c) => !c.city).length;
+    leaderboardNote.hidden = !noCity;
+    leaderboardNote.textContent = tr("noCityOnRecord").replace("{n}", noCity);
 
     if (!data.length) {
       chartBox.innerHTML = `<div class='profile-empty'>${tr("noCityData")}</div>`;
       tableBox.innerHTML = "";
       return;
     }
+    const barColor = cssVar({ traitors_count: "--role-traitor", faithfuls_count: "--role-faithful", winners_count: "--winner-ring" }[metric] || "--ink-3");
 
     // Render D3 Bar Chart
     chartBox.innerHTML = "";
-    const width = chartBox.clientWidth || 550;
-    const height = Math.max(data.length * 30 + 20, chartBox.clientHeight - 30); // fill the panel, scroll if longer
+    const pad = parseFloat(getComputedStyle(chartBox).paddingLeft) * 2;
+    const width = chartBox.clientWidth - pad || 550;
+    const height = Math.max(data.length * 30 + 20, chartBox.clientHeight - pad); // fill the panel, scroll if longer
 
     const svgBar = d3
       .select("#leaderboardChart")
@@ -746,8 +955,9 @@ async function loadAndRenderLeaderboard() {
       .attr("width", width)
       .attr("height", height);
 
-    const maxCount = d3.max(data, (d) => d.total_contestants) || 1;
-    const x = d3.scaleLinear().domain([0, maxCount]).range([120, width - 40]);
+    const maxCount = d3.max(data, (d) => d[metric]) || 1;
+    const labelWidth = Math.min(200, 16 + 7 * d3.max(data, (d) => d.city.length));
+    const x = d3.scaleLinear().domain([0, maxCount]).range([labelWidth, width - 40]);
     const y = d3.scaleBand().domain(data.map((d) => d.city)).range([10, height - 10]).padding(0.25);
 
     // Bars
@@ -756,11 +966,11 @@ async function loadAndRenderLeaderboard() {
       .data(data)
       .join("rect")
       .attr("class", "bar")
-      .attr("x", 120)
+      .attr("x", labelWidth)
       .attr("y", (d) => y(d.city))
-      .attr("width", (d) => Math.max(4, x(d.total_contestants) - 120))
+      .attr("width", (d) => Math.max(4, x(d[metric]) - labelWidth))
       .attr("height", y.bandwidth())
-      .attr("fill", "var(--accent)")
+      .attr("fill", barColor)
       .attr("rx", 4);
 
     // City Labels
@@ -769,12 +979,12 @@ async function loadAndRenderLeaderboard() {
       .data(data)
       .join("text")
       .attr("class", "label")
-      .attr("x", 110)
+      .attr("x", labelWidth - 10)
       .attr("y", (d) => y(d.city) + y.bandwidth() / 2 + 4)
       .attr("text-anchor", "end")
-      .attr("font-size", "11px")
+      .attr("font-size", "13px")
       .attr("font-weight", "600")
-      .attr("fill", "#334155")
+      .attr("fill", cssVar("--ink-2"))
       .text((d) => d.city);
 
     // Value Labels
@@ -783,39 +993,41 @@ async function loadAndRenderLeaderboard() {
       .data(data)
       .join("text")
       .attr("class", "value")
-      .attr("x", (d) => x(d.total_contestants) + 6)
+      .attr("x", (d) => x(d[metric]) + 6)
       .attr("y", (d) => y(d.city) + y.bandwidth() / 2 + 4)
-      .attr("font-size", "11px")
+      .attr("font-size", "13px")
       .attr("font-weight", "700")
-      .attr("fill", "var(--accent)")
-      .text((d) => d.total_contestants);
+      .attr("fill", cssVar("--ink-2"))
+      .text((d) => d[metric]);
 
     // Render Table
     tableBox.innerHTML = `
       <table class="data-table">
         <thead>
           <tr>
-            <th>Rank</th>
-            <th>City</th>
-            <th>Country</th>
-            <th>Total</th>
-            <th>Faithfuls</th>
-            <th>Traitors</th>
-            <th>Winners</th>
+            <th class="num">${tr("rank")}</th>
+            <th>${tr("city")}</th>
+            <th>${tr("country")}</th>
+            <th class="num">${tr("total")}</th>
+            <th class="num">${tr("faithfuls")}</th>
+            <th class="num">${tr("traitors")}</th>
+            <th class="num">${tr("winners")}</th>
+            <th>${tr("contestants")}</th>
           </tr>
         </thead>
         <tbody>
           ${data
             .map(
-              (item, i) => `
+              (item) => `
             <tr>
-              <td><span class="rank-badge">${i + 1}</span></td>
-              <td><strong>${item.city}</strong></td>
-              <td>${item.country}</td>
-              <td><strong>${item.total_contestants}</strong></td>
-              <td><span class="role-pill faithful">${item.faithfuls_count}</span></td>
-              <td><span class="role-pill traitor">${item.traitors_count}</span></td>
-              <td><span class="role-pill winner">${item.winners_count}</span></td>
+              <td class="num"><span class="rank-badge">${item.rank}</span></td>
+              <td><strong>${esc(item.city)}</strong></td>
+              <td>${esc(item.country)}</td>
+              <td class="num"><strong>${item.total_contestants}</strong></td>
+              <td class="num">${countPill(item.faithfuls_count, "faithful")}</td>
+              <td class="num">${countPill(item.traitors_count, "traitor")}</td>
+              <td class="num">${countPill(item.winners_count, "winner")}</td>
+              <td class="names-cell">${item.contestants.map((c, i, all) => `<span class="name-item"><button type="button" class="link-btn" data-person-id="${esc(c.person_id)}">${esc(c.name)}</button>${i < all.length - 1 ? "," : ""}</span>`).join(" ")}</td>
             </tr>
           `
             )
@@ -830,6 +1042,18 @@ async function loadAndRenderLeaderboard() {
   }
 }
 
+// A zero is not a role: show it plainly, and colour only real counts.
+function countPill(count, kind) {
+  return count ? `<span class="role-pill ${kind}">${count}</span>` : `<span class="count-zero">0</span>`;
+}
+
+// Names in the leaderboard table open that contestant's profile.
+document.getElementById("leaderboardTable").addEventListener("click", (event) => {
+  const button = event.target.closest(".link-btn");
+  if (button) selectContestantByPerson(button.dataset.personId);
+});
+rankBySelect?.addEventListener("change", loadAndRenderLeaderboard);
+
 /* ==========================================================================
    TAB 3: Voting Analytics & Sabermetrics
    ========================================================================== */
@@ -839,28 +1063,36 @@ async function loadAndRenderVotingAnalytics() {
   const logBox = document.getElementById("rawVoteLogContainer");
 
   summaryBox.innerHTML = `<div class='profile-empty'>${tr("computingVoting")}</div>`;
+  roundTableView.innerHTML = summaryBox.innerHTML;
 
   try {
     const query = buildQueryString();
     const data = await jsonFetch(`/api/voting-analytics?${query}`);
     const { summary, contestants, raw_votes } = data;
 
+    if (!summary.total_votes_cast) {
+      [roundTableView, summaryBox, tableBox, logBox].forEach((box) => { box.innerHTML = `<div class='profile-empty'>${tr("noVoteData")}</div>`; });
+      return;
+    }
+
+    renderRoundTable(raw_votes);
+
     summaryBox.innerHTML = `
       <div class="metric-card">
         <div class="metric-num">${summary.total_votes_cast}</div>
-        <div class="metric-label">Total Votes Cast</div>
+        <div class="metric-label">${tr("votesCast")}</div>
       </div>
       <div class="metric-card">
         <div class="metric-num">${summary.traitor_detection_accuracy}%</div>
-        <div class="metric-label">Traitor Accuracy</div>
+        <div class="metric-label">${tr("traitorAccuracy")}</div>
       </div>
       <div class="metric-card">
         <div class="metric-num red">${summary.false_accusation_rate}%</div>
-        <div class="metric-label">False Accusations</div>
+        <div class="metric-label">${tr("falseAccusations")}</div>
       </div>
       <div class="metric-card">
         <div class="metric-num">${summary.total_contestants}</div>
-        <div class="metric-label">Active Players</div>
+        <div class="metric-label">${tr("contestants")}</div>
       </div>
     `;
 
@@ -868,15 +1100,15 @@ async function loadAndRenderVotingAnalytics() {
       <table class="data-table">
         <thead>
           <tr>
-            <th>Contestant</th>
-            <th>Role</th>
-            <th>Season</th>
-            <th>Votes Cast</th>
-            <th>Traitor Hits</th>
-            <th>False Accusations</th>
-            <th>Votes Received</th>
-            <th>Majority %</th>
-            <th>Accuracy %</th>
+            <th>${tr("contestant")}</th>
+            <th>${tr("role")}</th>
+            <th>${tr("season")}</th>
+            <th class="num">${tr("votesCast")}</th>
+            <th class="num">${tr("traitorHits")}</th>
+            <th class="num">${tr("falseAccusations")}</th>
+            <th class="num">${tr("votesReceived")}</th>
+            <th class="num">${tr("majorityPct")}</th>
+            <th class="num">${tr("accuracyPct")}</th>
           </tr>
         </thead>
         <tbody>
@@ -884,15 +1116,15 @@ async function loadAndRenderVotingAnalytics() {
             .map(
               (c) => `
             <tr>
-              <td><a href="javascript:void(0)" onclick="selectContestantByPerson('${c.person_id}')"><strong>${c.name}</strong></a></td>
-              <td><span class="role-pill ${c.final_role || "unknown"}">${c.final_role || "unknown"}</span></td>
-              <td>${c.season_title}</td>
-              <td>${c.votes_cast}</td>
-              <td>${c.correct_traitor_votes}</td>
-              <td>${c.votes_on_faithfuls}</td>
-              <td>${c.votes_received}</td>
-              <td><strong>${c.majority_alignment_rate}%</strong></td>
-              <td><strong>${c.accuracy_rate}%</strong></td>
+              <td><button type="button" class="link-btn" data-person-id="${esc(c.person_id)}">${esc(c.name)}</button></td>
+              <td>${rolePill(c.final_role)}</td>
+              <td>${esc(c.season_title)}</td>
+              <td class="num">${c.votes_cast}</td>
+              <td class="num">${c.correct_traitor_votes}</td>
+              <td class="num">${c.votes_on_faithfuls}</td>
+              <td class="num">${c.votes_received}</td>
+              <td class="num"><strong>${c.majority_alignment_rate}%</strong></td>
+              <td class="num"><strong>${c.accuracy_rate}%</strong></td>
             </tr>
           `
             )
@@ -905,12 +1137,12 @@ async function loadAndRenderVotingAnalytics() {
       <table class="data-table">
         <thead>
           <tr>
-            <th>Episode</th>
-            <th>Voter</th>
-            <th>Voter Role</th>
-            <th>Target Accused</th>
-            <th>Target Role</th>
-            <th>Type</th>
+            <th class="num">${tr("episode")}</th>
+            <th>${tr("voter")}</th>
+            <th>${tr("voterRole")}</th>
+            <th>${tr("targetAccused")}</th>
+            <th>${tr("targetRole")}</th>
+            <th>${tr("voteType")}</th>
           </tr>
         </thead>
         <tbody>
@@ -918,12 +1150,12 @@ async function loadAndRenderVotingAnalytics() {
             .map(
               (v) => `
             <tr>
-              <td>Ep ${v.episode}</td>
-              <td><strong>${v.voter_name}</strong></td>
-              <td><span class="role-pill ${v.voter_role}">${v.voter_role}</span></td>
-              <td><strong>${v.target_name}</strong></td>
-              <td><span class="role-pill ${v.target_role}">${v.target_role}</span></td>
-              <td>${v.vote_type}</td>
+              <td class="num">${esc(v.episode)}</td>
+              <td><strong>${esc(v.voter_name)}</strong></td>
+              <td>${rolePill(v.voter_role)}</td>
+              <td><strong>${esc(v.target_name)}</strong></td>
+              <td>${rolePill(v.target_role)}</td>
+              <td>${esc(tr(v.vote_type))}</td>
             </tr>
           `
             )
@@ -933,9 +1165,121 @@ async function loadAndRenderVotingAnalytics() {
     `;
   } catch (err) {
     console.error("Failed to load voting analytics:", err);
-    summaryBox.innerHTML = `<div class='profile-empty'>${tr("loadError")}</div>`;
+    [roundTableView, summaryBox, tableBox, logBox].forEach((box) => { box.innerHTML = `<div class='profile-empty'>${tr("loadError")}</div>`; });
   }
 }
+
+/* Round table: one round's votes as slates around the table, turned over one by one.
+   The name with most votes sits in the middle; each slate opens the voter's profile. */
+const roundTableView = document.getElementById("roundTableView");
+let selectedRoundKey = null;
+
+function renderRoundTable(votes) {
+  const rounds = d3
+    .groups(votes, (v) => `${v.season_id}|${v.episode}|${v.round}`)
+    .sort(([, [a]], [, [b]]) =>
+      a.season_title.localeCompare(b.season_title, activeLocale || undefined, { numeric: true }) || a.episode - b.episode || a.round - b.round);
+  if (!rounds.some(([key]) => key === selectedRoundKey)) selectedRoundKey = rounds[0][0];
+
+  const options = rounds
+    .map(([key, [v]]) => `<option value="${esc(key)}" ${key === selectedRoundKey ? "selected" : ""}>${esc(v.season_title)} · ${tr("episode")} ${esc(v.episode)}${v.round > 1 ? ` · ${tr("revote")}` : ""}</option>`)
+    .join("");
+  roundTableView.innerHTML = `
+    <div class="round-picker">
+      <label><span>${tr("roundtable")}</span><select id="roundSelect">${options}</select></label>
+      <p class="hint">${tr("slatesHint")}</p>
+    </div>
+    <div class="round-table"></div>`;
+
+  const draw = () => drawRound(rounds.find(([key]) => key === selectedRoundKey)[1]);
+  roundTableView.querySelector("#roundSelect").addEventListener("change", (event) => {
+    selectedRoundKey = event.target.value;
+    draw();
+  });
+  draw();
+}
+
+function drawRound(votes) {
+  const tally = d3.rollups(votes, (group) => group.length, (v) => v.target_name).sort((a, b) => b[1] - a[1]);
+  const top = tally.filter(([, count]) => count === tally[0][1]).map(([name]) => name);
+  // The night's result, when the data records it: the most-voted player was banished that episode.
+  const leader = top.length === 1 ? votes.find((v) => v.target_name === top[0]) : null;
+  const result = leader && leader.target_exit_type === "banishment" && leader.target_exit_episode === leader.episode
+    ? `${tr("banished")} · ${tr(leader.target_role)}`
+    : "";
+  const centre = `
+    <div class="round-centre">
+      <strong>${top.map(esc).join(" / ")}</strong>
+      <span>${tr("votesReceived")}: ${tally[0][1]} / ${votes.length}</span>
+      ${result ? `<span class="round-result">${esc(result)}</span>` : ""}
+    </div>`;
+  const traitorPill = (v) => (v.voter_role === "traitor" ? rolePill("traitor") : "");
+
+  // One slate per vote, in the order recorded.
+  const slates = votes.map((v, i) => `
+    <li style="--i:${i}">
+      <button type="button" class="slate${top.includes(v.target_name) ? " with-room" : ""}" data-person-id="${esc(v.voter_person_id)}"
+        aria-label="${esc(v.voter_name)}${v.voter_role === "traitor" ? ` (${tr("traitor")})` : ""}: ${esc(v.target_name)}">
+        <span class="slate-target">${esc(v.target_name)}</span>
+        <span class="slate-voter">${esc(v.voter_name)}</span>${traitorPill(v)}
+      </button>
+    </li>`);
+  // Too many slates for the table: one stack per name written, opening to the voters who wrote it.
+  const stacks = tally.map(([name, count], i) => {
+    const traitors = votes.filter((v) => v.target_name === name && v.voter_role === "traitor").length;
+    return `
+    <li style="--i:${i}">
+      <details class="slate stack${top.includes(name) ? " with-room" : ""}">
+        <summary><span class="slate-target">${esc(name)}</span><span class="slate-voter"><span aria-hidden="true">× ${count}</span><span class="visually-hidden">${tr("votesReceived")}: ${count}</span></span>${traitors ? `<span class="stack-traitors">${rolePill("traitor")} ${traitors}</span>` : ""}</summary>
+        <ul class="stack-voters">${votes
+          .filter((v) => v.target_name === name)
+          .map((v) => `<li><button type="button" class="link-btn" data-person-id="${esc(v.voter_person_id)}">${esc(v.voter_name)}</button> ${traitorPill(v)}</li>`)
+          .join("")}</ul>
+      </details>
+    </li>`;
+  });
+
+  const table = roundTableView.querySelector(".round-table");
+  // Seats the items on an ellipse sized from the table and the rendered slates; true when no two
+  // neighbours overlap (they must clear each other across or down, with a small gap).
+  const seat = (items, compact = false) => {
+    table.classList.remove("crowded");
+    table.classList.toggle("compact", compact);
+    table.innerHTML = `${centre}<ol class="slates" style="--n:${items.length}">${items.join("")}</ol>`;
+    const { width, height } = table.getBoundingClientRect();
+    // Layout sizes, not getBoundingClientRect: the turn-over animation starts each slate edge-on.
+    const slateNodes = [...table.querySelectorAll(".slate")];
+    const w = Math.max(...slateNodes.map((node) => node.offsetWidth));
+    const h = Math.max(...slateNodes.map((node) => node.offsetHeight));
+    // A table, not a racetrack: the longer radius is at most 15% longer than the shorter one.
+    const room = [width / 2 - w / 2 - 4, height / 2 - h / 2 - 4];
+    const [rx, ry] = room.map((r) => Math.min(r, Math.min(...room) * 1.15));
+    table.style.setProperty("--rx", `${rx}px`);
+    table.style.setProperty("--ry", `${ry}px`);
+    const at = (i) => {
+      const a = (i / items.length) * 2 * Math.PI - Math.PI / 2;
+      return [rx * Math.cos(a), ry * Math.sin(a)];
+    };
+    return items.length < 2 || items.every((_, i) => {
+      const [[x1, y1], [x2, y2]] = [at(i), at((i + 1) % items.length)];
+      return Math.abs(x2 - x1) >= w + 6 || Math.abs(y2 - y1) >= h + 6;
+    });
+  };
+  const single = seat(slates) || seat(slates, true);
+  if (!single && !seat(stacks)) table.classList.add("crowded");
+  roundTableView.querySelector(".hint").textContent = tr(single ? "slatesHint" : "stacksHint");
+}
+
+roundTableView.addEventListener("click", (event) => {
+  const target = event.target.closest("[data-person-id]");
+  if (target?.dataset.personId) selectContestantByPerson(target.dataset.personId);
+});
+
+// Contestant names in the accuracy table open that contestant's profile.
+document.getElementById("votingTableContainer").addEventListener("click", (event) => {
+  const button = event.target.closest(".link-btn");
+  if (button) selectContestantByPerson(button.dataset.personId);
+});
 
 /* ===========================================================================
    TAB 4: Outcome Funnel
@@ -988,7 +1332,7 @@ async function loadAndRenderAdvancedAnalytics(tabId) {
     const data = await jsonFetch(`/api/advanced-analytics?${buildQueryString()}`);
     const bar = (label, value, max, type, suffix = "") => `
       <div class="analytics-bar-line"><span>${label}</span><div class="analytics-bar-track"><div class="analytics-bar ${type}" style="width: ${max ? Math.round((value / max) * 100) : 0}%"></div></div><strong>${value}${suffix}</strong></div>`;
-    const section = (label, bars) => `<section class="analytics-chart-row"><div class="analytics-chart-label">${label}</div><div class="analytics-bars">${bars}</div></section>`;
+    const section = (label, bars) => `<section class="analytics-chart-row"><div class="analytics-chart-label">${esc(label)}</div><div class="analytics-bars">${bars}</div></section>`;
     const empty = `<div class='profile-empty'>${tr("noMatchingData")}</div>`;
 
     if (tabId === "tab-survival") {
@@ -1028,7 +1372,7 @@ function populateTimelineSelector() {
   currentContestants.forEach((c) => {
     const opt = document.createElement("option");
     opt.value = c.person_id;
-    opt.textContent = `${c.name} (${c.franchise_name || ""} S${c.season_number || ""} - ${c.final_role || ""})`;
+    opt.textContent = `${c.name} (${c.franchise_name || ""} S${c.season_number || ""} - ${c.final_role ? tr(c.final_role) : ""})`;
     timelinePlayerSelect.appendChild(opt);
   });
 
@@ -1061,7 +1405,7 @@ async function loadAndRenderTimeline() {
     const { person, timeline } = data;
 
     if (!timeline.length) {
-      container.innerHTML = `<div class='profile-empty'>${tr("noEvents").replace("{name}", person.name)}</div>`;
+      container.innerHTML = `<div class='profile-empty'>${tr("noEvents").replace("{name}", esc(person.name))}</div>`;
       return;
     }
 
@@ -1074,12 +1418,12 @@ async function loadAndRenderTimeline() {
         return `
         <div class="timeline-card">
           <div class="timeline-badge-col">
-            Ep ${item.episode}
-            <span>Event</span>
+            <span>${tr("episode")}</span>
+            ${esc(item.episode)}
           </div>
           <div class="timeline-content">
-            <span class="timeline-tag ${tagClass}">${item.type.replace(/_/g, " ")}</span>
-            <div class="timeline-title">${item.title}</div>
+            <span class="timeline-tag ${tagClass}">${esc(item.type.replace(/_/g, " "))}</span>
+            <div class="timeline-title">${esc(item.title)}</div>
           </div>
         </div>
       `;
@@ -1129,6 +1473,10 @@ async function loadAndRenderSocialGraph() {
       root.innerHTML = `<div class='profile-empty'>${tr("noContestantsSelection")}</div>`;
       return;
     }
+    if (!links.length) {
+      root.innerHTML = `<div class='profile-empty'>${tr("noVoteData")}</div>`;
+      return;
+    }
 
     root.innerHTML = "";
     const { width, height } = dimensions(root);
@@ -1137,6 +1485,8 @@ async function loadAndRenderSocialGraph() {
       .select("#graphRoot")
       .append("svg")
       .attr("viewBox", `0 0 ${width} ${height}`)
+      .attr("role", "group")
+      .attr("aria-label", tr("graphTitle"))
       .style("width", "100%")
       .style("height", "100%");
 
@@ -1165,7 +1515,7 @@ async function loadAndRenderSocialGraph() {
       .attr("orient", "auto")
       .append("path")
       .attr("d", "M0,-5L10,0L0,5")
-      .attr("fill", "#94a3b8");
+      .attr("fill", cssVar("--graph-edge"));
 
     if (graphSimulation) graphSimulation.stop();
 
@@ -1188,7 +1538,7 @@ async function loadAndRenderSocialGraph() {
       .selectAll("line")
       .data(cleanLinks)
       .join("line")
-      .attr("stroke", "#94a3b8")
+      .attr("stroke", cssVar("--graph-edge"))
       .attr("stroke-opacity", 0.6)
       .attr("stroke-width", (d) => Math.min(6, 1.5 + (d.value || 1) * 0.8))
       .attr("marker-end", "url(#arrowhead)");
@@ -1198,6 +1548,7 @@ async function loadAndRenderSocialGraph() {
       .selectAll("g")
       .data(cleanNodes)
       .join("g")
+      .attr("class", "graph-node")
       .style("cursor", "pointer")
       .call(
         d3
@@ -1222,7 +1573,7 @@ async function loadAndRenderSocialGraph() {
       .append("circle")
       .attr("r", 15)
       .attr("fill", (d) => roleColor(d.role))
-      .attr("stroke", (d) => (d.winner ? "#f59e0b" : "#ffffff"))
+      .attr("stroke", (d) => (d.winner ? cssVar("--winner-ring") : cssVar("--point-stroke")))
       .attr("stroke-width", (d) => (d.winner ? 3.5 : 1.5));
 
     node
@@ -1231,22 +1582,19 @@ async function loadAndRenderSocialGraph() {
       .attr("text-anchor", "middle")
       .attr("font-size", "10px")
       .attr("font-weight", "600")
-      .attr("fill", "#1e293b")
+      .attr("fill", cssVar("--chart-label"))
       .text((d) => d.name);
 
+    const nodeTooltip = (d) => `<strong>${esc(d.name)}</strong><br/>${esc(d.season_title)}<br/>${tr("role")}: ${esc(tr(d.role || "unknown"))}`;
     node
-      .on("mousemove", (event, d) => {
-        showTooltip(
-          event,
-          `<strong>${d.name}</strong><br/>${d.season_title}<br/>Role: <span style="text-transform:capitalize">${d.role}</span>`
-        );
-      })
+      .on("mousemove", (event, d) => showTooltip(event, nodeTooltip(d)))
       .on("mouseleave", hideTooltip)
       .on("click", (event, d) => {
         selectContestantByPerson(d.person_id);
       });
+    makeKeyboardTarget(node, (d) => `${d.name}, ${tr(d.role || "unknown")}`, nodeTooltip, (d) => selectContestantByPerson(d.person_id));
 
-    graphSimulation.on("tick", () => {
+    const ticked = () => {
       link
         .attr("x1", (d) => d.source.x)
         .attr("y1", (d) => d.source.y)
@@ -1254,7 +1602,14 @@ async function loadAndRenderSocialGraph() {
         .attr("y2", (d) => d.target.y);
 
       node.attr("transform", (d) => `translate(${d.x},${d.y})`);
-    });
+    };
+    graphSimulation.on("tick", ticked);
+
+    // Reduced motion: settle the layout off-screen and draw it once instead of animating it.
+    if (reduceMotion.matches) {
+      graphSimulation.stop().tick(300);
+      ticked();
+    }
   } catch (err) {
     console.error("Failed to load social graph:", err);
     root.innerHTML = `<div class='profile-empty'>${tr("loadError")}</div>`;
@@ -1265,9 +1620,11 @@ async function loadAndRenderSocialGraph() {
    Profile Accordion & List Management
    ========================================================================== */
 function profileSummary(row) {
-  const role = `${tr(row.starting_role || "unknown")} -> ${tr(row.final_role || "unknown")}`;
+  const arrow = document.documentElement.dir === "rtl" ? "←" : "→";
+  const role = `${tr(row.starting_role || "unknown")} ${arrow} ${tr(row.final_role || "unknown")}`;
   const outcome = tr(row.exit_type || "unknown");
-  return `${row.franchise_name} S${row.season_number} | ${role} | ${outcome}`;
+  const place = row.city || row.region;
+  return `${esc(row.franchise_name)} S${esc(row.season_number)} | ${esc(role)} | ${esc(outcome)}${place ? ` | ${esc(place)}` : ""}`;
 }
 
 function renderProfileDetails(payload, activeContestant) {
@@ -1283,14 +1640,14 @@ function renderProfileDetails(payload, activeContestant) {
     .map((part) => {
       return `
         <div class="claim">
-          <div><strong>${tr("season")}:</strong> ${part.season_title}</div>
-          <div><strong>${tr("country")}:</strong> ${part.country || tr("unknown")}</div>
+          <div><strong>${tr("season")}:</strong> ${esc(part.season_title)}</div>
+          <div><strong>${tr("country")}:</strong> ${esc(part.country || tr("unknown"))}</div>
           <div><strong>${tr("startRole")}:</strong> ${tr(part.starting_role || "unknown")}</div>
           <div><strong>${tr("finalRole")}:</strong> ${tr(part.final_role || "unknown")}</div>
           ${part.starting_episode != null
-            ? `<div><strong>${tr("episodes")}:</strong> ${part.starting_episode}–${part.exit_episode ?? "?"}</div>`
-            : `<div><strong>${tr("exitEpisode")}:</strong> ${part.exit_episode ?? tr("unknown")}</div>`}
-          <div><strong>${tr("placement")}:</strong> ${part.placement ?? tr("unknown")}</div>
+            ? `<div><strong>${tr("episodes")}:</strong> ${esc(part.starting_episode)}–${esc(part.exit_episode ?? "?")}</div>`
+            : `<div><strong>${tr("exitEpisode")}:</strong> ${esc(part.exit_episode ?? tr("unknown"))}</div>`}
+          <div><strong>${tr("placement")}:</strong> ${esc(part.placement ?? tr("unknown"))}</div>
           <div><strong>${tr("outcome")}:</strong> ${tr(part.exit_type || "unknown")}</div>
           <div><strong>${tr("winner")}:</strong> ${tr(part.winner ? "yes" : "no")}</div>
         </div>
@@ -1304,11 +1661,11 @@ function renderProfileDetails(payload, activeContestant) {
       const source = locationRow.source;
       return `
         <div class="claim">
-          <div><strong>${tr("locationType")}:</strong> ${locationRow.location_type === "based_in" ? tr("basedIn") : humanizeLocationType(locationRow.location_type)}</div>
+          <div><strong>${tr("locationType")}:</strong> ${locationRow.location_type === "based_in" ? tr("basedIn") : locationRow.location_type === "born_in" ? tr("bornIn") : esc(humanizeLocationType(locationRow.location_type))}</div>
           <div><strong>${tr("location")}:</strong> ${location ? placeLabel(location.city, location.region, location.country) : tr("unknown")}</div>
-          <div><strong>${tr("coordinates")}:</strong> ${location ? `${location.latitude}, ${location.longitude}` : tr("unknown")}</div>
+          <div><strong>${tr("coordinates")}:</strong> ${location ? `${esc(location.latitude)}, ${esc(location.longitude)}` : tr("unknown")}</div>
           <div><strong>${tr("primary")}:</strong> ${tr(locationRow.is_primary ? "yes" : "no")}</div>
-          ${showSources ? `<div><strong>${tr("source")}:</strong> ${source ? `<a href="${source.url}" target="_blank" rel="noreferrer">${source.title || source.url}</a>` : tr("unknown")}</div>` : ""}
+          ${showSources ? `<div><strong>${tr("source")}:</strong> ${sourceLink(source)}</div>` : ""}
           ${showSources ? `<div><strong>${tr("retrieved")}:</strong> ${source ? humanizeTimestamp(source.retrieved_at) : tr("unknown")}</div>` : ""}
         </div>
       `;
@@ -1320,11 +1677,11 @@ function renderProfileDetails(payload, activeContestant) {
         .map((claim) => {
           return `
             <div class="claim">
-              <div><strong>${tr("entity")}:</strong> ${claim.entity_type}</div>
-              <div><strong>${tr("field")}:</strong> ${claim.field}</div>
-              <div><strong>${tr("value")}:</strong> ${claim.value}</div>
-              <div><strong>${tr("confidence")}:</strong> ${claim.confidence ?? "n/a"}</div>
-              <div><strong>${tr("source")}:</strong> ${claim.source ? `<a href="${claim.source.url}" target="_blank" rel="noreferrer">${claim.source.title || claim.source.url}</a>` : tr("unknown")}</div>
+              <div><strong>${tr("entity")}:</strong> ${esc(claim.entity_type)}</div>
+              <div><strong>${tr("field")}:</strong> ${esc(claim.field)}</div>
+              <div><strong>${tr("value")}:</strong> ${esc(claim.value)}</div>
+              <div><strong>${tr("confidence")}:</strong> ${esc(claim.confidence ?? "n/a")}</div>
+              <div><strong>${tr("source")}:</strong> ${sourceLink(claim.source)}</div>
             </div>
           `;
         })
@@ -1333,11 +1690,11 @@ function renderProfileDetails(payload, activeContestant) {
 
   return `
     <div class="profile-head">
-      <p class="profile-name">${person.name}</p>
-      <p class="profile-sub">${person.occupation || tr("unknownOccupation")}</p>
-      <p class="profile-sub">${placeLabel(activeContestant.city, activeContestant.region, activeContestant.country)}</p>
+      <h3 class="profile-name">${esc(person.name)}</h3>
+      <p class="profile-sub">${esc(person.occupation || tr("unknownOccupation"))}</p>
+      <p class="profile-sub">${bornPrefix(activeContestant)}${placeLabel(activeContestant.city, activeContestant.region, activeContestant.country)}</p>
     </div>
-    <div class="row"><strong>${tr("season")}:</strong> ${activeContestant.franchise_name || ""} S${activeContestant.season_number || ""}</div>
+    <div class="row"><strong>${tr("season")}:</strong> ${esc(activeContestant.franchise_name)} S${esc(activeContestant.season_number)}</div>
     <div class="row"><strong>${tr("outcome")}:</strong> ${tr(activeContestant.exit_type || "unknown")}</div>
     <div class="row"><strong>${tr("participations")}:</strong> ${participations.length}</div>
     <h3>${tr("participationHistory")}</h3>
@@ -1376,12 +1733,13 @@ function renderContestantList(contestants) {
     .map((row) => {
       const isActive = row.participation_id === selectedParticipationId;
       return `
-        <div class="contestant-item ${isActive ? "active" : ""}" data-participation-id="${row.participation_id}">
-          <button class="contestant-header" data-participation-id="${row.participation_id}" type="button" aria-expanded="${isActive ? "true" : "false"}">
-            <span class="contestant-title">${row.name}</span>
+        <div class="contestant-item ${isActive ? "active" : ""}" data-participation-id="${esc(row.participation_id)}">
+          <button class="contestant-header" data-participation-id="${esc(row.participation_id)}" type="button" aria-expanded="${isActive ? "true" : "false"}">
+            <span class="contestant-title">${esc(row.name)}</span>
             <span class="contestant-summary">${profileSummary(row)}</span>
           </button>
-          <div class="contestant-body" data-detail-id="${row.participation_id}">${isActive ? `<div class="profile-empty">${tr("loadingProfile")}</div>` : ""}</div>
+          <div class="contestant-source"><strong>${tr("source")}:</strong> ${sourceLink(row.source)}</div>
+          <div class="contestant-body" data-detail-id="${esc(row.participation_id)}">${isActive ? `<div class="profile-empty">${tr("loadingProfile")}</div>` : ""}</div>
         </div>
       `;
     })
@@ -1395,14 +1753,15 @@ function renderContestantList(contestants) {
       </label>
       <span class="profile-count">${tr("contestantsFound").replace("{n}", currentContestants.length)}</span>
     </div>
-    <div class="contestant-list">${itemsHtml}</div>
+    <div class="contestant-list${showSources ? " show-sources" : ""}">${itemsHtml}</div>
   `;
 
   const toggle = document.getElementById("sourcesToggle");
   if (toggle) {
     toggle.addEventListener("change", (event) => {
       showSources = event.target.checked;
-      renderContestantList(currentContestants);
+      // Show each row's source in place, and redraw only the open profile: rebuilding the list would reset its scroll.
+      profilePanel.querySelector(".contestant-list")?.classList.toggle("show-sources", showSources);
       hydrateActiveContestant();
     });
   }
@@ -1415,7 +1774,10 @@ function renderContestantList(contestants) {
       } else {
         selectedParticipationId = header.dataset.participationId;
       }
+      const participationId = header.dataset.participationId;
       renderContestantList(currentContestants);
+      // The list was rebuilt, so move focus to the new copy of the button that was pressed.
+      profilePanel.querySelector(`.contestant-header[data-participation-id="${CSS.escape(participationId)}"]`)?.focus();
       hydrateActiveContestant();
     });
   });
@@ -1427,7 +1789,7 @@ async function hydrateActiveContestant() {
   const activeContestant = currentContestants.find((row) => row.participation_id === selectedParticipationId);
   if (!activeContestant) return;
 
-  const detailNode = profilePanel.querySelector(`[data-detail-id="${selectedParticipationId}"]`);
+  const detailNode = profilePanel.querySelector(`[data-detail-id="${CSS.escape(selectedParticipationId)}"]`);
   if (!detailNode) return;
 
   detailNode.innerHTML = `<div class="profile-empty">${tr("loadingProfile")}</div>`;
@@ -1447,6 +1809,11 @@ function selectContestantByPerson(personId) {
   selectedParticipationId = match.participation_id;
   renderContestantList(currentContestants);
   hydrateActiveContestant();
+  // Focus stays on the map or table the user came from; the profile scrolls into view and is announced.
+  profilePanel
+    .querySelector(`.contestant-item[data-participation-id="${CSS.escape(match.participation_id)}"]`)
+    ?.scrollIntoView({ block: "start", behavior: reduceMotion.matches ? "auto" : "smooth" });
+  if (liveStatus) liveStatus.textContent = match.name;
 
   if (activeTab === "tab-timeline") {
     timelinePlayerSelect.value = personId;
@@ -1454,15 +1821,40 @@ function selectContestantByPerson(personId) {
   }
 }
 
+let refreshToken = 0;
 async function refresh() {
+  const token = ++refreshToken;
   const query = buildQueryString();
-  const [contestants, stats, context] = await Promise.all([
-    jsonFetch(`/api/contestants?${query}`),
-    jsonFetch(`/api/statistics?${query}`),
-    jsonFetch(`/api/filter-context?${query}`)
-  ]);
+  let contestants, stats, context;
+  try {
+    [contestants, stats, context] = await Promise.all([
+      jsonFetch(`/api/contestants?${query}`),
+      jsonFetch(`/api/statistics?${query}`),
+      jsonFetch(`/api/filter-context?${query}`)
+    ]);
+  } catch (error) {
+    if (token !== refreshToken) return;
+    console.error("Failed to refresh:", error);
+    // Don't leave the previous selection's data on screen as if it matched the new filters.
+    currentContestants = [];
+    statsPanel.innerHTML = "";
+    showContextPanel.innerHTML = "";
+    profilePanel.innerHTML = `<div class="profile-empty">${tr("loadError")} <button type="button" class="link-btn" data-retry>${tr("retry")}</button></div>`;
+    if (liveStatus) liveStatus.textContent = tr("loadError");
+    handleTabActivation(activeTab);
+    return;
+  }
+  if (token !== refreshToken) return;
 
   currentContestants = contestants;
+  hideEmptyTabs(stats);
+  if (filtersSummary) {
+    filtersSummary.textContent = [countryFilter.value, seasonFilter.selectedOptions[0]?.textContent, tr("contestantsFound").replace("{n}", contestants.length)]
+      .filter(Boolean)
+      .join(" · ");
+  }
+  // Announced to screen readers: the visible count re-renders inside the list, which is not reliably read out.
+  if (liveStatus) liveStatus.textContent = tr("contestantsFound").replace("{n}", contestants.length);
   renderStats(stats);
   renderShowContext(context);
   renderContestantList(contestants);
@@ -1470,14 +1862,39 @@ async function refresh() {
   handleTabActivation(activeTab);
 }
 
+profilePanel.addEventListener("click", (event) => {
+  if (event.target.closest("[data-retry]")) refresh();
+});
+
+// Each tab and the statistic it needs. A tab whose statistic is zero for this selection has nothing
+// to show, so it is hidden; a missing statistic is unknown and leaves the tab alone.
+const TAB_NEEDS = {
+  "tab-leaderboard": "places", "tab-voting": "votes", "tab-outcomes": "exits", "tab-graph": "votes",
+  "tab-survival": "exitEpisodes", "tab-win-rates": "winners", "tab-eliminations": "exitEpisodes",
+  "tab-placements": "placements", "tab-diversity": "places", "tab-timeline": "events"
+};
+
+function hideEmptyTabs(stats) {
+  analyticsTabButtons.forEach((button) => {
+    button.hidden = stats[TAB_NEEDS[button.dataset.tab]] === 0;
+  });
+  if (document.querySelector(`[data-tab="${activeTab}"]`)?.hidden) document.querySelector('[data-tab="tab-map"]').click();
+  updateResponsiveTabs();
+}
+
 async function loadCountryScopedSeasons() {
-  const seasons = await jsonFetch(`/api/seasons?country=${encodeURIComponent(countryFilter.value)}`);
-  fillSeasonFilter(seasons);
+  const country = countryFilter.value;
+  const seasons = await jsonFetch(`/api/seasons?country=${encodeURIComponent(country)}`);
+  if (country === countryFilter.value) fillSeasonFilter(seasons); // ignore a reply for a country no longer selected
 }
 
 countryFilter.addEventListener("change", async () => {
   applyCountryLanguageKit(countryFilter.value);
-  await loadCountryScopedSeasons();
+  try {
+    await loadCountryScopedSeasons();
+  } catch (error) {
+    console.error("Failed to load seasons:", error); // refresh() below shows the error to the user
+  }
   await refresh();
 });
 
@@ -1494,10 +1911,17 @@ if (languageModeToggle) {
   el.addEventListener("change", refresh);
 });
 
+// Redraw once the window stops resizing: each redraw rebuilds the map, re-fetches the
+// leaderboard or restarts the graph simulation, which is too heavy to run per resize event.
+let resizeTimer;
 window.addEventListener("resize", () => {
-  if (activeTab === "tab-map") renderMap(currentContestants);
-  if (activeTab === "tab-leaderboard") loadAndRenderLeaderboard();
-  if (activeTab === "tab-graph") loadAndRenderSocialGraph();
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    if (activeTab === "tab-map") renderMap(currentContestants);
+    if (activeTab === "tab-leaderboard") loadAndRenderLeaderboard();
+    if (activeTab === "tab-graph") loadAndRenderSocialGraph();
+    if (activeTab === "tab-voting") loadAndRenderVotingAnalytics(); // re-seats the round table for the new size
+  }, 200);
 });
 
 (async function init() {
@@ -1505,7 +1929,8 @@ window.addEventListener("resize", () => {
     const [countries, languageKitsPayload, geo] = await Promise.all([
       jsonFetch("/api/countries"),
       jsonFetch("/api/language-kits"),
-      jsonFetch("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson")
+      // Pinned to a commit so upstream changes to the repo cannot break the map.
+      jsonFetch("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/8f12759d589c09248d841795293be9197308531b/DATA/world.geojson")
     ]);
 
     worldGeoJson = geo;
