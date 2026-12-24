@@ -26,13 +26,14 @@ Views that hold more than one chart or table are split into sub-tabs, so each on
 
 ## Data coverage and sourcing
 
-The dataset covers 35 franchises and 104 seasons, with about 2,000 contestants and 2,700 recorded votes. That includes the five English-language franchises, Celebrity and New Blood editions, the international editions, and Russia's unlicensed adaptation (*Мастер игры*).
+The dataset covers 35 franchises and 104 seasons, with about 2,000 contestants and 3,500 recorded votes. That includes the five English-language franchises, Celebrity and New Blood editions, the international editions, and Russia's unlicensed adaptation (*Мастер игры*). Votes cover the five English-language franchises plus Sweden, Greece and Portugal; the other editions have no vote data yet.
 
 - **99 of 104 seasons are verified** against Wikipedia (English or the local-language page) and official broadcaster pages. Each season links to the exact Wikipedia revision used.
 - Winners are cross-checked against each season's page. Seasons that fail the check are rejected rather than guessed.
 - Roles reflect what a player was at the time of each vote, so recruited Traitors are counted as Faithful before they were recruited.
 - Exits are typed: banished, murdered, quit, removed or eliminated.
 - Hometowns are geocoded with OpenStreetMap Nominatim, and the results are cached in `data/geocode-cache.json`.
+- Where a cast table gives no hometown, a contestant whose name links to their own Wikipedia article gets that article's Wikidata residence or, failing that, birthplace (shown as "Born in"). Contestants without an article (mostly members of the public) stay at country level.
 - Five seasons (Wallonia S1–3, Israel S1, Ukraine S1) are not yet verified. They come from earlier research and are flagged as unverified in the dataset.
 
 ## Quick start
@@ -59,9 +60,10 @@ PORT=3100 npm start
 ### Refreshing the data
 
 ```bash
-node fetch_votes.js          # English-language seasons: votes from Wikipedia voting tables
+node fetch_votes.js          # Votes from Wikipedia voting tables (English-language seasons, plus Sweden, Greece, Portugal)
 node fetch_international.js  # International seasons: rosters from Wikipedia, with winner checks
 node geocode_locations.js    # Geocodes any new hometowns
+node fetch_hometowns.js      # Residence or birthplace from Wikidata, where the cast table has no hometown
 npm run build:data           # Rebuilds the canonical dataset
 npm test
 ```
@@ -104,18 +106,21 @@ git push origin master:release
 .
 ├── server.js                    # Express API; reads data/canonical-data.json
 ├── build_dataset.js             # Builds the canonical dataset (npm run build:data)
-├── fetch_votes.js               # Votes for English-language seasons from Wikipedia
+├── fetch_votes.js               # Votes from Wikipedia voting tables, tally-checked
 ├── fetch_international.js       # Verified international rosters from Wikipedia
 ├── geocode_locations.js         # Hometown coordinates (OpenStreetMap Nominatim)
+├── fetch_hometowns.js           # Residence/birthplace via the cast table's article links and Wikidata
 ├── merge_new_editions.js        # One-off helper for adding raw edition research
 ├── data/
 │   ├── canonical-data.json          # Built dataset served by the API
 │   ├── english-editions.js          # Verified English-language rosters
 │   ├── english-votes.json           # Collected round-table votes
+│   ├── international-votes.json     # Same, for Sweden, Greece and Portugal
 │   ├── international-sources.js     # Wikipedia sources and checks per international season
 │   ├── international-verified.json  # Output of fetch_international.js
 │   ├── international-editions.js    # Unverified editions (used only where no verified data exists)
-│   └── geocode-cache.json
+│   ├── geocode-cache.json
+│   └── hometowns.json
 ├── public/
 │   ├── index.html
 │   ├── app.js                   # D3 dashboard

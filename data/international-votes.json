@@ -1,0 +1,6119 @@
+{
+  "retrieved_at": "2026-12-17T03:36:23.666Z",
+  "pages": {
+    "s_gr_1": {
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1362906765",
+      "revid": 1362906765
+    },
+    "s_pt_1": {
+      "url": "https://pt.wikipedia.org/w/index.php?oldid=72990361",
+      "revid": 72990361
+    },
+    "s_se_1": {
+      "url": "https://sv.wikipedia.org/w/index.php?oldid=59982004",
+      "revid": 59982004
+    },
+    "s_se_2": {
+      "url": "https://sv.wikipedia.org/w/index.php?oldid=59982004",
+      "revid": 59982004
+    },
+    "s_se_3": {
+      "url": "https://sv.wikipedia.org/w/index.php?oldid=59982004",
+      "revid": 59982004
+    },
+    "s_se_4": {
+      "url": "https://sv.wikipedia.org/w/index.php?oldid=59982004",
+      "revid": 59982004
+    },
+    "s_se_5": {
+      "url": "https://sv.wikipedia.org/w/index.php?oldid=59982004",
+      "revid": 59982004
+    }
+  },
+  "votes": [
+    {
+      "season_id": "s_gr_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Giorgos Talias",
+      "target": "Marianna Giallousi",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Anastasia Terzi",
+      "target": "Giorgos Rizopoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Gogo Rizou",
+      "target": "Iasonas Tsourounakis",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Eva Katopodi",
+      "target": "Marianna Giallousi",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Konstantinos Mirallais",
+      "target": "Giorgos Rizopoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Katerina Malasidou",
+      "target": "Marianna Giallousi",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Maria Goutridou",
+      "target": "Iasonas Tsourounakis",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Giorgos Rizopoulos",
+      "target": "Marianna Giallousi",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Antonis Kalogerakis",
+      "target": "Giorgos Rizopoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Marina Karatzoglou",
+      "target": "Marianna Giallousi",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Giorgos Mitropoulos",
+      "target": "Marianna Giallousi",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Spyros Stoufis",
+      "target": "Marianna Giallousi",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Maria Theofanidou",
+      "target": "Giorgos Rizopoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Thanos Kasoumis",
+      "target": "Iasonas Tsourounakis",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Giorgos Kotoglou",
+      "target": "Marianna Giallousi",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Iasonas Tsourounakis",
+      "target": "Marianna Giallousi",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Verone",
+      "target": "Giorgos Rizopoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Sia Karvela",
+      "target": "Giorgos Rizopoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Marianna Giallousi",
+      "target": "Giorgos Rizopoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Giorgos Talias",
+      "target": "Verone",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Anastasia Terzi",
+      "target": "Eva Katopodi",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Gogo Rizou",
+      "target": "Spyros Stoufis",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Eva Katopodi",
+      "target": "Verone",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Konstantinos Mirallais",
+      "target": "Verone",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Katerina Malasidou",
+      "target": "Verone",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Maria Goutridou",
+      "target": "Spyros Stoufis",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Giorgos Rizopoulos",
+      "target": "Verone",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Antonis Kalogerakis",
+      "target": "Eva Katopodi",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Marina Karatzoglou",
+      "target": "Verone",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Giorgos Mitropoulos",
+      "target": "Verone",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Spyros Stoufis",
+      "target": "Verone",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Maria Theofanidou",
+      "target": "Eva Katopodi",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Thanos Kasoumis",
+      "target": "Verone",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Giorgos Kotoglou",
+      "target": "Eva Katopodi",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Iasonas Tsourounakis",
+      "target": "Verone",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Verone",
+      "target": "Eva Katopodi",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Giorgos Talias",
+      "target": "Giorgos Kotoglou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Anastasia Pasia",
+      "target": "Giorgos Kotoglou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Anastasia Terzi",
+      "target": "Giorgos Kotoglou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Gogo Rizou",
+      "target": "Giorgos Kotoglou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Eva Katopodi",
+      "target": "Giorgos Kotoglou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Konstantinos Mirallais",
+      "target": "Giorgos Kotoglou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Katerina Malasidou",
+      "target": "Giorgos Kotoglou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Maria Goutridou",
+      "target": "Giorgos Kotoglou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Giorgos Rizopoulos",
+      "target": "Giorgos Kotoglou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Giannis Sarafidis",
+      "target": "Giorgos Kotoglou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Antonis Kalogerakis",
+      "target": "Eva Katopodi",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Marina Karatzoglou",
+      "target": "Giorgos Kotoglou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Giorgos Mitropoulos",
+      "target": "Giorgos Kotoglou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Spyros Stoufis",
+      "target": "Giorgos Kotoglou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Maria Theofanidou",
+      "target": "Eva Katopodi",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Thanos Kasoumis",
+      "target": "Giorgos Kotoglou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Giorgos Kotoglou",
+      "target": "Konstantinos Mirallais",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Giorgos Talias",
+      "target": "Spyros Stoufis",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Anastasia Pasia",
+      "target": "Maria Theofanidou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Anastasia Terzi",
+      "target": "Maria Theofanidou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Gogo Rizou",
+      "target": "Maria Theofanidou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Eva Katopodi",
+      "target": "Maria Theofanidou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Konstantinos Mirallais",
+      "target": "Maria Theofanidou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Katerina Malasidou",
+      "target": "Maria Theofanidou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Maria Goutridou",
+      "target": "Maria Theofanidou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Giorgos Rizopoulos",
+      "target": "Maria Theofanidou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Giannis Sarafidis",
+      "target": "Maria Theofanidou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Antonis Kalogerakis",
+      "target": "Spyros Stoufis",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Marina Karatzoglou",
+      "target": "Maria Theofanidou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Giorgos Mitropoulos",
+      "target": "Spyros Stoufis",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Spyros Stoufis",
+      "target": "Maria Theofanidou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Maria Theofanidou",
+      "target": "Konstantinos Mirallais",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Giorgos Talias",
+      "target": "Giorgos Mitropoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Anastasia Pasia",
+      "target": "Giorgos Mitropoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Anastasia Terzi",
+      "target": "Giorgos Mitropoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Gogo Rizou",
+      "target": "Giorgos Mitropoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Eva Katopodi",
+      "target": "Giorgos Mitropoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Konstantinos Mirallais",
+      "target": "Giorgos Mitropoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Katerina Malasidou",
+      "target": "Giorgos Mitropoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Maria Goutridou",
+      "target": "Giorgos Mitropoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Giorgos Rizopoulos",
+      "target": "Giorgos Mitropoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Giannis Sarafidis",
+      "target": "Giorgos Mitropoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Antonis Kalogerakis",
+      "target": "Giorgos Mitropoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Marina Karatzoglou",
+      "target": "Giorgos Mitropoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Giorgos Mitropoulos",
+      "target": "Antonis Kalogerakis",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Giorgos Talias",
+      "target": "Anastasia Terzi",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Anastasia Pasia",
+      "target": "Marina Karatzoglou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Anastasia Terzi",
+      "target": "Marina Karatzoglou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Gogo Rizou",
+      "target": "Marina Karatzoglou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Eva Katopodi",
+      "target": "Marina Karatzoglou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Konstantinos Mirallais",
+      "target": "Marina Karatzoglou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Katerina Malasidou",
+      "target": "Marina Karatzoglou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Maria Goutridou",
+      "target": "Marina Karatzoglou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Giorgos Rizopoulos",
+      "target": "Anastasia Terzi",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Giannis Sarafidis",
+      "target": "Marina Karatzoglou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Antonis Kalogerakis",
+      "target": "Marina Karatzoglou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Marina Karatzoglou",
+      "target": "Antonis Kalogerakis",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 8,
+      "round": 1,
+      "voter": "Giorgos Talias",
+      "target": "Giannis Sarafidis",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 8,
+      "round": 1,
+      "voter": "Anastasia Pasia",
+      "target": "Giorgos Rizopoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 8,
+      "round": 1,
+      "voter": "Anastasia Terzi",
+      "target": "Giorgos Rizopoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 8,
+      "round": 1,
+      "voter": "Gogo Rizou",
+      "target": "Eva Katopodi",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 8,
+      "round": 1,
+      "voter": "Eva Katopodi",
+      "target": "Giannis Sarafidis",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 8,
+      "round": 1,
+      "voter": "Konstantinos Mirallais",
+      "target": "Giannis Sarafidis",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 8,
+      "round": 1,
+      "voter": "Katerina Malasidou",
+      "target": "Konstantinos Mirallais",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 8,
+      "round": 1,
+      "voter": "Maria Goutridou",
+      "target": "Giorgos Rizopoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 8,
+      "round": 1,
+      "voter": "Giorgos Rizopoulos",
+      "target": "Giannis Sarafidis",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 8,
+      "round": 1,
+      "voter": "Giannis Sarafidis",
+      "target": "Eva Katopodi",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 9,
+      "round": 1,
+      "voter": "Giorgos Talias",
+      "target": "Giorgos Rizopoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 9,
+      "round": 1,
+      "voter": "Anastasia Pasia",
+      "target": "Giorgos Rizopoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 9,
+      "round": 1,
+      "voter": "Anastasia Terzi",
+      "target": "Giorgos Rizopoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 9,
+      "round": 1,
+      "voter": "Gogo Rizou",
+      "target": "Giorgos Rizopoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 9,
+      "round": 1,
+      "voter": "Eva Katopodi",
+      "target": "Giorgos Talias",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 9,
+      "round": 1,
+      "voter": "Konstantinos Mirallais",
+      "target": "Giorgos Rizopoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 9,
+      "round": 1,
+      "voter": "Katerina Malasidou",
+      "target": "Giorgos Rizopoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 9,
+      "round": 1,
+      "voter": "Maria Goutridou",
+      "target": "Giorgos Rizopoulos",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 9,
+      "round": 1,
+      "voter": "Giorgos Rizopoulos",
+      "target": "Anastasia Terzi",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 10,
+      "round": 1,
+      "voter": "Giorgos Talias",
+      "target": "Gogo Rizou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 10,
+      "round": 1,
+      "voter": "Anastasia Pasia",
+      "target": "Katerina Malasidou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 10,
+      "round": 1,
+      "voter": "Anastasia Terzi",
+      "target": "Katerina Malasidou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 10,
+      "round": 1,
+      "voter": "Gogo Rizou",
+      "target": "Katerina Malasidou",
+      "note": "cast 2 votes",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 10,
+      "round": 1,
+      "voter": "Gogo Rizou",
+      "target": "Katerina Malasidou",
+      "note": "cast 2 votes",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 10,
+      "round": 1,
+      "voter": "Eva Katopodi",
+      "target": "Gogo Rizou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 10,
+      "round": 1,
+      "voter": "Konstantinos Mirallais",
+      "target": "Katerina Malasidou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 10,
+      "round": 1,
+      "voter": "Katerina Malasidou",
+      "target": "Gogo Rizou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 11,
+      "round": 1,
+      "voter": "Giorgos Talias",
+      "target": "Gogo Rizou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 11,
+      "round": 1,
+      "voter": "Anastasia Pasia",
+      "target": "Konstantinos Mirallais",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 11,
+      "round": 1,
+      "voter": "Anastasia Terzi",
+      "target": "Konstantinos Mirallais",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 11,
+      "round": 1,
+      "voter": "Gogo Rizou",
+      "target": "Anastasia Terzi",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 11,
+      "round": 1,
+      "voter": "Eva Katopodi",
+      "target": "Konstantinos Mirallais",
+      "note": "cast 2 votes",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 11,
+      "round": 1,
+      "voter": "Eva Katopodi",
+      "target": "Konstantinos Mirallais",
+      "note": "cast 2 votes",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 11,
+      "round": 1,
+      "voter": "Konstantinos Mirallais",
+      "target": "Anastasia Pasia",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 12,
+      "round": 1,
+      "voter": "Giorgos Talias",
+      "target": "Gogo Rizou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 12,
+      "round": 1,
+      "voter": "Anastasia Pasia",
+      "target": "Gogo Rizou",
+      "note": "cast 2 votes",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 12,
+      "round": 1,
+      "voter": "Anastasia Pasia",
+      "target": "Gogo Rizou",
+      "note": "cast 2 votes",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 12,
+      "round": 1,
+      "voter": "Anastasia Terzi",
+      "target": "Gogo Rizou",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_gr_1",
+      "episode": 12,
+      "round": 1,
+      "voter": "Gogo Rizou",
+      "target": "Anastasia Terzi",
+      "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362906765"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Júlio Ferreira",
+      "target": "António Borralho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Carolina de Brito Palma",
+      "target": "Álvaro Marinho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Carla Pereira",
+      "target": "Paulo Alves",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Márcio Salgado",
+      "target": "Álvaro Marinho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Pedro Barbosa",
+      "target": "Sónia Patacão",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Joana Pé-Leve",
+      "target": "Álvaro Marinho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Liliana Sequeira",
+      "target": "Paulo Alves",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Paulo Alves",
+      "target": "Carolina de Brito Palma",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Jonas Grancha",
+      "target": "Álvaro Marinho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Luís Henrique Avellar",
+      "target": "Álvaro Marinho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "João Casqueiro",
+      "target": "Álvaro Marinho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "António Borralho",
+      "target": "Liliana Sequeira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Verónica Matos",
+      "target": "João Casqueiro",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Alícia Ferreira",
+      "target": "Álvaro Marinho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Luís Pacheco",
+      "target": "Álvaro Marinho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Lara Fontes",
+      "target": "Paulo Alves",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Sónia Patacão",
+      "target": "Álvaro Marinho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Álvaro Marinho",
+      "target": "João Casqueiro",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Júlio Ferreira",
+      "target": "Lara Fontes",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Carolina de Brito Palma",
+      "target": "Lara Fontes",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Carla Pereira",
+      "target": "Lara Fontes",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Márcio Salgado",
+      "target": "Lara Fontes",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Pedro Barbosa",
+      "target": "João Casqueiro",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Joana Pé-Leve",
+      "target": "Lara Fontes",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Liliana Sequeira",
+      "target": "Lara Fontes",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Paulo Alves",
+      "target": "Lara Fontes",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Jonas Grancha",
+      "target": "Lara Fontes",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Luís Henrique Avellar",
+      "target": "Lara Fontes",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "João Casqueiro",
+      "target": "Lara Fontes",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "António Borralho",
+      "target": "Lara Fontes",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Verónica Matos",
+      "target": "Lara Fontes",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Alícia Ferreira",
+      "target": "Lara Fontes",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Luís Pacheco",
+      "target": "Lara Fontes",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Cristiana Costa",
+      "target": "Lara Fontes",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Lara Fontes",
+      "target": "Carla Pereira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Júlio Ferreira",
+      "target": "António Borralho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Carolina de Brito Palma",
+      "target": "Luís Pacheco",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Carla Pereira",
+      "target": "Luís Pacheco",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Márcio Salgado",
+      "target": "Luís Pacheco",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Pedro Barbosa",
+      "target": "Alícia Ferreira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Joana Pé-Leve",
+      "target": "Carla Pereira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Liliana Sequeira",
+      "target": "João Casqueiro",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Paulo Alves",
+      "target": "João Casqueiro",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Jonas Grancha",
+      "target": "António Borralho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Luís Henrique Avellar",
+      "target": "Luís Pacheco",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "João Casqueiro",
+      "target": "Márcio Salgado",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "António Borralho",
+      "target": "Luís Pacheco",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Verónica Matos",
+      "target": "João Casqueiro",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Alícia Ferreira",
+      "target": "Luís Pacheco",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Luís Pacheco",
+      "target": "Alícia Ferreira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Júlio Ferreira",
+      "target": "António Borralho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Carolina de Brito Palma",
+      "target": "Alícia Ferreira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Carla Pereira",
+      "target": "Luís Henrique Avellar",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Márcio Salgado",
+      "target": "Alícia Ferreira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Pedro Barbosa",
+      "target": "Alícia Ferreira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Joana Pé-Leve",
+      "target": "Márcio Salgado",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Liliana Sequeira",
+      "target": "João Casqueiro",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Paulo Alves",
+      "target": "António Borralho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Jonas Grancha",
+      "target": "Alícia Ferreira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Luís Henrique Avellar",
+      "target": "António Borralho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "João Casqueiro",
+      "target": "Alícia Ferreira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "António Borralho",
+      "target": "Márcio Salgado",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Verónica Matos",
+      "target": "Alícia Ferreira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Alícia Ferreira",
+      "target": "Paulo Alves",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Júlio Ferreira",
+      "target": "António Borralho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Carolina de Brito Palma",
+      "target": "António Borralho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Carla Pereira",
+      "target": "João Casqueiro",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Márcio Salgado",
+      "target": "Jonas Grancha",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Pedro Barbosa",
+      "target": "Liliana Sequeira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Joana Pé-Leve",
+      "target": "Márcio Salgado",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Liliana Sequeira",
+      "target": "João Casqueiro",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Paulo Alves",
+      "target": "Luís Henrique Avellar",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Jonas Grancha",
+      "target": "António Borralho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Luís Henrique Avellar",
+      "target": "Jonas Grancha",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "João Casqueiro",
+      "target": "Márcio Salgado",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "António Borralho",
+      "target": "Márcio Salgado",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 6,
+      "round": 2,
+      "voter": "Júlio Ferreira",
+      "target": "António Borralho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 6,
+      "round": 2,
+      "voter": "Carolina de Brito Palma",
+      "target": "António Borralho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 6,
+      "round": 2,
+      "voter": "Carla Pereira",
+      "target": "Márcio Salgado",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 6,
+      "round": 2,
+      "voter": "Pedro Barbosa",
+      "target": "Márcio Salgado",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 6,
+      "round": 2,
+      "voter": "Joana Pé-Leve",
+      "target": "Márcio Salgado",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 6,
+      "round": 2,
+      "voter": "Liliana Sequeira",
+      "target": "António Borralho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 6,
+      "round": 2,
+      "voter": "Paulo Alves",
+      "target": "António Borralho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 6,
+      "round": 2,
+      "voter": "Jonas Grancha",
+      "target": "António Borralho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 6,
+      "round": 2,
+      "voter": "Luís Henrique Avellar",
+      "target": "António Borralho",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 6,
+      "round": 2,
+      "voter": "João Casqueiro",
+      "target": "Márcio Salgado",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Júlio Ferreira",
+      "target": "Liliana Sequeira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Carolina de Brito Palma",
+      "target": "Liliana Sequeira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Carla Pereira",
+      "target": "Luís Henrique Avellar",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Márcio Salgado",
+      "target": "Carolina de Brito Palma",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Pedro Barbosa",
+      "target": "Luís Henrique Avellar",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Joana Pé-Leve",
+      "target": "Luís Henrique Avellar",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Liliana Sequeira",
+      "target": "Carolina de Brito Palma",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Paulo Alves",
+      "target": "Luís Henrique Avellar",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Jonas Grancha",
+      "target": "Carolina de Brito Palma",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Luís Henrique Avellar",
+      "target": "Joana Pé-Leve",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 8,
+      "round": 1,
+      "voter": "Júlio Ferreira",
+      "target": "Paulo Alves",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 8,
+      "round": 1,
+      "voter": "Carolina de Brito Palma",
+      "target": "Paulo Alves",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 8,
+      "round": 1,
+      "voter": "Carla Pereira",
+      "target": "Paulo Alves",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 8,
+      "round": 1,
+      "voter": "Márcio Salgado",
+      "target": "Paulo Alves",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 8,
+      "round": 1,
+      "voter": "Pedro Barbosa",
+      "target": "Paulo Alves",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 8,
+      "round": 1,
+      "voter": "Joana Pé-Leve",
+      "target": "Paulo Alves",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 8,
+      "round": 1,
+      "voter": "Liliana Sequeira",
+      "target": "Paulo Alves",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 8,
+      "round": 1,
+      "voter": "Paulo Alves",
+      "target": "Pedro Barbosa",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 9,
+      "round": 1,
+      "voter": "Júlio Ferreira",
+      "target": "Pedro Barbosa",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 9,
+      "round": 1,
+      "voter": "Carolina de Brito Palma",
+      "target": "Pedro Barbosa",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 9,
+      "round": 1,
+      "voter": "Carla Pereira",
+      "target": "Liliana Sequeira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 9,
+      "round": 1,
+      "voter": "Márcio Salgado",
+      "target": "Liliana Sequeira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 9,
+      "round": 1,
+      "voter": "Pedro Barbosa",
+      "target": "Liliana Sequeira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 9,
+      "round": 1,
+      "voter": "Joana Pé-Leve",
+      "target": "Liliana Sequeira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 9,
+      "round": 1,
+      "voter": "Liliana Sequeira",
+      "target": "Pedro Barbosa",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 10,
+      "round": 1,
+      "voter": "Júlio Ferreira",
+      "target": "Pedro Barbosa",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 10,
+      "round": 1,
+      "voter": "Carolina de Brito Palma",
+      "target": "Pedro Barbosa",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 10,
+      "round": 1,
+      "voter": "Carla Pereira",
+      "target": "Pedro Barbosa",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 10,
+      "round": 1,
+      "voter": "Márcio Salgado",
+      "target": "Carolina de Brito Palma",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 10,
+      "round": 1,
+      "voter": "Pedro Barbosa",
+      "target": "Carolina de Brito Palma",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 10,
+      "round": 3,
+      "voter": "Júlio Ferreira",
+      "target": "Márcio Salgado",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 10,
+      "round": 3,
+      "voter": "Carolina de Brito Palma",
+      "target": "Márcio Salgado",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 10,
+      "round": 3,
+      "voter": "Carla Pereira",
+      "target": "Carolina de Brito Palma",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 10,
+      "round": 3,
+      "voter": "Márcio Salgado",
+      "target": "Carolina de Brito Palma",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 10,
+      "round": 4,
+      "voter": "Júlio Ferreira",
+      "target": "Carla Pereira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 10,
+      "round": 4,
+      "voter": "Carolina de Brito Palma",
+      "target": "Carla Pereira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 10,
+      "round": 4,
+      "voter": "Carla Pereira",
+      "target": "Júlio Ferreira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 10,
+      "round": 4,
+      "voter": "Márcio Salgado",
+      "target": "Júlio Ferreira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 10,
+      "round": 6,
+      "voter": "Júlio Ferreira",
+      "target": "Carla Pereira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 10,
+      "round": 6,
+      "voter": "Carolina de Brito Palma",
+      "target": "Carla Pereira",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_pt_1",
+      "episode": 10,
+      "round": 6,
+      "voter": "Carla Pereira",
+      "target": "Carolina de Brito Palma",
+      "source_url": "https://pt.wikipedia.org/w/index.php?oldid=72990361"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 1,
+      "round": 1,
+      "voter": "Katia Mosally",
+      "target": "Jonas Hallberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 1,
+      "round": 1,
+      "voter": "Olivia Karlsson",
+      "target": "Jonas Hallberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 1,
+      "round": 1,
+      "voter": "Claudia Galli Concha",
+      "target": "Lucas Simonsson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 1,
+      "round": 1,
+      "voter": "Nicci Hernestig",
+      "target": "Lucas Simonsson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 1,
+      "round": 1,
+      "voter": "Hasse Aro",
+      "target": "Lucas Simonsson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 1,
+      "round": 1,
+      "voter": "Janne Josefsson",
+      "target": "Lucas Simonsson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 1,
+      "round": 1,
+      "voter": "Johanna Nordström",
+      "target": "Lucas Simonsson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 1,
+      "round": 1,
+      "voter": "Mi Ridell",
+      "target": "Lucas Simonsson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 1,
+      "round": 1,
+      "voter": "Feime Ileso",
+      "target": "Jonas Hallberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 1,
+      "round": 1,
+      "voter": "Jonas von Essen",
+      "target": "Jonas Hallberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 1,
+      "round": 1,
+      "voter": "Marko Tuhkanen",
+      "target": "Jonas Hallberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 1,
+      "round": 1,
+      "voter": "Filip Kaspersen Lamprecht",
+      "target": "Lucas Simonsson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 1,
+      "round": 1,
+      "voter": "Jenny Rogneby",
+      "target": "Jonas Hallberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 1,
+      "round": 1,
+      "voter": "Dominika Peczynski",
+      "target": "Jonas Hallberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 1,
+      "round": 1,
+      "voter": "Jonas Hallberg",
+      "target": "Lucas Simonsson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 1,
+      "round": 1,
+      "voter": "Maxida Märak",
+      "target": "Lucas Simonsson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 1,
+      "round": 1,
+      "voter": "Lucas Simonsson",
+      "target": "Jonas Hallberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Katia Mosally",
+      "target": "Jonas Hallberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Olivia Karlsson",
+      "target": "Jonas Hallberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Claudia Galli Concha",
+      "target": "Jonas Hallberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Nicci Hernestig",
+      "target": "Jonas Hallberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Hasse Aro",
+      "target": "Mi Ridell",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Janne Josefsson",
+      "target": "Jonas Hallberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Johanna Nordström",
+      "target": "Hasse Aro",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Mi Ridell",
+      "target": "Hasse Aro",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Feime Ileso",
+      "target": "Jonas Hallberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Jonas von Essen",
+      "target": "Jonas Hallberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Marko Tuhkanen",
+      "target": "Jonas Hallberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Filip Kaspersen Lamprecht",
+      "target": "Jonas Hallberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Jenny Rogneby",
+      "target": "Jonas Hallberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Dominika Peczynski",
+      "target": "Jonas Hallberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 2,
+      "round": 1,
+      "voter": "Jonas Hallberg",
+      "target": "Marko Tuhkanen",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Katia Mosally",
+      "target": "Jenny Rogneby",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Olivia Karlsson",
+      "target": "Filip Kaspersen Lamprecht",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Claudia Galli Concha",
+      "target": "Jenny Rogneby",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Nicci Hernestig",
+      "target": "Mi Ridell",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Hasse Aro",
+      "target": "Feime Ileso",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Janne Josefsson",
+      "target": "Marko Tuhkanen",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Johanna Nordström",
+      "target": "Jenny Rogneby",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Mi Ridell",
+      "target": "Nicci Hernestig",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Feime Ileso",
+      "target": "Filip Kaspersen Lamprecht",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Jonas von Essen",
+      "target": "Olivia Karlsson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Marko Tuhkanen",
+      "target": "Filip Kaspersen Lamprecht",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Filip Kaspersen Lamprecht",
+      "target": "Jenny Rogneby",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 1,
+      "voter": "Jenny Rogneby",
+      "target": "Filip Kaspersen Lamprecht",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 2,
+      "voter": "Katia Mosally",
+      "target": "Jenny Rogneby",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 2,
+      "voter": "Olivia Karlsson",
+      "target": "Jenny Rogneby",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 2,
+      "voter": "Claudia Galli Concha",
+      "target": "Jenny Rogneby",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 2,
+      "voter": "Nicci Hernestig",
+      "target": "Jenny Rogneby",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 2,
+      "voter": "Hasse Aro",
+      "target": "Filip Kaspersen Lamprecht",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 2,
+      "voter": "Janne Josefsson",
+      "target": "Jenny Rogneby",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 2,
+      "voter": "Johanna Nordström",
+      "target": "Jenny Rogneby",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 2,
+      "voter": "Mi Ridell",
+      "target": "Jenny Rogneby",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 2,
+      "voter": "Feime Ileso",
+      "target": "Filip Kaspersen Lamprecht",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 2,
+      "voter": "Jonas von Essen",
+      "target": "Jenny Rogneby",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 3,
+      "round": 2,
+      "voter": "Marko Tuhkanen",
+      "target": "Filip Kaspersen Lamprecht",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Katia Mosally",
+      "target": "Filip Kaspersen Lamprecht",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Olivia Karlsson",
+      "target": "Filip Kaspersen Lamprecht",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Claudia Galli Concha",
+      "target": "Filip Kaspersen Lamprecht",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Nicci Hernestig",
+      "target": "Filip Kaspersen Lamprecht",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Hasse Aro",
+      "target": "Filip Kaspersen Lamprecht",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Janne Josefsson",
+      "target": "Olivia Karlsson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Johanna Nordström",
+      "target": "Olivia Karlsson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Mi Ridell",
+      "target": "Filip Kaspersen Lamprecht",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Feime Ileso",
+      "target": "Filip Kaspersen Lamprecht",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Jonas von Essen",
+      "target": "Janne Josefsson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Marko Tuhkanen",
+      "target": "Filip Kaspersen Lamprecht",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 4,
+      "round": 1,
+      "voter": "Filip Kaspersen Lamprecht",
+      "target": "Olivia Karlsson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Katia Mosally",
+      "target": "Jonas von Essen",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Olivia Karlsson",
+      "target": "Jonas von Essen",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Claudia Galli Concha",
+      "target": "Jonas von Essen",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Nicci Hernestig",
+      "target": "Jonas von Essen",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Hasse Aro",
+      "target": "Jonas von Essen",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Janne Josefsson",
+      "target": "Jonas von Essen",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Johanna Nordström",
+      "target": "Jonas von Essen",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Mi Ridell",
+      "target": "Nicci Hernestig",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Feime Ileso",
+      "target": "Jonas von Essen",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 5,
+      "round": 1,
+      "voter": "Jonas von Essen",
+      "target": "Mi Ridell",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Katia Mosally",
+      "target": "Mi Ridell",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Olivia Karlsson",
+      "target": "Mi Ridell",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Claudia Galli Concha",
+      "target": "Mi Ridell",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Nicci Hernestig",
+      "target": "Mi Ridell",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Hasse Aro",
+      "target": "Mi Ridell",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Janne Josefsson",
+      "target": "Hasse Aro",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Johanna Nordström",
+      "target": "Mi Ridell",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 6,
+      "round": 1,
+      "voter": "Mi Ridell",
+      "target": "Hasse Aro",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Katia Mosally",
+      "target": "Janne Josefsson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Olivia Karlsson",
+      "target": "Janne Josefsson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Claudia Galli Concha",
+      "target": "Janne Josefsson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Nicci Hernestig",
+      "target": "Janne Josefsson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Hasse Aro",
+      "target": "Janne Josefsson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 7,
+      "round": 1,
+      "voter": "Janne Josefsson",
+      "target": "Hasse Aro",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 8,
+      "round": 1,
+      "voter": "Katia Mosally",
+      "target": "Hasse Aro",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 8,
+      "round": 1,
+      "voter": "Olivia Karlsson",
+      "target": "Hasse Aro",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 8,
+      "round": 1,
+      "voter": "Claudia Galli Concha",
+      "target": "Hasse Aro",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 8,
+      "round": 1,
+      "voter": "Nicci Hernestig",
+      "target": "Hasse Aro",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 8,
+      "round": 1,
+      "voter": "Hasse Aro",
+      "target": "Olivia Karlsson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 8,
+      "round": 3,
+      "voter": "Katia Mosally",
+      "target": "Nicci Hernestig",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 8,
+      "round": 3,
+      "voter": "Olivia Karlsson",
+      "target": "Nicci Hernestig",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 8,
+      "round": 3,
+      "voter": "Claudia Galli Concha",
+      "target": "Nicci Hernestig",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 8,
+      "round": 3,
+      "voter": "Nicci Hernestig",
+      "target": "Olivia Karlsson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 8,
+      "round": 5,
+      "voter": "Katia Mosally",
+      "target": "Claudia Galli Concha",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 8,
+      "round": 5,
+      "voter": "Olivia Karlsson",
+      "target": "Claudia Galli Concha",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_1",
+      "episode": 8,
+      "round": 5,
+      "voter": "Claudia Galli Concha",
+      "target": "Olivia Karlsson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 1,
+      "round": 1,
+      "voter": "Kelda Stagg",
+      "target": "Carl Déman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 1,
+      "round": 1,
+      "voter": "Nadim Ghazale",
+      "target": "Carl Déman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 1,
+      "round": 1,
+      "voter": "Thomas Bodström",
+      "target": "Carl Déman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 1,
+      "round": 1,
+      "voter": "Bosse Andersson",
+      "target": "Carl Déman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 1,
+      "round": 1,
+      "voter": "Emilia Hult",
+      "target": "Carl Déman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 1,
+      "round": 1,
+      "voter": "Anette Norberg",
+      "target": "Carl Déman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 1,
+      "round": 1,
+      "voter": "Anna Cramling",
+      "target": "Carl Déman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 1,
+      "round": 1,
+      "voter": "Ronny Svensson",
+      "target": "Marie Serneholt",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 1,
+      "round": 1,
+      "voter": "Niklas Källner",
+      "target": "Shervin Razani",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 1,
+      "round": 1,
+      "voter": "Liam Pitts",
+      "target": "Marie Serneholt",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 1,
+      "round": 1,
+      "voter": "Gabriella Lockwall",
+      "target": "Shervin Razani",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 1,
+      "round": 1,
+      "voter": "Filip Dikmen",
+      "target": "Carl Déman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 1,
+      "round": 1,
+      "voter": "Dona Hariri",
+      "target": "Carl Déman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 1,
+      "round": 1,
+      "voter": "Marianne Eklöf Törnblom",
+      "target": "Carl Déman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 1,
+      "round": 1,
+      "voter": "Marie Serneholt",
+      "target": "Carl Déman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 1,
+      "round": 1,
+      "voter": "Marie Olsson Nylander",
+      "target": "Carl Déman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 1,
+      "round": 1,
+      "voter": "Shervin Razani",
+      "target": "Carl Déman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 1,
+      "round": 1,
+      "voter": "Joakim Lundell",
+      "target": "Anette Norberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 1,
+      "round": 1,
+      "voter": "Carl Déman",
+      "target": "Filip Dikmen",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 2,
+      "round": 1,
+      "voter": "Kelda Stagg",
+      "target": "Shervin Razani",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 2,
+      "round": 1,
+      "voter": "Nadim Ghazale",
+      "target": "Marie Serneholt",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 2,
+      "round": 1,
+      "voter": "Thomas Bodström",
+      "target": "Shervin Razani",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 2,
+      "round": 1,
+      "voter": "Bosse Andersson",
+      "target": "Marianne Eklöf Törnblom",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 2,
+      "round": 1,
+      "voter": "Emilia Hult",
+      "target": "Marie Serneholt",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 2,
+      "round": 1,
+      "voter": "Anette Norberg",
+      "target": "Shervin Razani",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 2,
+      "round": 1,
+      "voter": "Anna Cramling",
+      "target": "Marie Serneholt",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 2,
+      "round": 1,
+      "voter": "Ronny Svensson",
+      "target": "Shervin Razani",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 2,
+      "round": 1,
+      "voter": "Niklas Källner",
+      "target": "Anna Cramling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 2,
+      "round": 1,
+      "voter": "Liam Pitts",
+      "target": "Marie Serneholt",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 2,
+      "round": 1,
+      "voter": "Gabriella Lockwall",
+      "target": "Shervin Razani",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 2,
+      "round": 1,
+      "voter": "Filip Dikmen",
+      "target": "Marie Serneholt",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 2,
+      "round": 1,
+      "voter": "Dona Hariri",
+      "target": "Marianne Eklöf Törnblom",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 2,
+      "round": 1,
+      "voter": "Marianne Eklöf Törnblom",
+      "target": "Shervin Razani",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 2,
+      "round": 1,
+      "voter": "Marie Serneholt",
+      "target": "Shervin Razani",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 2,
+      "round": 1,
+      "voter": "Marie Olsson Nylander",
+      "target": "Marie Serneholt",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 2,
+      "round": 1,
+      "voter": "Shervin Razani",
+      "target": "Marianne Eklöf Törnblom",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 3,
+      "round": 1,
+      "voter": "Kelda Stagg",
+      "target": "Marie Serneholt",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 3,
+      "round": 1,
+      "voter": "Nadim Ghazale",
+      "target": "Marie Serneholt",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 3,
+      "round": 1,
+      "voter": "Thomas Bodström",
+      "target": "Marianne Eklöf Törnblom",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 3,
+      "round": 1,
+      "voter": "Bosse Andersson",
+      "target": "Marie Serneholt",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 3,
+      "round": 1,
+      "voter": "Emilia Hult",
+      "target": "Marie Serneholt",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 3,
+      "round": 1,
+      "voter": "Anette Norberg",
+      "target": "Filip Dikmen",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 3,
+      "round": 1,
+      "voter": "Anna Cramling",
+      "target": "Marie Serneholt",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 3,
+      "round": 1,
+      "voter": "Ronny Svensson",
+      "target": "Marie Serneholt",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 3,
+      "round": 1,
+      "voter": "Niklas Källner",
+      "target": "Marie Serneholt",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 3,
+      "round": 1,
+      "voter": "Liam Pitts",
+      "target": "Marie Serneholt",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 3,
+      "round": 1,
+      "voter": "Gabriella Lockwall",
+      "target": "Marie Serneholt",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 3,
+      "round": 1,
+      "voter": "Filip Dikmen",
+      "target": "Marie Serneholt",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 3,
+      "round": 1,
+      "voter": "Dona Hariri",
+      "target": "Marie Serneholt",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 3,
+      "round": 1,
+      "voter": "Marianne Eklöf Törnblom",
+      "target": "Marie Serneholt",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 3,
+      "round": 1,
+      "voter": "Marie Serneholt",
+      "target": "Anna Cramling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 4,
+      "round": 1,
+      "voter": "Kelda Stagg",
+      "target": "Marianne Eklöf Törnblom",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 4,
+      "round": 1,
+      "voter": "Nadim Ghazale",
+      "target": "Marianne Eklöf Törnblom",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 4,
+      "round": 1,
+      "voter": "Thomas Bodström",
+      "target": "Marianne Eklöf Törnblom",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 4,
+      "round": 1,
+      "voter": "Bosse Andersson",
+      "target": "Marianne Eklöf Törnblom",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 4,
+      "round": 1,
+      "voter": "Emilia Hult",
+      "target": "Marianne Eklöf Törnblom",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 4,
+      "round": 1,
+      "voter": "Anette Norberg",
+      "target": "Marianne Eklöf Törnblom",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 4,
+      "round": 1,
+      "voter": "Anna Cramling",
+      "target": "Marianne Eklöf Törnblom",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 4,
+      "round": 1,
+      "voter": "Ronny Svensson",
+      "target": "Marianne Eklöf Törnblom",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 4,
+      "round": 1,
+      "voter": "Niklas Källner",
+      "target": "Marianne Eklöf Törnblom",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 4,
+      "round": 1,
+      "voter": "Liam Pitts",
+      "target": "Marianne Eklöf Törnblom",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 4,
+      "round": 1,
+      "voter": "Gabriella Lockwall",
+      "target": "Kelda Stagg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 4,
+      "round": 1,
+      "voter": "Filip Dikmen",
+      "target": "Marianne Eklöf Törnblom",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 4,
+      "round": 1,
+      "voter": "Dona Hariri",
+      "target": "Marianne Eklöf Törnblom",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 4,
+      "round": 1,
+      "voter": "Marianne Eklöf Törnblom",
+      "target": "Kelda Stagg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 6,
+      "round": 1,
+      "voter": "Kelda Stagg",
+      "target": "Gabriella Lockwall",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 6,
+      "round": 1,
+      "voter": "Nadim Ghazale",
+      "target": "Gabriella Lockwall",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 6,
+      "round": 1,
+      "voter": "Thomas Bodström",
+      "target": "Gabriella Lockwall",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 6,
+      "round": 1,
+      "voter": "Bosse Andersson",
+      "target": "Gabriella Lockwall",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 6,
+      "round": 1,
+      "voter": "Emilia Hult",
+      "target": "Niklas Källner",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 6,
+      "round": 1,
+      "voter": "Anette Norberg",
+      "target": "Gabriella Lockwall",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 6,
+      "round": 1,
+      "voter": "Anna Cramling",
+      "target": "Niklas Källner",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 6,
+      "round": 1,
+      "voter": "Ronny Svensson",
+      "target": "Kelda Stagg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 6,
+      "round": 1,
+      "voter": "Niklas Källner",
+      "target": "Gabriella Lockwall",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 6,
+      "round": 1,
+      "voter": "Liam Pitts",
+      "target": "Niklas Källner",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 6,
+      "round": 1,
+      "voter": "Gabriella Lockwall",
+      "target": "Nadim Ghazale",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 7,
+      "round": 1,
+      "voter": "Kelda Stagg",
+      "target": "Niklas Källner",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 7,
+      "round": 1,
+      "voter": "Nadim Ghazale",
+      "target": "Niklas Källner",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 7,
+      "round": 1,
+      "voter": "Thomas Bodström",
+      "target": "Niklas Källner",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 7,
+      "round": 1,
+      "voter": "Bosse Andersson",
+      "target": "Niklas Källner",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 7,
+      "round": 1,
+      "voter": "Emilia Hult",
+      "target": "Kelda Stagg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 7,
+      "round": 1,
+      "voter": "Anette Norberg",
+      "target": "Niklas Källner",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 7,
+      "round": 1,
+      "voter": "Anna Cramling",
+      "target": "Kelda Stagg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 7,
+      "round": 1,
+      "voter": "Ronny Svensson",
+      "target": "Anette Norberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 7,
+      "round": 1,
+      "voter": "Niklas Källner",
+      "target": "Anette Norberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 8,
+      "round": 1,
+      "voter": "Kelda Stagg",
+      "target": "Anna Cramling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 8,
+      "round": 1,
+      "voter": "Nadim Ghazale",
+      "target": "Anna Cramling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 8,
+      "round": 1,
+      "voter": "Thomas Bodström",
+      "target": "Anna Cramling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 8,
+      "round": 1,
+      "voter": "Bosse Andersson",
+      "target": "Anna Cramling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 8,
+      "round": 1,
+      "voter": "Emilia Hult",
+      "target": "Anette Norberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 8,
+      "round": 1,
+      "voter": "Anette Norberg",
+      "target": "Anna Cramling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 8,
+      "round": 1,
+      "voter": "Anna Cramling",
+      "target": "Anette Norberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 8,
+      "round": 2,
+      "voter": "Kelda Stagg",
+      "target": "Anette Norberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 8,
+      "round": 2,
+      "voter": "Nadim Ghazale",
+      "target": "Anette Norberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 8,
+      "round": 2,
+      "voter": "Thomas Bodström",
+      "target": "Anette Norberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 8,
+      "round": 2,
+      "voter": "Bosse Andersson",
+      "target": "Anette Norberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 8,
+      "round": 2,
+      "voter": "Emilia Hult",
+      "target": "Anette Norberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 8,
+      "round": 2,
+      "voter": "Anette Norberg",
+      "target": "Emilia Hult",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 8,
+      "round": 3,
+      "voter": "Kelda Stagg",
+      "target": "Emilia Hult",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 8,
+      "round": 3,
+      "voter": "Nadim Ghazale",
+      "target": "Emilia Hult",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 8,
+      "round": 3,
+      "voter": "Thomas Bodström",
+      "target": "Emilia Hult",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 8,
+      "round": 3,
+      "voter": "Bosse Andersson",
+      "target": "Kelda Stagg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 8,
+      "round": 3,
+      "voter": "Emilia Hult",
+      "target": "Nadim Ghazale",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 8,
+      "round": 4,
+      "voter": "Kelda Stagg",
+      "target": "Bosse Andersson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 8,
+      "round": 4,
+      "voter": "Nadim Ghazale",
+      "target": "Bosse Andersson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 8,
+      "round": 4,
+      "voter": "Thomas Bodström",
+      "target": "Bosse Andersson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_2",
+      "episode": 8,
+      "round": 4,
+      "voter": "Bosse Andersson",
+      "target": "Kelda Stagg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 1,
+      "round": 1,
+      "voter": "Kaeli Abdi",
+      "target": "Amie Bramme Sey",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 1,
+      "round": 1,
+      "voter": "Samir Badran",
+      "target": "Maria Montazami",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 1,
+      "round": 1,
+      "voter": "Sara Skyttedal",
+      "target": "Mikaela Bley",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 1,
+      "round": 1,
+      "voter": "Yänjaa Westgate",
+      "target": "Farao Groth",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 1,
+      "round": 1,
+      "voter": "Victor De Almeida",
+      "target": "Amie Bramme Sey",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 1,
+      "round": 1,
+      "voter": "Henrik Fexeus",
+      "target": "Martin Jacobson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 1,
+      "round": 1,
+      "voter": "Momo Alikar",
+      "target": "Emma Molin",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 1,
+      "round": 1,
+      "voter": "Maria Montazami",
+      "target": "Amie Bramme Sey",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 1,
+      "round": 1,
+      "voter": "Anders Öfvergård",
+      "target": "Amie Bramme Sey",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 1,
+      "round": 1,
+      "voter": "Martin Jacobson",
+      "target": "Maria Montazami",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 1,
+      "round": 1,
+      "voter": "Farao Groth",
+      "target": "Amie Bramme Sey",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 1,
+      "round": 1,
+      "voter": "Isa Östling",
+      "target": "Amie Bramme Sey",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 1,
+      "round": 1,
+      "voter": "Emma Molin",
+      "target": "Maria Montazami",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 1,
+      "round": 1,
+      "voter": "Björn Hellberg",
+      "target": "Jonas Fagerström",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 1,
+      "round": 1,
+      "voter": "Eleonore Stokholm",
+      "target": "Amie Bramme Sey",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 1,
+      "round": 1,
+      "voter": "Jonas Fagerström",
+      "target": "Maria Montazami",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 1,
+      "round": 1,
+      "voter": "Mikaela Bley",
+      "target": "Amie Bramme Sey",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 1,
+      "round": 1,
+      "voter": "Bosse Åström",
+      "target": "Farao Groth",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 1,
+      "round": 1,
+      "voter": "Amie Bramme Sey",
+      "target": "Martin Jacobson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 2,
+      "round": 1,
+      "voter": "Kaeli Abdi",
+      "target": "Farao Groth",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 2,
+      "round": 1,
+      "voter": "Samir Badran",
+      "target": "Mikaela Bley",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 2,
+      "round": 1,
+      "voter": "Sara Skyttedal",
+      "target": "Mikaela Bley",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 2,
+      "round": 1,
+      "voter": "Yänjaa Westgate",
+      "target": "Mikaela Bley",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 2,
+      "round": 1,
+      "voter": "Victor De Almeida",
+      "target": "Mikaela Bley",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 2,
+      "round": 1,
+      "voter": "Henrik Fexeus",
+      "target": "Mikaela Bley",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 2,
+      "round": 1,
+      "voter": "Momo Alikar",
+      "target": "Mikaela Bley",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 2,
+      "round": 1,
+      "voter": "Maria Montazami",
+      "target": "Mikaela Bley",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 2,
+      "round": 1,
+      "voter": "Anders Öfvergård",
+      "target": "Mikaela Bley",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 2,
+      "round": 1,
+      "voter": "Martin Jacobson",
+      "target": "Mikaela Bley",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 2,
+      "round": 1,
+      "voter": "Farao Groth",
+      "target": "Mikaela Bley",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 2,
+      "round": 1,
+      "voter": "Isa Östling",
+      "target": "Mikaela Bley",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 2,
+      "round": 1,
+      "voter": "Emma Molin",
+      "target": "Mikaela Bley",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 2,
+      "round": 1,
+      "voter": "Björn Hellberg",
+      "target": "Isa Östling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 2,
+      "round": 1,
+      "voter": "Eleonore Stokholm",
+      "target": "Mikaela Bley",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 2,
+      "round": 1,
+      "voter": "Jonas Fagerström",
+      "target": "Mikaela Bley",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 2,
+      "round": 1,
+      "voter": "Mikaela Bley",
+      "target": "Emma Molin",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 3,
+      "round": 1,
+      "voter": "Kaeli Abdi",
+      "target": "Jonas Fagerström",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 3,
+      "round": 1,
+      "voter": "Samir Badran",
+      "target": "Jonas Fagerström",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 3,
+      "round": 1,
+      "voter": "Sara Skyttedal",
+      "target": "Emma Molin",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 3,
+      "round": 1,
+      "voter": "Yänjaa Westgate",
+      "target": "Jonas Fagerström",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 3,
+      "round": 1,
+      "voter": "Victor De Almeida",
+      "target": "Jonas Fagerström",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 3,
+      "round": 1,
+      "voter": "Henrik Fexeus",
+      "target": "Isa Östling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 3,
+      "round": 1,
+      "voter": "Momo Alikar",
+      "target": "Farao Groth",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 3,
+      "round": 1,
+      "voter": "Maria Montazami",
+      "target": "Isa Östling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 3,
+      "round": 1,
+      "voter": "Anders Öfvergård",
+      "target": "Jonas Fagerström",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 3,
+      "round": 1,
+      "voter": "Martin Jacobson",
+      "target": "Isa Östling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 3,
+      "round": 1,
+      "voter": "Farao Groth",
+      "target": "Isa Östling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 3,
+      "round": 1,
+      "voter": "Isa Östling",
+      "target": "Martin Jacobson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 3,
+      "round": 1,
+      "voter": "Emma Molin",
+      "target": "Isa Östling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 3,
+      "round": 1,
+      "voter": "Björn Hellberg",
+      "target": "Martin Jacobson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 3,
+      "round": 1,
+      "voter": "Eleonore Stokholm",
+      "target": "Jonas Fagerström",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 3,
+      "round": 1,
+      "voter": "Jonas Fagerström",
+      "target": "Martin Jacobson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 4,
+      "round": 1,
+      "voter": "Kaeli Abdi",
+      "target": "Björn Hellberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 4,
+      "round": 1,
+      "voter": "Samir Badran",
+      "target": "Yänjaa Westgate",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 4,
+      "round": 1,
+      "voter": "Sara Skyttedal",
+      "target": "Isa Östling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 4,
+      "round": 1,
+      "voter": "Yänjaa Westgate",
+      "target": "Björn Hellberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 4,
+      "round": 1,
+      "voter": "Victor De Almeida",
+      "target": "Isa Östling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 4,
+      "round": 1,
+      "voter": "Henrik Fexeus",
+      "target": "Björn Hellberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 4,
+      "round": 1,
+      "voter": "Momo Alikar",
+      "target": "Yänjaa Westgate",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 4,
+      "round": 1,
+      "voter": "Maria Montazami",
+      "target": "Yänjaa Westgate",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 4,
+      "round": 1,
+      "voter": "Anders Öfvergård",
+      "target": "Björn Hellberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 4,
+      "round": 1,
+      "voter": "Martin Jacobson",
+      "target": "Isa Östling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 4,
+      "round": 1,
+      "voter": "Farao Groth",
+      "target": "Björn Hellberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 4,
+      "round": 1,
+      "voter": "Isa Östling",
+      "target": "Yänjaa Westgate",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 4,
+      "round": 1,
+      "voter": "Emma Molin",
+      "target": "Björn Hellberg",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 4,
+      "round": 1,
+      "voter": "Björn Hellberg",
+      "target": "Isa Östling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 5,
+      "round": 1,
+      "voter": "Kaeli Abdi",
+      "target": "Farao Groth",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 5,
+      "round": 1,
+      "voter": "Samir Badran",
+      "target": "Isa Östling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 5,
+      "round": 1,
+      "voter": "Sara Skyttedal",
+      "target": "Isa Östling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 5,
+      "round": 1,
+      "voter": "Yänjaa Westgate",
+      "target": "Isa Östling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 5,
+      "round": 1,
+      "voter": "Victor De Almeida",
+      "target": "Isa Östling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 5,
+      "round": 1,
+      "voter": "Henrik Fexeus",
+      "target": "Isa Östling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 5,
+      "round": 1,
+      "voter": "Momo Alikar",
+      "target": "Isa Östling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 5,
+      "round": 1,
+      "voter": "Maria Montazami",
+      "target": "Yänjaa Westgate",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 5,
+      "round": 1,
+      "voter": "Anders Öfvergård",
+      "target": "Isa Östling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 5,
+      "round": 1,
+      "voter": "Martin Jacobson",
+      "target": "Isa Östling",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 5,
+      "round": 1,
+      "voter": "Farao Groth",
+      "target": "Yänjaa Westgate",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 5,
+      "round": 1,
+      "voter": "Isa Östling",
+      "target": "Yänjaa Westgate",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 1,
+      "voter": "Kaeli Abdi",
+      "target": "Momo Alikar",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 1,
+      "voter": "Samir Badran",
+      "target": "Momo Alikar",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 1,
+      "voter": "Sara Skyttedal",
+      "target": "Momo Alikar",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 1,
+      "voter": "Yänjaa Westgate",
+      "target": "Momo Alikar",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 1,
+      "voter": "Victor De Almeida",
+      "target": "Momo Alikar",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 1,
+      "voter": "Henrik Fexeus",
+      "target": "Momo Alikar",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 1,
+      "voter": "Momo Alikar",
+      "target": "Victor De Almeida",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 2,
+      "voter": "Kaeli Abdi",
+      "target": "Henrik Fexeus",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 2,
+      "voter": "Samir Badran",
+      "target": "Yänjaa Westgate",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 2,
+      "voter": "Sara Skyttedal",
+      "target": "Henrik Fexeus",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 2,
+      "voter": "Yänjaa Westgate",
+      "target": "Henrik Fexeus",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 2,
+      "voter": "Victor De Almeida",
+      "target": "Sara Skyttedal",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 2,
+      "voter": "Henrik Fexeus",
+      "target": "Victor De Almeida",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 3,
+      "voter": "Kaeli Abdi",
+      "target": "Victor De Almeida",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 3,
+      "voter": "Samir Badran",
+      "target": "Victor De Almeida",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 3,
+      "voter": "Sara Skyttedal",
+      "target": "Victor De Almeida",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 3,
+      "voter": "Yänjaa Westgate",
+      "target": "Victor De Almeida",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 3,
+      "voter": "Victor De Almeida",
+      "target": "Yänjaa Westgate",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 5,
+      "voter": "Kaeli Abdi",
+      "target": "Yänjaa Westgate",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 5,
+      "voter": "Samir Badran",
+      "target": "Yänjaa Westgate",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 5,
+      "voter": "Sara Skyttedal",
+      "target": "Samir Badran",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 5,
+      "voter": "Yänjaa Westgate",
+      "target": "Samir Badran",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 6,
+      "voter": "Kaeli Abdi",
+      "target": "Yänjaa Westgate",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 6,
+      "voter": "Samir Badran",
+      "target": "Yänjaa Westgate",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 6,
+      "voter": "Sara Skyttedal",
+      "target": "Yänjaa Westgate",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 8,
+      "voter": "Kaeli Abdi",
+      "target": "Sara Skyttedal",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 8,
+      "voter": "Samir Badran",
+      "target": "Sara Skyttedal",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_3",
+      "episode": 8,
+      "round": 8,
+      "voter": "Sara Skyttedal",
+      "target": "Samir Badran",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 1,
+      "round": 1,
+      "voter": "Ahmed Berhan",
+      "target": "Samuel Stronegger",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 1,
+      "round": 1,
+      "voter": "Cleo Kinnaman",
+      "target": "Malou von Sivers",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 1,
+      "round": 1,
+      "voter": "Marcus Birro",
+      "target": "Johannes Wretljung Persson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 1,
+      "round": 1,
+      "voter": "Tom Sjöstedt",
+      "target": "Johannes Wretljung Persson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 1,
+      "round": 1,
+      "voter": "Matilda Allan",
+      "target": "Samuel Stronegger",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 1,
+      "round": 1,
+      "voter": "Wilmer Bach-Lundin",
+      "target": "Johannes Wretljung Persson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 1,
+      "round": 1,
+      "voter": "Malick Afocozi",
+      "target": "Samuel Stronegger",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 1,
+      "round": 1,
+      "voter": "Alexandra Pascalidou",
+      "target": "Johannes Wretljung Persson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 1,
+      "round": 1,
+      "voter": "Malou von Sivers",
+      "target": "Johannes Wretljung Persson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 1,
+      "round": 1,
+      "voter": "Gry Forssell",
+      "target": "Samuel Stronegger",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 1,
+      "round": 1,
+      "voter": "Janina Udiljak",
+      "target": "Samuel Stronegger",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 1,
+      "round": 1,
+      "voter": "Pumahjärta",
+      "target": "Samuel Stronegger",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 1,
+      "round": 1,
+      "voter": "Mona Persson",
+      "target": "Tom Sjöstedt",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 1,
+      "round": 1,
+      "voter": "Johannes Wretljung Persson",
+      "target": "Samuel Stronegger",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 1,
+      "round": 1,
+      "voter": "Isabella Löwengrip",
+      "target": "Samuel Stronegger",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 1,
+      "round": 1,
+      "voter": "Britta Kjellstrand",
+      "target": "Johannes Wretljung Persson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 1,
+      "round": 1,
+      "voter": "Alexander Pärleros",
+      "target": "Johannes Wretljung Persson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 1,
+      "round": 1,
+      "voter": "Jan Salestrand",
+      "target": "Samuel Stronegger",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 1,
+      "round": 1,
+      "voter": "Samuel Stronegger",
+      "target": "Johannes Wretljung Persson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 2,
+      "round": 1,
+      "voter": "Ahmed Berhan",
+      "target": "Alexander Pärleros",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 2,
+      "round": 1,
+      "voter": "Cleo Kinnaman",
+      "target": "Alexander Pärleros",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 2,
+      "round": 1,
+      "voter": "Marcus Birro",
+      "target": "Alexander Pärleros",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 2,
+      "round": 1,
+      "voter": "Tom Sjöstedt",
+      "target": "Alexander Pärleros",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 2,
+      "round": 1,
+      "voter": "Matilda Allan",
+      "target": "Alexander Pärleros",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 2,
+      "round": 1,
+      "voter": "Wilmer Bach-Lundin",
+      "target": "Johannes Wretljung Persson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 2,
+      "round": 1,
+      "voter": "Malick Afocozi",
+      "target": "Alexander Pärleros",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 2,
+      "round": 1,
+      "voter": "Alexandra Pascalidou",
+      "target": "Alexander Pärleros",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 2,
+      "round": 1,
+      "voter": "Malou von Sivers",
+      "target": "Alexander Pärleros",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 2,
+      "round": 1,
+      "voter": "Gry Forssell",
+      "target": "Alexander Pärleros",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 2,
+      "round": 1,
+      "voter": "Janina Udiljak",
+      "target": "Alexander Pärleros",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 2,
+      "round": 1,
+      "voter": "Pumahjärta",
+      "target": "Alexander Pärleros",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 2,
+      "round": 1,
+      "voter": "Mona Persson",
+      "target": "Alexander Pärleros",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 2,
+      "round": 1,
+      "voter": "Johannes Wretljung Persson",
+      "target": "Alexander Pärleros",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 2,
+      "round": 1,
+      "voter": "Isabella Löwengrip",
+      "target": "Alexander Pärleros",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 2,
+      "round": 1,
+      "voter": "Britta Kjellstrand",
+      "target": "Alexander Pärleros",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 2,
+      "round": 1,
+      "voter": "Alexander Pärleros",
+      "target": "Matilda Allan",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 3,
+      "round": 1,
+      "voter": "Ahmed Berhan",
+      "target": "Britta Kjellstrand",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 3,
+      "round": 1,
+      "voter": "Cleo Kinnaman",
+      "target": "Britta Kjellstrand",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 3,
+      "round": 1,
+      "voter": "Marcus Birro",
+      "target": "Britta Kjellstrand",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 3,
+      "round": 1,
+      "voter": "Tom Sjöstedt",
+      "target": "Britta Kjellstrand",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 3,
+      "round": 1,
+      "voter": "Matilda Allan",
+      "target": "Britta Kjellstrand",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 3,
+      "round": 1,
+      "voter": "Wilmer Bach-Lundin",
+      "target": "Britta Kjellstrand",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 3,
+      "round": 1,
+      "voter": "Malick Afocozi",
+      "target": "Britta Kjellstrand",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 3,
+      "round": 1,
+      "voter": "Alexandra Pascalidou",
+      "target": "Britta Kjellstrand",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 3,
+      "round": 1,
+      "voter": "Malou von Sivers",
+      "target": "Britta Kjellstrand",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 3,
+      "round": 1,
+      "voter": "Gry Forssell",
+      "target": "Britta Kjellstrand",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 3,
+      "round": 1,
+      "voter": "Janina Udiljak",
+      "target": "Britta Kjellstrand",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 3,
+      "round": 1,
+      "voter": "Pumahjärta",
+      "target": "Britta Kjellstrand",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 3,
+      "round": 1,
+      "voter": "Mona Persson",
+      "target": "Britta Kjellstrand",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 3,
+      "round": 1,
+      "voter": "Johannes Wretljung Persson",
+      "target": "Britta Kjellstrand",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 3,
+      "round": 1,
+      "voter": "Isabella Löwengrip",
+      "target": "Britta Kjellstrand",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 3,
+      "round": 1,
+      "voter": "Britta Kjellstrand",
+      "target": "Isabella Löwengrip",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 4,
+      "round": 1,
+      "voter": "Ahmed Berhan",
+      "target": "Johannes Wretljung Persson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 4,
+      "round": 1,
+      "voter": "Cleo Kinnaman",
+      "target": "Johannes Wretljung Persson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 4,
+      "round": 1,
+      "voter": "Marcus Birro",
+      "target": "Johannes Wretljung Persson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 4,
+      "round": 1,
+      "voter": "Tom Sjöstedt",
+      "target": "Johannes Wretljung Persson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 4,
+      "round": 1,
+      "voter": "Matilda Allan",
+      "target": "Johannes Wretljung Persson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 4,
+      "round": 1,
+      "voter": "Wilmer Bach-Lundin",
+      "target": "Johannes Wretljung Persson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 4,
+      "round": 1,
+      "voter": "Malick Afocozi",
+      "target": "Johannes Wretljung Persson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 4,
+      "round": 1,
+      "voter": "Alexandra Pascalidou",
+      "target": "Johannes Wretljung Persson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 4,
+      "round": 1,
+      "voter": "Malou von Sivers",
+      "target": "Johannes Wretljung Persson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 4,
+      "round": 1,
+      "voter": "Gry Forssell",
+      "target": "Johannes Wretljung Persson",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 4,
+      "round": 1,
+      "voter": "Janina Udiljak",
+      "target": "Wilmer Bach-Lundin",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 4,
+      "round": 1,
+      "voter": "Pumahjärta",
+      "target": "Wilmer Bach-Lundin",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 4,
+      "round": 1,
+      "voter": "Mona Persson",
+      "target": "Wilmer Bach-Lundin",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 4,
+      "round": 1,
+      "voter": "Johannes Wretljung Persson",
+      "target": "Wilmer Bach-Lundin",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 6,
+      "round": 1,
+      "voter": "Ahmed Berhan",
+      "target": "Gry Forssell",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 6,
+      "round": 1,
+      "voter": "Cleo Kinnaman",
+      "target": "Gry Forssell",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 6,
+      "round": 1,
+      "voter": "Marcus Birro",
+      "target": "Gry Forssell",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 6,
+      "round": 1,
+      "voter": "Tom Sjöstedt",
+      "target": "Gry Forssell",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 6,
+      "round": 1,
+      "voter": "Matilda Allan",
+      "target": "Gry Forssell",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 6,
+      "round": 1,
+      "voter": "Wilmer Bach-Lundin",
+      "target": "Gry Forssell",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 6,
+      "round": 1,
+      "voter": "Malick Afocozi",
+      "target": "Gry Forssell",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 6,
+      "round": 1,
+      "voter": "Alexandra Pascalidou",
+      "target": "Gry Forssell",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 6,
+      "round": 1,
+      "voter": "Malou von Sivers",
+      "target": "Gry Forssell",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 6,
+      "round": 1,
+      "voter": "Gry Forssell",
+      "target": "Alexandra Pascalidou",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 8,
+      "round": 1,
+      "voter": "Ahmed Berhan",
+      "target": "Malick Afocozi",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 8,
+      "round": 1,
+      "voter": "Cleo Kinnaman",
+      "target": "Malick Afocozi",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 8,
+      "round": 1,
+      "voter": "Marcus Birro",
+      "target": "Malick Afocozi",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 8,
+      "round": 1,
+      "voter": "Tom Sjöstedt",
+      "target": "Malick Afocozi",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 8,
+      "round": 1,
+      "voter": "Matilda Allan",
+      "target": "Malick Afocozi",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 8,
+      "round": 1,
+      "voter": "Wilmer Bach-Lundin",
+      "target": "Malick Afocozi",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 8,
+      "round": 1,
+      "voter": "Malick Afocozi",
+      "target": "Matilda Allan",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 8,
+      "round": 2,
+      "voter": "Ahmed Berhan",
+      "target": "Wilmer Bach-Lundin",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 8,
+      "round": 2,
+      "voter": "Cleo Kinnaman",
+      "target": "Wilmer Bach-Lundin",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 8,
+      "round": 2,
+      "voter": "Marcus Birro",
+      "target": "Wilmer Bach-Lundin",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 8,
+      "round": 2,
+      "voter": "Tom Sjöstedt",
+      "target": "Wilmer Bach-Lundin",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 8,
+      "round": 2,
+      "voter": "Matilda Allan",
+      "target": "Wilmer Bach-Lundin",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 8,
+      "round": 2,
+      "voter": "Wilmer Bach-Lundin",
+      "target": "Matilda Allan",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 8,
+      "round": 3,
+      "voter": "Ahmed Berhan",
+      "target": "Matilda Allan",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 8,
+      "round": 3,
+      "voter": "Cleo Kinnaman",
+      "target": "Matilda Allan",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 8,
+      "round": 3,
+      "voter": "Marcus Birro",
+      "target": "Matilda Allan",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 8,
+      "round": 3,
+      "voter": "Tom Sjöstedt",
+      "target": "Matilda Allan",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_4",
+      "episode": 8,
+      "round": 3,
+      "voter": "Matilda Allan",
+      "target": "Cleo Kinnaman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 2,
+      "round": 1,
+      "voter": "Patrik Norqvist",
+      "target": "Bibi Rödöö",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 2,
+      "round": 1,
+      "voter": "Mona Sahlin",
+      "target": "Torbjörn Averås Skorup",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 2,
+      "round": 1,
+      "voter": "Johan Kücükaslan",
+      "target": "Bibi Rödöö",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 2,
+      "round": 1,
+      "voter": "Anna Anka",
+      "target": "Miriam Bryant",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 2,
+      "round": 1,
+      "voter": "Torbjörn Averås Skorup",
+      "target": "Simi Kaur",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 2,
+      "round": 1,
+      "voter": "Parham Zadeh",
+      "target": "Bibi Rödöö",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 2,
+      "round": 1,
+      "voter": "Tilda Törnqvist",
+      "target": "Bibi Rödöö",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 2,
+      "round": 1,
+      "voter": "Carl Tuleus",
+      "target": "Bibi Rödöö",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 2,
+      "round": 1,
+      "voter": "Miriam Bryant",
+      "target": "Gunnar Ekman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 2,
+      "round": 1,
+      "voter": "Luay Mohageb",
+      "target": "Mona Sahlin",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 2,
+      "round": 1,
+      "voter": "Sebastian Tadros",
+      "target": "Gunnar Ekman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 2,
+      "round": 1,
+      "voter": "Julia Franzén",
+      "target": "Miriam Bryant",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 2,
+      "round": 1,
+      "voter": "Dan Ekborg",
+      "target": "Torbjörn Averås Skorup",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 2,
+      "round": 1,
+      "voter": "Gunnar Ekman",
+      "target": "Miriam Bryant",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 2,
+      "round": 1,
+      "voter": "Simi Kaur",
+      "target": "Bibi Rödöö",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 2,
+      "round": 1,
+      "voter": "Adelina Nikolic",
+      "target": "Gunnar Ekman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 2,
+      "round": 1,
+      "voter": "Bibi Rödöö",
+      "target": "Luay Mohageb",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 3,
+      "round": 1,
+      "voter": "Patrik Norqvist",
+      "target": "Gunnar Ekman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 3,
+      "round": 1,
+      "voter": "Mona Sahlin",
+      "target": "Torbjörn Averås Skorup",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 3,
+      "round": 1,
+      "voter": "Johan Kücükaslan",
+      "target": "Gunnar Ekman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 3,
+      "round": 1,
+      "voter": "Anna Anka",
+      "target": "Gunnar Ekman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 3,
+      "round": 1,
+      "voter": "Torbjörn Averås Skorup",
+      "target": "Gunnar Ekman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 3,
+      "round": 1,
+      "voter": "Parham Zadeh",
+      "target": "Miriam Bryant",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 3,
+      "round": 1,
+      "voter": "Tilda Törnqvist",
+      "target": "Torbjörn Averås Skorup",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 3,
+      "round": 1,
+      "voter": "Carl Tuleus",
+      "target": "Gunnar Ekman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 3,
+      "round": 1,
+      "voter": "Miriam Bryant",
+      "target": "Gunnar Ekman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 3,
+      "round": 1,
+      "voter": "Luay Mohageb",
+      "target": "Gunnar Ekman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 3,
+      "round": 1,
+      "voter": "Sebastian Tadros",
+      "target": "Gunnar Ekman",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 3,
+      "round": 1,
+      "voter": "Julia Franzén",
+      "target": "Miriam Bryant",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 3,
+      "round": 1,
+      "voter": "Dan Ekborg",
+      "target": "Torbjörn Averås Skorup",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 3,
+      "round": 1,
+      "voter": "Gunnar Ekman",
+      "target": "Miriam Bryant",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 4,
+      "round": 1,
+      "voter": "Patrik Norqvist",
+      "target": "Julia Franzén",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 4,
+      "round": 1,
+      "voter": "Mona Sahlin",
+      "target": "Tilda Törnqvist",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 4,
+      "round": 1,
+      "voter": "Johan Kücükaslan",
+      "target": "Miriam Bryant",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 4,
+      "round": 1,
+      "voter": "Anna Anka",
+      "target": "Julia Franzén",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 4,
+      "round": 1,
+      "voter": "Torbjörn Averås Skorup",
+      "target": "Julia Franzén",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 4,
+      "round": 1,
+      "voter": "Parham Zadeh",
+      "target": "Julia Franzén",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 4,
+      "round": 1,
+      "voter": "Tilda Törnqvist",
+      "target": "Miriam Bryant",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 4,
+      "round": 1,
+      "voter": "Carl Tuleus",
+      "target": "Miriam Bryant",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 4,
+      "round": 1,
+      "voter": "Miriam Bryant",
+      "target": "Julia Franzén",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 4,
+      "round": 1,
+      "voter": "Luay Mohageb",
+      "target": "Tilda Törnqvist",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 4,
+      "round": 1,
+      "voter": "Sebastian Tadros",
+      "target": "Miriam Bryant",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 4,
+      "round": 1,
+      "voter": "Julia Franzén",
+      "target": "Miriam Bryant",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 4,
+      "round": 2,
+      "voter": "Patrik Norqvist",
+      "target": "Julia Franzén",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 4,
+      "round": 2,
+      "voter": "Mona Sahlin",
+      "target": "Julia Franzén",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 4,
+      "round": 2,
+      "voter": "Johan Kücükaslan",
+      "target": "Miriam Bryant",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 4,
+      "round": 2,
+      "voter": "Anna Anka",
+      "target": "Julia Franzén",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 4,
+      "round": 2,
+      "voter": "Torbjörn Averås Skorup",
+      "target": "Julia Franzén",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 4,
+      "round": 2,
+      "voter": "Parham Zadeh",
+      "target": "Julia Franzén",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 4,
+      "round": 2,
+      "voter": "Tilda Törnqvist",
+      "target": "Miriam Bryant",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 4,
+      "round": 2,
+      "voter": "Carl Tuleus",
+      "target": "Miriam Bryant",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 4,
+      "round": 2,
+      "voter": "Luay Mohageb",
+      "target": "Julia Franzén",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 4,
+      "round": 2,
+      "voter": "Sebastian Tadros",
+      "target": "Miriam Bryant",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 5,
+      "round": 1,
+      "voter": "Patrik Norqvist",
+      "target": "Luay Mohageb",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 5,
+      "round": 1,
+      "voter": "Mona Sahlin",
+      "target": "Torbjörn Averås Skorup",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 5,
+      "round": 1,
+      "voter": "Johan Kücükaslan",
+      "target": "Luay Mohageb",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 5,
+      "round": 1,
+      "voter": "Anna Anka",
+      "target": "Luay Mohageb",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 5,
+      "round": 1,
+      "voter": "Torbjörn Averås Skorup",
+      "target": "Mona Sahlin",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 5,
+      "round": 1,
+      "voter": "Parham Zadeh",
+      "target": "Luay Mohageb",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 5,
+      "round": 1,
+      "voter": "Tilda Törnqvist",
+      "target": "Luay Mohageb",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 5,
+      "round": 1,
+      "voter": "Carl Tuleus",
+      "target": "Luay Mohageb",
+      "note": "cast 2 votes",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 5,
+      "round": 1,
+      "voter": "Carl Tuleus",
+      "target": "Luay Mohageb",
+      "note": "cast 2 votes",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 5,
+      "round": 1,
+      "voter": "Miriam Bryant",
+      "target": "Tilda Törnqvist",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 5,
+      "round": 1,
+      "voter": "Luay Mohageb",
+      "target": "Tilda Törnqvist",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 6,
+      "round": 1,
+      "voter": "Patrik Norqvist",
+      "target": "Miriam Bryant",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 6,
+      "round": 1,
+      "voter": "Mona Sahlin",
+      "target": "Miriam Bryant",
+      "note": "cast 2 votes",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 6,
+      "round": 1,
+      "voter": "Mona Sahlin",
+      "target": "Miriam Bryant",
+      "note": "cast 2 votes",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 6,
+      "round": 1,
+      "voter": "Johan Kücükaslan",
+      "target": "Miriam Bryant",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 6,
+      "round": 1,
+      "voter": "Anna Anka",
+      "target": "Miriam Bryant",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 6,
+      "round": 1,
+      "voter": "Torbjörn Averås Skorup",
+      "target": "Miriam Bryant",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 6,
+      "round": 1,
+      "voter": "Parham Zadeh",
+      "target": "Torbjörn Averås Skorup",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 6,
+      "round": 1,
+      "voter": "Tilda Törnqvist",
+      "target": "Torbjörn Averås Skorup",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 6,
+      "round": 1,
+      "voter": "Carl Tuleus",
+      "target": "Torbjörn Averås Skorup",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 6,
+      "round": 1,
+      "voter": "Miriam Bryant",
+      "target": "Torbjörn Averås Skorup",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 7,
+      "round": 1,
+      "voter": "Patrik Norqvist",
+      "target": "Tilda Törnqvist",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 7,
+      "round": 1,
+      "voter": "Mona Sahlin",
+      "target": "Tilda Törnqvist",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 7,
+      "round": 1,
+      "voter": "Johan Kücükaslan",
+      "target": "Tilda Törnqvist",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 7,
+      "round": 1,
+      "voter": "Anna Anka",
+      "target": "Tilda Törnqvist",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 7,
+      "round": 1,
+      "voter": "Torbjörn Averås Skorup",
+      "target": "Tilda Törnqvist",
+      "note": "cast 2 votes",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 7,
+      "round": 1,
+      "voter": "Torbjörn Averås Skorup",
+      "target": "Tilda Törnqvist",
+      "note": "cast 2 votes",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 7,
+      "round": 1,
+      "voter": "Parham Zadeh",
+      "target": "Tilda Törnqvist",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 7,
+      "round": 1,
+      "voter": "Tilda Törnqvist",
+      "target": "Torbjörn Averås Skorup",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 8,
+      "round": 3,
+      "voter": "Patrik Norqvist",
+      "target": "Anna Anka",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 8,
+      "round": 3,
+      "voter": "Mona Sahlin",
+      "target": "Anna Anka",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 8,
+      "round": 3,
+      "voter": "Johan Kücükaslan",
+      "target": "Anna Anka",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 8,
+      "round": 3,
+      "voter": "Anna Anka",
+      "target": "Johan Kücükaslan",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 8,
+      "round": 5,
+      "voter": "Patrik Norqvist",
+      "target": "Johan Kücükaslan",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 8,
+      "round": 5,
+      "voter": "Mona Sahlin",
+      "target": "Johan Kücükaslan",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    },
+    {
+      "season_id": "s_se_5",
+      "episode": 8,
+      "round": 5,
+      "voter": "Johan Kücükaslan",
+      "target": "Mona Sahlin",
+      "source_url": "https://sv.wikipedia.org/w/index.php?oldid=59982004"
+    }
+  ]
+}

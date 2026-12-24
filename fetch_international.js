@@ -37,7 +37,8 @@ function tableGrid(tableHtml) {
       const rowspan = headerOnly ? 1 : +(m[2].match(/rowspan="(\d+)"/) || [0, 1])[1];
       const bg = (m[2].match(/bgcolor="#?([0-9a-f]{6})"|background(?:-color)?:\s*#([0-9a-f]{6})/i) || []).slice(1).find(Boolean);
       const refs = [...m[3].matchAll(/href="#(cite_note-[^"]+)"/g)].map((x) => x[1]);
-      const cell = { tag: m[1], text: cellText(m[3]), bg: bg ? bg.toLowerCase() : null, refs };
+      const links = [...m[3].matchAll(/href="\/wiki\/([^"#?]+)"/g)].map((x) => decodeURIComponent(x[1]).replace(/_/g, ' '));
+      const cell = { tag: m[1], text: cellText(m[3]), bg: bg ? bg.toLowerCase() : null, refs, links };
       for (let dr = 0; dr < rowspan; dr++) {
         grid[r + dr] = grid[r + dr] || [];
         for (let dc = 0; dc < colspan; dc++) grid[r + dr][c + dc] = cell;
@@ -247,4 +248,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { parseRole, classifyExit, cellText };
+module.exports = { parseRole, classifyExit, cellText, tableGrid, fetchPage };

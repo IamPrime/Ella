@@ -2,9 +2,13 @@
 //   - data/english-editions.js       verified UK/US/AU/NZ/CA editions and spin-offs (per-season sources)
 //   - data/international-verified.json other editions, read from Wikipedia by fetch_international.js
 //   - data/geocode-cache.json        coordinates for those hometowns (run geocode_locations.js first)
+//   - data/hometowns.json            a residence or birthplace, from the contestant's linked Wikipedia
+//                                    article's Wikidata item, where the cast table gives no hometown
+//                                    (run fetch_hometowns.js)
 //   - data/international-editions.js editions not yet verified (marked data_status "unverified")
 //
 //   - data/english-votes.json        round table votes for those seasons (run fetch_votes.js)
+//   - data/international-votes.json  the same for Swedish, Greek and Portuguese seasons (fetch_votes.js)
 //
 // No data is generated here: votes come only from fetch_votes.js (tally-checked against the source),
 // and recruitment events are only emitted when the source states the episode.
@@ -17,7 +21,11 @@ const { placeFor } = require('./geocode_locations.js');
 const INTL_FILE = path.join(__dirname, 'data', 'international-verified.json');
 const intlVerified = fs.existsSync(INTL_FILE) ? require(INTL_FILE) : { retrieved_at: null, franchises: [], seasons: [] };
 const geocode = require('./data/geocode-cache.json');
-const englishVotes = fs.existsSync(path.join(__dirname, 'data', 'english-votes.json')) ? require('./data/english-votes.json').votes : [];
+const HOMETOWNS_FILE = path.join(__dirname, 'data', 'hometowns.json');
+const hometowns = fs.existsSync(HOMETOWNS_FILE) ? require(HOMETOWNS_FILE) : { people: {} };
+const readVotes = (file) => (fs.existsSync(path.join(__dirname, 'data', file)) ? require(`./data/${file}`).votes : []);
+// Both files come from fetch_votes.js; the international one covers the seasons in its INTERNATIONAL_VOTE_SEASONS.
+const englishVotes = [...readVotes('english-votes.json'), ...readVotes('international-votes.json')];
 
 const franchises = [];
 const seasons = [];
@@ -143,13 +151,26 @@ for (const set of verifiedSets) for (const s of set.seasons) {
     const [name, age, hometown, region, occupation, start, final, recruited_ep, exit, ep_in, ep_out, place, note] = row;
     const personId = addPerson(name, s.franchise_id, occupation);
 
-    const { key } = placeFor(row, countryOf[s.franchise_id], set.international);
-    const geo = geocode[key];
-    if (!geo) throw new Error(`No geocode for "${key}" — run node geocode_locations.js`);
-    const locId = getOrCreateLocation(key, { city: hometown || region || geo.country, region: geo.region, country: geo.country, latitude: geo.latitude, longitude: geo.longitude, precision: geo.precision });
+    const { key, precision } = placeFor(row, countryOf[s.franchise_id], set.international);
+    const found = precision === 'country' ? hometowns.people[`${s.id}|${name}`] : null;
     const plId = nextId('pl');
-    personLocations.push({ id: plId, person_id: personId, location_id: locId, location_type: 'based_in', is_primary: true, source_id: sourceId });
-    sourceClaims.push({ id: nextId('claim'), source_id: sourceId, entity_type: 'person_locations', entity_id: plId, field: 'based_in', value: key, confidence: hometown ? 0.9 : 0.5 });
+    if (found) {
+      // The cast table names no hometown; the contestant's own article (via Wikidata) does.
+      const placeKey = `${found.place}, ${found.country}`;
+      const locId = getOrCreateLocation(placeKey, { city: found.place, region: found.region, country: found.country, latitude: found.latitude, longitude: found.longitude, precision: 'city' });
+      const wdSourceId = `src_wd_${found.wikidata}`;
+      if (!sources.some((x) => x.id === wdSourceId)) {
+        sources.push({ id: wdSourceId, url: found.article, source_type: 'reference', publisher: 'Wikipedia / Wikidata', retrieved_at: hometowns.retrieved_at, title: `${name} — Wikipedia (Wikidata ${found.wikidata})` });
+      }
+      personLocations.push({ id: plId, person_id: personId, location_id: locId, location_type: found.kind, is_primary: true, source_id: wdSourceId });
+      sourceClaims.push({ id: nextId('claim'), source_id: wdSourceId, entity_type: 'person_locations', entity_id: plId, field: found.kind, value: placeKey, confidence: 0.8 });
+    } else {
+      const geo = geocode[key];
+      if (!geo) throw new Error(`No geocode for "${key}" — run node geocode_locations.js`);
+      const locId = getOrCreateLocation(key, { city: hometown || region || geo.country, region: geo.region, country: geo.country, latitude: geo.latitude, longitude: geo.longitude, precision: geo.precision });
+      personLocations.push({ id: plId, person_id: personId, location_id: locId, location_type: 'based_in', is_primary: true, source_id: sourceId });
+      sourceClaims.push({ id: nextId('claim'), source_id: sourceId, entity_type: 'person_locations', entity_id: plId, field: 'based_in', value: key, confidence: hometown ? 0.9 : 0.5 });
+    }
 
     const partId = addParticipation({ seasonId: s.id, personId, sourceId, c: { start, final, recruited_ep, exit, ep_in, ep_out, place, note } });
     partBySeasonName.set(`${s.id}|${name}`, partId);

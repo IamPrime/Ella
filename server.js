@@ -63,17 +63,26 @@ const COUNTRY_UI_LOCALE = {
   Ukraine: "uk-UA"
 };
 
+const pickSource = (source) => (source ? { title: source.title, url: source.url } : null);
+
 function getParticipantRows(data, filters = {}) {
   const franchisesById = indexById(data.franchises);
   const seasonsById = indexById(data.seasons);
   const peopleById = indexById(data.people);
   const locationsById = indexById(data.locations);
   const primaryLocationsByPerson = data.person_locations
-    .filter((row) => row.is_primary && row.location_type === "based_in")
+    .filter((row) => row.is_primary && ["based_in", "born_in"].includes(row.location_type))
     .reduce((acc, row) => {
       acc[row.person_id] = row;
       return acc;
     }, {});
+
+  // A row's source is its season's results page, or else the page its home town came from.
+  const sourcesById = indexById(data.sources || []);
+  const seasonSources = {};
+  (data.sources || []).forEach((source) => {
+    if (source.season_id && !seasonSources[source.season_id]) seasonSources[source.season_id] = source;
+  });
 
   return data.participations
     .filter((participation) => {
@@ -107,6 +116,10 @@ function getParticipantRows(data, filters = {}) {
       const franchise = franchisesById[season.franchise_id];
       const personLocation = primaryLocationsByPerson[participation.person_id];
       const location = personLocation ? locationsById[personLocation.location_id] : null;
+      // Only a city- or district-level geocode names a city. A region-level one names the region; a
+      // country-level one only says the country, so it gets no map point and no city.
+      const precision = location ? location.precision || "city" : null;
+      const isCity = precision === "city" || precision === "district";
 
       return {
         participation_id: participation.id,
@@ -128,11 +141,14 @@ function getParticipantRows(data, filters = {}) {
         based_in: location
           ? `${location.city}, ${location.region}, ${location.country}`
           : "Unknown",
-        city: location ? location.city : null,
-        region: location ? location.region : null,
+        city: isCity ? location.city : null,
+        region: location ? location.region || (precision === "region" ? location.city : null) : null,
         country: location ? location.country : null,
-        latitude: location ? location.latitude : null,
-        longitude: location ? location.longitude : null
+        location_precision: precision,
+        location_type: personLocation ? personLocation.location_type : null,
+        latitude: location && precision !== "country" ? location.latitude : null,
+        longitude: location && precision !== "country" ? location.longitude : null,
+        source: pickSource(seasonSources[season.id] || (personLocation && sourcesById[personLocation.source_id]))
       };
     });
 }
@@ -274,8 +290,9 @@ app.get("/api/seasons/:seasonId/locations", (req, res) => {
   }).filter((row) => row.latitude !== null && row.longitude !== null);
 
   const byCity = rows.reduce((acc, row) => {
-    if (!acc[row.city]) {
-      acc[row.city] = {
+    const key = `${row.city}-${row.region}-${row.country}`;
+    if (!acc[key]) {
+      acc[key] = {
         city: row.city,
         region: row.region,
         country: row.country,
@@ -285,8 +302,8 @@ app.get("/api/seasons/:seasonId/locations", (req, res) => {
         contestants: []
       };
     }
-    acc[row.city].contestant_count += 1;
-    acc[row.city].contestants.push({
+    acc[key].contestant_count += 1;
+    acc[key].contestants.push({
       person_id: row.person_id,
       name: row.name,
       final_role: row.final_role,
@@ -371,6 +388,7 @@ app.get("/api/statistics", (req, res) => {
     role: req.query.role || null,
     outcome: req.query.outcome || null
   });
+  const participationIds = new Set(rows.map((r) => r.participation_id));
 
   const stats = {
     contestants: rows.length,
@@ -380,7 +398,15 @@ app.get("/api/statistics", (req, res) => {
     cities: new Set(rows.filter((r) => r.city).map((r) => r.city)).size,
     countries: new Set(rows.filter((r) => r.country).map((r) => r.country)).size,
     seasons: new Set(rows.map((r) => r.season_id)).size,
-    franchises: new Set(rows.map((r) => r.franchise_id)).size
+    franchises: new Set(rows.map((r) => r.franchise_id)).size,
+    unplaced: rows.filter((r) => r.latitude === null || r.longitude === null).length,
+    votes: (data.votes || []).filter((v) => participationIds.has(v.voter_participation_id) || participationIds.has(v.target_participation_id)).length,
+    // What the analytics tabs have to work with, so tabs with nothing to show can be hidden.
+    places: rows.filter((r) => r.city || r.region).length,
+    exits: rows.filter((r) => r.exit_type && r.exit_type !== "unknown").length,
+    exitEpisodes: rows.filter((r) => Number.isFinite(r.exit_episode)).length,
+    placements: rows.filter((r) => r.placement !== null && r.placement !== undefined).length,
+    events: (data.game_events || []).filter((e) => participationIds.has(e.actor_participation_id) || participationIds.has(e.target_participation_id)).length
   };
 
   res.json(stats);
@@ -573,6 +599,7 @@ app.get("/api/voting-analytics", (req, res) => {
   const allowedPartIds = new Set(participantRows.map((p) => p.participation_id));
   const partMap = indexById(data.participations);
   const peopleMap = indexById(data.people);
+  const seasonsById = indexById(data.seasons);
   const allVotes = (data.votes || []).filter((v) => {
     if (req.query.seasonId && req.query.seasonId !== "all" && v.season_id !== req.query.seasonId) {
       return false;
@@ -672,12 +699,18 @@ app.get("/api/voting-analytics", (req, res) => {
       const targetPart = partMap[v.target_participation_id];
       return {
         id: v.id,
+        season_id: v.season_id,
+        season_title: seasonsById[v.season_id]?.title || v.season_id,
         episode: v.episode,
+        round: v.round || 1,
         vote_type: v.vote_type,
+        voter_person_id: voterPart ? voterPart.person_id : null,
         voter_name: voterPart ? peopleMap[voterPart.person_id]?.name : "Unknown",
         voter_role: roleAtEpisode(voterPart, v.episode) || "unknown",
         target_name: targetPart ? peopleMap[targetPart.person_id]?.name : "Unknown",
-        target_role: roleAtEpisode(targetPart, v.episode) || "unknown"
+        target_role: roleAtEpisode(targetPart, v.episode) || "unknown",
+        target_exit_type: targetPart ? targetPart.exit_type : null,
+        target_exit_episode: targetPart ? targetPart.exit_episode : null
       };
     })
   });
@@ -817,4 +850,4 @@ if (require.main === module) {
   startServer(basePort);
 }
 
-module.exports = { roleAtEpisode };
+module.exports = { roleAtEpisode, getParticipantRows };

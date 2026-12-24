@@ -1,6 +1,7 @@
 // Collects round table votes for the verified seasons in data/english-editions.js from each season's
 // Wikipedia "Elimination history" / "Voting history" table (votes recorded from the broadcast episodes),
-// and writes data/english-votes.json for build_dataset.js.
+// and writes data/english-votes.json for build_dataset.js. International seasons whose source page has a
+// vote table with a tally row (INTERNATIONAL_VOTE_SEASONS) go to data/international-votes.json the same way.
 //
 // A round is kept only when every vote in it resolves to a rostered player AND the per-target counts
 // match the "Vote" tally row printed in the same table. Anything else is reported, never guessed.
@@ -10,12 +11,19 @@ const path = require('path');
 const { SEASONS } = require('./data/english-editions.js');
 
 const OUT_FILE = path.join(__dirname, 'data', 'english-votes.json');
+const INTL_OUT_FILE = path.join(__dirname, 'data', 'international-votes.json');
+// International seasons read from the same revision their roster came from. A page holding several
+// seasons (Sweden) is matched table-to-season by the player names in each table.
+const INTERNATIONAL_VOTE_SEASONS = ['s_se_1', 's_se_2', 's_se_3', 's_se_4', 's_se_5', 's_gr_1', 's_pt_1'];
+const INTL_SEASONS = require('./data/international-verified.json').seasons.filter((s) => INTERNATIONAL_VOTE_SEASONS.includes(s.id));
 const CACHE_DIR = path.join(__dirname, '.cache', 'wikipedia'); // raw API responses, so re-runs don't re-fetch
 
 // Short names the voting tables use that can't be derived from the contestant's full name.
 const MANUAL_ALIASES = {
   s_us_3: { 'Bob TDQ': 'Bob the Drag Queen' },
-  s_nz_3: { Elliot: 'Elliott Lam' } // the page's own tables spell it both ways
+  s_nz_3: { Elliot: 'Elliott Lam' }, // the page's own tables spell it both ways
+  s_se_2: { 'Marie O.': 'Marie Olsson Nylander' }, // initial of the first of two surnames
+  s_pt_1: { 'Luís H': 'Luís Henrique Avellar' } // initial of the middle name; "Luís P" is Luís Pacheco
 };
 const UA = { 'User-Agent': 'traitors-analytics-dataset-builder/1.0' };
 
@@ -92,11 +100,14 @@ function buildAliases(html, roster, manual = {}) {
 }
 
 async function fetchPageHtml(url) {
-  const title = decodeURIComponent(url.split('/wiki/')[1]);
+  const host = new URL(url).host; // en.wikipedia.org, sv.wikipedia.org, ...
+  const oldid = new URL(url).searchParams.get('oldid');
+  const title = oldid ? `${host.split('.')[0]}_oldid_${oldid}` : decodeURIComponent(url.split('/wiki/')[1]);
   const cacheFile = path.join(CACHE_DIR, `${title.replace(/[^\w-]+/g, '_')}.json`);
   let json = fs.existsSync(cacheFile) ? JSON.parse(fs.readFileSync(cacheFile, 'utf8')) : null;
   if (!json) {
-    const api = `https://en.wikipedia.org/w/api.php?action=parse&format=json&formatversion=2&redirects=1&prop=text|revid&page=${encodeURIComponent(title)}`;
+    const api = `https://${host}/w/api.php?action=parse&format=json&formatversion=2&redirects=1&prop=text|revid&` +
+      (oldid ? `oldid=${oldid}` : `page=${encodeURIComponent(title)}`);
     for (let attempt = 1; ; attempt++) {
       const res = await fetch(api, { headers: UA });
       if (res.status === 429 && attempt < 5) { await sleep(+(res.headers.get('retry-after') || 0) * 1000 || 15000 * attempt); continue; }
@@ -108,33 +119,47 @@ async function fetchPageHtml(url) {
     await sleep(3000);
   }
   if (json.error) throw new Error(`${title}: ${json.error.info}`);
-  return { html: json.parse.text, revid: json.parse.revid, title: json.parse.title };
+  return { html: json.parse.text, revid: json.parse.revid, title: json.parse.title, host };
 }
 
-function findVotingTable(html) {
+// The tally row's label: "Vote" on English pages, "Röster" (Swedish), "Votos" (Portuguese).
+const TALLY_LABELS = new Set(['vote', 'votes', 'roster', 'votos']);
+const isTallyRow = (row, labelWidth) => row.slice(0, Math.max(labelWidth, 1)).some((c) => c && TALLY_LABELS.has(norm(c.text)));
+const labelWidthOf = (grid) => (grid[0] || []).findIndex((cell) => cell && /^\d+(\/\d+)?$/.test(cell.text));
+
+function findVotingTable(html, resolve) {
   for (const id of ['Elimination_history', 'Voting_history', 'Round_Table_history', 'Elimination_table']) {
     const i = html.indexOf(`id="${id}"`);
     if (i < 0) continue;
     const t = html.indexOf('<table', i);
     if (t >= 0) return html.slice(t, html.indexOf('</table>', t));
   }
-  return null;
+  // No anchor: of the tables with a tally row, the one whose player rows name most of this roster.
+  let best = null;
+  for (const m of html.matchAll(/<table[^>]*wikitable[\s\S]*?<\/table>/g)) {
+    const grid = tableGrid(m[0]);
+    const labelWidth = labelWidthOf(grid);
+    if (labelWidth < 1 || !grid.some((row) => isTallyRow(row, labelWidth))) continue;
+    const names = new Set(grid.map((row) => row.slice(0, labelWidth).map((c) => c && c.text).filter(Boolean).pop()).map((l) => l && resolve(l)).filter(Boolean));
+    if (!best || names.size > best.size) best = { table: m[0], size: names.size };
+  }
+  return best && best.size >= 5 ? best.table : null;
 }
 
 function parseSeason(season, html) {
   const report = { season_id: season.id, rounds_kept: 0, rounds_rejected: [], unresolved: new Set() };
-  const table = findVotingTable(html);
-  if (!table) { report.error = 'no voting table found'; return { votes: [], report }; }
-  const grid = tableGrid(table);
   const aliases = buildAliases(html, season.roster, MANUAL_ALIASES[season.id]);
   const resolve = (t) => aliases.get(norm(t)) || null;
+  const table = findVotingTable(html, resolve);
+  if (!table) { report.error = 'no voting table found'; return { votes: [], report }; }
+  const grid = tableGrid(table);
 
   const header = grid[0];
   // Columns are episode numbers; some pages label a round table that straddles two episodes "4/5"
   // (round table, then that night's murder) — the round table belongs to the first.
-  const labelWidth = header.findIndex((cell) => /^\d+(\/\d+)?$/.test(cell.text));
+  const labelWidth = labelWidthOf(grid);
   const episodeOf = (c) => parseInt(header[c]?.text, 10) || null;
-  const voteRow = grid.find((row) => norm(row[0]?.text || '') === 'vote');
+  const voteRow = grid.find((row) => isTallyRow(row, labelWidth));
   if (!voteRow) { report.error = 'no Vote tally row'; return { votes: [], report }; }
 
   const players = [];
@@ -163,11 +188,13 @@ function parseSeason(season, html) {
     for (const p of players) {
       const cell = p.row[c];
       if (!cell || !cell.text) continue;
-      // "Matthew (2)" / "Natalie (2x)": the player cast two votes (e.g. a won advantage).
-      const multi = cell.text.match(/^(.*?)\s*\((\d)x?\)$/);
+      // "Matthew (2)" / "Natalie (2x)" / "Gogo (x2)": the player cast two votes (e.g. a won advantage).
+      const m = cell.text.match(/^(.*?)\s*\((?:x(\d)|(\d)x?)\)$/);
+      const multi = m && [m[0], m[1], m[2] || m[3]];
       const target = resolve(multi ? multi[1] : cell.text);
       if (target) for (let i = 0; i < (multi ? +multi[2] : 1); i++) roundVotes.push({ voter: p.name, target, ...(multi ? { note: `cast ${multi[2]} votes` } : {}) });
-      else if (!/no vote|not in game|bribed|^banish$|^end( game)?$|eliminated|banished|murdered|immune|walked|quit|left|disqualified|winner|runner|none|^$/i.test(cell.text)) {
+      else if (!/no vote|not in game|bribed|^banish$|^end( game)?$|eliminated|banished|murdered|immune|walked|quit|left|disqualified|winner|runner|none|^$/i.test(cell.text) &&
+        !/^ingen|förvisa|förvisning|mördad|lämnade|vinnare|tvåa|endgame|sem voto|assassinad|não estava|votou para|does not appear|banid|banir|vencedor|finalista|empate|^final$|^-$/i.test(cell.text)) {
         report.unresolved.add(cell.text);
         problem = `unresolved vote "${cell.text}" by ${p.name}`;
       }
@@ -182,15 +209,15 @@ function parseSeason(season, html) {
   return { votes, report };
 }
 
-async function main() {
+async function collect(seasons, outFile) {
   const all = [];
   const pages = {};
-  for (const season of SEASONS) {
+  for (const season of seasons) {
     try {
       const page = await fetchPageHtml(season.source_page);
       const { votes, report } = parseSeason(season, page.html);
       pages[season.id] = { url: season.source_page, revid: page.revid };
-      all.push(...votes.map((v) => ({ ...v, source_url: `https://en.wikipedia.org/w/index.php?oldid=${page.revid}` })));
+      all.push(...votes.map((v) => ({ ...v, source_url: `https://${page.host}/w/index.php?oldid=${page.revid}` })));
       console.log(`${season.id}: ${votes.length} votes, ${report.rounds_kept} rounds kept` +
         (report.error ? `, ERROR ${report.error}` : '') +
         (report.rounds_rejected.length ? `\n   rejected: ${report.rounds_rejected.join('\n             ')}` : '') +
@@ -199,8 +226,16 @@ async function main() {
       console.log(`${season.id}: FAILED ${err.message}`);
     }
   }
-  fs.writeFileSync(OUT_FILE, JSON.stringify({ retrieved_at: new Date().toISOString(), pages, votes: all }, null, 2) + '\n');
-  console.log(`\n${all.length} votes written to ${path.relative(__dirname, OUT_FILE)}`);
+  fs.writeFileSync(outFile, JSON.stringify({ retrieved_at: new Date().toISOString(), pages, votes: all }, null, 2) + '\n');
+  console.log(`\n${all.length} votes written to ${path.relative(__dirname, outFile)}\n`);
 }
 
-main().catch((err) => { console.error(err); process.exit(1); });
+// `node fetch_votes.js --international` collects only the international seasons.
+async function main() {
+  if (!process.argv.includes('--international')) await collect(SEASONS, OUT_FILE);
+  await collect(INTL_SEASONS, INTL_OUT_FILE);
+}
+
+if (require.main === module) main().catch((err) => { console.error(err); process.exit(1); });
+
+module.exports = { parseSeason };
