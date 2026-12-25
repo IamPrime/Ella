@@ -6,13 +6,15 @@ This dashboard helps you explore contestant geography, season outcomes, voting p
 
 The app is organized around a filtered analytics workspace. You can:
 
-- choose a country
+- see every country at once, or choose one
 - choose a season or all seasons in that country
 - filter by role and outcome
 - switch between analytics tabs
 - click an individual contestant to inspect a profile
 
 ## Main controls
+
+The country, season, player and round fields can be typed in. Click one to see the full list, then type to narrow it: "kier tomps" finds Kieran Tompsett. Use the arrow keys and Enter, or click, to choose; Escape cancels.
 
 ### Country filter
 
@@ -45,94 +47,32 @@ The outcome filter narrows the dataset by final result categories such as:
 - quit
 - removed
 
-## Dashboard tabs
+**Clear filters** resets season, role and outcome.
 
-### Contestant Map
+### Sharing a view
 
-This tab shows contestant home locations plotted on a world map. It includes:
+The address holds the filters, tab, round, open player and language. Copy it to share exactly what you see. The Back button steps through your changes.
 
-- country and season scoping
-- pan and zoom controls
-- hover tooltips for quick details
-- click-to-open contestant profiles
+## Tabs
 
-Use it to compare geographic clustering and contestant base locations across a filtered set.
+A tab is hidden when the current selection has no data for it, and a table leaves out any column with nothing recorded.
 
-### City Leaderboard
+- **Map**: where contestants come from. Numbers are groups of players; the red arc is the share of Traitors. Select a group to zoom in, or a point to open the profile. Zooming in names more places.
+- **Cities**: hometowns ranked as a chart or a table. Tied cities share a rank.
+- **Votes**: the round table, one round at a time. With every country selected it opens on **Countries**, which compares how often each country's players named a Traitor, and **Round table** lists every round to choose from. Step through rounds with the arrows, and open a slate to see who wrote that name. **Player accuracy** and **Vote log** hold the figures.
+- **Outcomes**: starting roles, how players left, finalists and winners, then exits by episode.
+- **Roles**: for each season, by the role each player ended with (recruits count as Traitors), how many players there were, the median episode they left in, and how many reached the final and won.
+- **Timeline**: who left in each episode, and how. Choose a player to follow their own game: role, votes cast and received, recruitment and exit.
+- **Network**: who voted for whom in one season. With every country selected, it shows each season in miniature; choose one to open it. Select a player to pick out their votes.
+- **Diversity**: distinct cities and regions per season.
 
-This view ranks cities by contestant count and shows totals for:
+Select a table heading to sort by it, and again to reverse the order. "–" means the data doesn't record a value, or records too little to give a fair figure. Accuracy, for example, needs the target's role for at least nine votes in ten.
 
-- traitors
-- faithfuls
-- winners
-
-It is useful for seeing which hometowns and homes appear most often in the selected data slice.
-
-### Voting Analytics
-
-This tab summarizes:
-
-- traitor detection accuracy
-- false accusation rate
-- majority alignment percentage
-- raw roundtable vote activity
-
-The metrics are derived from the votes recorded in the current filter scope.
-
-### Outcome Funnel
-
-This view provides a high-level outcome summary across the filtered cast. It compares:
-
-- starting roles
-- exit types
-- finalists
-- winners
-
-### Role Survival
-
-Shows the median exit episode for contestants by starting role. This helps compare how long faithfuls and traitors tend to last in a given filter set.
-
-### Win-Rate Breakdown
-
-This tab compares winning percentages by role and franchise. It is helpful for cross-season or cross-country comparisons.
-
-### Elimination Timeline
-
-This tab groups exit outcomes by episode so you can see when eliminations cluster over the season.
-
-### Placement Distribution
-
-This view shows where contestants finish by starting role. It is especially useful when comparing performance by role type.
-
-### Geographic Diversity
-
-This analytics tab highlights the number of unique cities and regions represented in a selected season or season set.
-
-### Player Timeline
-
-This tab displays the chronological events for a selected contestant, including:
-
-- entry into the game
-- role transitions
-- votes cast
-- votes received
-- eliminations and results
-
-### Social & Voting Network Graph
-
-The network graph visualizes voter-to-target relationships. You can drag nodes and inspect the social structure of voting behavior in the selected subset.
+Filters choose whose votes are counted. A round always shows every vote cast in it.
 
 ## Contestant profile
 
-Selecting a contestant opens a profile panel with:
-
-- season and franchise context
-- role history
-- participation outcomes
-- source-backed provenance claims
-- any location and event metadata attached to that contestant
-
-The profile is designed to let you inspect the relationship between a contestant record and the evidence used to support it.
+Select a contestant anywhere to open their profile: job, hometown, age at filming, and their role, outcome and episodes in each season, each with its source. **Show Sources** adds every claim with its confidence and the date it was retrieved.
 
 ## Provenance and source claims
 
@@ -149,7 +89,6 @@ This matters because the platform is built to be:
 - Start with a country and season filter before exploring deeper analytics.
 - Compare one season at a time before looking at multi-season summaries.
 - Use the profile panel to verify data points and provenance claims.
-- Use the network graph to understand whether voting patterns are clustered or highly fragmented.
 - Use the map and leaderboard together to see geographic concentration and hometown distribution.
 
 ## Data boundaries

@@ -33,8 +33,6 @@ colors:
   ink-traitor: "#f2a0a4"
   tint-winner: "#3b3320"
   ink-winner: "#ecd27a"
-  tint-event: "#2e2a40"
-  ink-event: "#c3b6f0"
   winner-ring: "#e9cf6a"
   point-stroke: "#ecebe6"
   out-murder: "#a78bdb"
@@ -57,7 +55,7 @@ typography:
     letterSpacing: "-0.01em"
   numeral:
     fontFamily: "IBM Plex Sans, IBM Plex Sans Hebrew, IBM Plex Sans Devanagari, Noto Sans Telugu, sans-serif"
-    fontSize: "1.75rem"
+    fontSize: "2rem"
     fontWeight: 700
     fontFeature: "tnum"
   headline:
@@ -67,6 +65,10 @@ typography:
   title:
     fontFamily: "IBM Plex Sans, IBM Plex Sans Hebrew, IBM Plex Sans Devanagari, Noto Sans Telugu, sans-serif"
     fontSize: "1.05rem"
+    fontWeight: 700
+  title-lg:
+    fontFamily: "IBM Plex Sans, IBM Plex Sans Hebrew, IBM Plex Sans Devanagari, Noto Sans Telugu, sans-serif"
+    fontSize: "1.25rem"
     fontWeight: 700
   body:
     fontFamily: "IBM Plex Sans, IBM Plex Sans Hebrew, IBM Plex Sans Devanagari, Noto Sans Telugu, sans-serif"
@@ -84,6 +86,10 @@ typography:
     fontFamily: "IBM Plex Sans, IBM Plex Sans Hebrew, IBM Plex Sans Devanagari, Noto Sans Telugu, sans-serif"
     fontSize: "0.78rem"
     fontWeight: 400
+  micro:
+    fontFamily: "IBM Plex Sans, IBM Plex Sans Hebrew, IBM Plex Sans Devanagari, Noto Sans Telugu, sans-serif"
+    fontSize: "0.7rem"
+    fontWeight: 600
 rounded:
   slate: "4px"
   pill: "6px"
@@ -102,11 +108,11 @@ components:
   header:
     backgroundColor: "{colors.shell}"
     textColor: "{colors.ink}"
-    padding: "0.75rem 1.5rem"
+    padding: "0.75rem"
   filter-rail:
     backgroundColor: "{colors.shell-2}"
     textColor: "{colors.ink}"
-    padding: "1.25rem 1.5rem"
+    padding: "0.9rem 0.75rem"
   select:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
@@ -212,7 +218,7 @@ A night-castle palette: near-black shell against blue-grey slate, chalk-white in
 - **Traitor Crimson** (role-traitor): Traitor map points, graph nodes and bars.
 - **Unknown Pewter** (role-unknown): points and bars with no known role.
 - **Winner Gold** (winner-ring): a ring drawn around a winner's point or node, separated by a 2px gap of the page colour; also the winners bar.
-- **Pill tints and inks**: each role pill pairs a deep tint with a light ink of the same hue (tint-traitor / ink-traitor 6.99:1, tint-faithful / ink-faithful 7.51:1, tint-winner / ink-winner 8.37:1, tint-event / ink-event 7.41:1).
+- **Pill tints and inks**: each role pill pairs a deep tint with a light ink of the same hue (tint-traitor / ink-traitor 6.99:1, tint-faithful / ink-faithful 7.51:1, tint-winner / ink-winner 8.37:1).
 
 ### Tertiary (outcome hues)
 - **Murder Violet**, **Banishment Ember**, **Quit Grey**, **Removed Grey**, **Eliminated Silver**, **Finale Blue**, **Winner Gold** (out-*): bars in the outcome funnel and analytics charts only.
@@ -247,9 +253,9 @@ A night-castle palette: near-black shell against blue-grey slate, chalk-white in
 
 ### Hierarchy
 - **Display** (700, 1.6rem, -0.01em; 1.4rem at 620px and below): the app name in the header only.
-- **Numeral** (700, 1.75rem, tabular): metric cards; the funnel total runs at 2rem.
+- **Numeral** (700, 2rem, tabular): the funnel total, the one big number on the page. Counts elsewhere stay at body size; there are no metric cards.
 - **Headline** (700, 1.4rem): the name at the centre of the round table.
-- **Title** (700, 1.05rem): view and panel headings (h2); the profile name runs at 1.25rem.
+- **Title** (700, 1.05rem): view and panel headings (h2); the profile name uses **Title large** (1.25rem). **Micro** (600, 0.7rem) is for slate captions only.
 - **Body** (400, 1rem): subtitle and default text. **Body small** (0.85 to 0.92rem): filter labels, stats, profile rows, hints.
 - **Label** (600, 0.86rem): tabs, subtabs (0.85rem), menu items (0.84rem), table cells and heads.
 - **Caption** (400 to 600, 0.75 to 0.78rem): slate voter line, role pills, rank badges, timeline tags (the only uppercase text).
@@ -257,15 +263,21 @@ A night-castle palette: near-black shell against blue-grey slate, chalk-white in
 ### Named Rules
 **The One Family Rule.** Every script renders in the Plex family or its Telugu partner. Never add a display face or fall back to a system font for headings.
 
-**The Tabular Rule.** Numbers in tables, stats, metric cards and SVG text use tabular figures so columns of counts line up. In tables, every heading aligns with its own column: text columns start-aligned, number columns (class `num`) end-aligned, heading and cells alike. Data cells stay on one line and the table scrolls sideways when narrow; only headings and the contestants list wrap.
+**The Tabular Rule.** Numbers in tables, stats and SVG text use tabular figures so columns of counts line up. In tables, every heading aligns with its own column: text columns start-aligned, number columns (class `num`) end-aligned, heading and cells alike. Data cells stay on one line and the table scrolls sideways when narrow; only headings and the contestants list wrap.
+
+**The Honest Number Rule.** A value the data doesn't record is an en dash ("–", read out as "Not recorded"), never 0 or 0%. A statistic is shown only when most of the players behind it have the value. Voting accuracy needs a known role behind at least nine votes in ten, and the unknown votes get their own column. Filters choose whose figures are counted; they never change what a round looked like.
+
+**The Every Country Rule.** With "All countries" selected, no view quietly stands for one country. Votes opens on a comparison of countries, the contestant list runs A to Z, Timeline lists every season's exits until a player is chosen, the round table lists every round by country, and Network shows every season with votes in miniature. One season, round or player is drawn only after a choice, and changing the country or season undoes it.
+
+**The Every Language Rule.** No sentence reaches the page in English from the server: it sends facts and the client words them. Country names come from the browser (`countryName()`), and the language switch names each language in its own words. Quoted source notes stay in English and are marked `lang="en"`.
 
 ## Layout
 
-Desktop is a fixed-viewport app: a one-row black header, then three columns (filter rail 240 to 290px, the active view taking the rest, profile column 280 to 370px). Each column scrolls on its own; the centre view fills to the bottom of the viewport, and maps, graphs and the round table flex to fill it.
+Desktop is a fixed-viewport app: a one-row black header, then three columns (filter rail 210 to 240px, the active view taking the rest, profile column 260 to 330px). Each column scrolls on its own; the centre view fills to the bottom of the viewport, and maps, graphs and the round table flex to fill it.
 
-At 1080px and below the page becomes one scrolling column (filters, view, profiles). Filters pack into auto-fill columns of 11rem, stats wrap into one line, maps and graphs take 56vh, the timeline 52vh, the round table a fixed 30rem, and the profile list caps at 70vh with a top border instead of a side border. At 820px the outcome funnel drops to one column. At 620px and below the header tightens to 0.6rem 1rem, card padding drops to 1rem, the filters fold into a one-line summary (country, season, count) with an gold chevron that opens them, the tab row scrolls sideways without a visible scrollbar instead of collapsing into a menu, and the round table is 28rem tall with 5.5rem slates.
+At 1080px and below the page becomes one scrolling column (filters, view, profiles). Filters pack into auto-fill columns of 11rem, stats wrap into one line, maps and graphs take 56vh, the timeline 52vh (its natural height on phones), the round table a fixed 30rem, and the profile list caps at 70vh with a top border instead of a side border. At 820px the outcome funnel drops to one column. At 620px and below the header tightens to 0.6rem 1rem, card padding drops to 1rem, the filters fold into a one-line summary (country, season, count) with a gold chevron that opens them, the tab row scrolls sideways without a visible scrollbar instead of collapsing into a menu, and the round table is 28rem tall with 5.5rem slates.
 
-Spacing runs on a quarter-rem rhythm: 0.25rem between tabs, 0.5 to 0.75rem inside panels and between cards, 1 to 1.5rem for card and header padding.
+Spacing runs on a quarter-rem rhythm: 0.25rem between tabs, 0.5 to 0.75rem inside panels and between cards, 0.75rem at the sides of the header and all three columns, so the view gets the width.
 
 ## Elevation & Depth
 
@@ -275,7 +287,7 @@ Flat at rest, with depth carried by material: black bands frame slate, slate tie
 - **Slate drop** (`box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45)`): every slate and the round table itself.
 - **Menu float** (`box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5)`): the "More analytics" dropdown.
 - **Knob** (`box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5)`): the language switch thumb.
-- **Selected ring** (`box-shadow: 0 0 0 3px rgba(227, 176, 74, 0.28)`): the open profile card, with an gold border.
+- **Selected ring** (`box-shadow: 0 0 0 3px rgba(227, 176, 74, 0.28)`): the open profile card, with a gold border.
 
 ### Named Rules
 **The No Glow, No Glass Rule.** No blurred coloured glows, no backdrop blur, no translucent panels. Rings are hard spreads; shadows are black and short.
@@ -287,12 +299,16 @@ Small, practical corners that grow with the size of the object: slates 4px (tile
 ## Components
 
 ### Header and Filter Rail
-The black shell. Header on Header Black with a shell-line bottom rule; the app name, a muted subtitle, and the language switch pushed to the inline end. The filter rail is Rail Black; its selects sit on Deep Black with shell-line borders, and its stats and show context are bold chalk labels over muted values.
+The black shell. Header on Header Black with a shell-line bottom rule; the app name, a muted subtitle, and the language switch pushed to the inline end (hidden when the country's language is English). The filter rail is Rail Black; its selects sit on Deep Black with shell-line borders, and its stats and show context are bold chalk labels over muted values.
 
 ### Buttons
-- **Tabs:** transparent, muted label text, 0.55rem 0.8rem padding, square. Hover fills Hover Slate and brightens to Bright Chalk. Active is Bright Chalk with the 3px gold underline. A tab whose view has no data for the current selection is hidden, and the view falls back to the map if it was open.
+- **Tabs:** transparent, muted label text, 0.55rem 0.8rem padding, square. Hover fills Hover Slate and brightens to Bright Chalk. Active is Bright Chalk with the 3px gold underline. A tab whose view has no data for the current selection is hidden (Cities needs a city, Network a vote between two of the players shown, Roles the final role of at least half the cast), and the view falls back to the map if it was open.
+- **Tab names are one word** (Map, Cities, Votes, Outcomes, Roles, Timeline, Network, Diversity) so all eight fit the row at 1440px; the view's own heading says the rest.
 - **Subtabs:** pill outline (line-strong border), muted text. Hover fills Hover Slate; active swaps the border to gold and the text to Bright Chalk.
 - **Map tools:** 2.25rem square-ish buttons on Raised Slate with line-strong border and 8px corners, inline SVG icons; hover fills Hover Slate.
+- **Ghost buttons** (Clear filters, Timeline in a profile): transparent, line-strong border, 8px corners, 0.86rem semibold Bright Chalk; hover fills Hover Slate.
+- **Step buttons** (previous and next round): 2.75rem wide, either side of the round select, drawn chevrons that mirror in RTL. At the first and last round they use `aria-disabled`, so keyboard focus isn't lost.
+- **Sort headings:** in every table except When they left (which is in episode order), headings are buttons. Numbers sort largest first, text A to Z, a second press reverses, and "–" always goes last. A small caret in the text colour marks the sorted column.
 - **Menu caret:** the "More analytics" caret is a CSS border triangle in the current text colour.
 - **Link buttons:** contestant names in tables are bold Bright Chalk with a muted underline, and open the profile.
 
@@ -303,23 +319,40 @@ The black shell. Header on Header Black with a shell-line bottom rule; the app n
 - **Corner Style:** 10px (cards, panels, chart and table boxes), 12px (map and graph canvases).
 - **Background:** Low Slate for panels and profile cards; Raised Slate for tables and timeline cards; Map Sea for canvases.
 - **Shadow Strategy:** none at rest (see Elevation).
-- **Border:** 1px line-soft or divider; the open profile card takes an gold border plus the selected ring.
+- **Border:** 1px line-soft or divider; the open profile card takes a gold border plus the selected ring.
 - **Internal Padding:** 0.65rem 0.75rem to 0.85rem.
 
+### Profile
+The open profile never repeats its own row. It adds the job, then hometown, then each season as a two-column list of facts (muted label, Bright Chalk value), with a source link directly under each group. "Show Sources" adds every claim with its confidence and retrieval date.
+
+### Timeline
+One card per episode: an episode badge, then lines on a shared label column in the order of the night (start role, votes cast, votes received, recruitment or exit). Names are link buttons. With no player chosen, it shows each season's exits under a season heading, with a Traitor pill where it applies; exits with no recorded episode share one card marked "–".
+
+### Tables
+Wide tables pin their first column (`pin-first`), so the name or season stays in view while the numbers scroll sideways. A column, role group or funnel stage with nothing recorded in any row is left out; a recorded zero stays. Where only some rows lack a value, they show "–". Accuracy is left out for seasons where over 10% of votes went to players whose role isn't recorded.
+
 ### Inputs / Fields
+**Type-to-filter fields** (country, season, player, round, network season): a text field over a hidden select, with a thin chevron. Clicking opens the full list; typing narrows it, matching every word in any order, ignoring accents, and countries also by their English name. The list sits in the top layer on Raised Slate, the active row on Row Hover with a line-strong outline, the current value bold. Arrows, Page Up/Down, Enter and Escape work. Short lists (role, outcome, rank by) stay native selects.
+
 - **Selects:** 8px corners, 0.55rem padding, line-strong border on Raised Slate (Deep Black with shell-line inside the rail).
 - **Language switch:** 42 by 24px pill track on line-soft; on, it fills gold and the knob turns On-Gold Slate. The knob slides 18px (mirrored in RTL).
 - **Focus:** a 2px gold outline offset 2px on every control; map points and graph nodes take a 3px gold stroke instead.
 
 ### Navigation
-The tab row sits under a 1px divider at the top of the centre column; it never wraps. Secondary views live in a "More analytics" dropdown on Raised Slate with 8px corners and the menu shadow. On phones the row scrolls horizontally.
+The tab row sits under a 1px divider at the top of the centre column; it never wraps. Tabs that don't fit the row fold into a "More analytics" dropdown on Raised Slate with 8px corners and the menu shadow. On phones the row scrolls horizontally and keeps the open tab in view. The address holds the whole view (filters, tab, round, open player, language), so any view can be shared and the Back button steps through them. An empty result always offers Clear filters.
 
 ### Round Table (signature)
-The Voting view opens on a round chooser and that round's votes as slates seated on a near-round ring around the black table (Rail Black top, 6px Header Black rim, inner shell-line). The name with the most votes, its count and the round's result sit at the centre in the headline size. Each slate is Raised Slate with a 3px Slate Frame edge, 4px corners and the slate drop shadow; it shows the name written (two lines max, bright for majority slates, muted for dissenters), the voter in caption size, and a role pill when known. Hover lifts the frame to Worn Chalk; selecting a slate opens the voter's profile.
+The Votes view opens on the first round of the newest season (or, with every country selected, on the country comparison), with a round chooser and that round's votes as slates seated on a near-round ring around the black table (Rail Black top, 6px Header Black rim, inner shell-line). The name with the most votes, its count and the round's result sit at the centre in the headline size. Each slate is Raised Slate with a 3px Slate Frame edge, 4px corners and the slate drop shadow; it shows the name written (two lines max, bright for majority slates, muted for dissenters), the voter in caption size, and a role pill when known. Hover lifts the frame to Worn Chalk; selecting a slate opens the voter's profile.
 
-Fitting, in order: full slates (8rem), then compact slates (4.6rem, 2px frame) so every vote still gets its own slate, then grouped stacks (one slate per name written, marked "× N" with a traitor count pill and an gold chevron that turns 180 degrees as the stack opens into the list of voters), then, when even stacks do not fit, a grid of slates under the result with the table hidden.
+Fitting, in order: full slates (8rem), then compact slates (4.6rem, 2px frame) so every vote still gets its own slate, then grouped stacks (one slate per name written, marked "× N" with a traitor count pill and a gold chevron that turns 180 degrees as the stack opens; its list of voters drops over the table towards the centre, one list at a time, so no slate leaves its seat), then, when even stacks do not fit, a grid of slates under the result with the table hidden.
 
 Motion: each slate turns from edge-on (`rotateY(80deg)` with 500px perspective) to face the room over 0.5s on `cubic-bezier(0.16, 1, 0.3, 1)`, 70ms apart in seating order. Under reduced motion slates appear already turned.
+
+### Map
+"All countries" is the opening view, with every country that has an edition lit in map-land-selected. Markers that would touch merge into a numbered cluster (Raised Slate, chalk stroke, a crimson arc for its share of Traitors); selecting one zooms in to split it or fans out players from the same place. Only places that stand alone at the current zoom are named, clear of every marker and of each other, with a 3px Map Sea outline behind the text. Zooming in names more.
+
+### Vote Network
+One season at a time, because players only vote within their season. The layout settles before it is drawn and fits the panel, and only moves while someone drags a player. Votes are gentle arcs in graph-edge ending in an arrowhead, thicker for repeat votes. Pointing at, focusing or selecting a player keeps that player's votes at full strength and fades the rest. Narrow panels use first names, with an initial when two players share one.
 
 ### Map Legend
 Below the map, a wrapping row of muted keys: 0.8rem dots with a 1.5px chalk stroke for Faithful and Traitor, and a pewter dot with a 2px page-colour gap and gold ring for Winner, the same marks the D3 map draws.
@@ -336,6 +369,7 @@ Night Slate with a line-strong border, 8px corners, 0.85rem text at 1.45 line he
 - **Do** mark winners with the gold ring and a 2px page-colour gap around the role colour.
 - **Do** read map and graph colours from the CSS tokens through `cssVar()` so D3 and CSS never drift.
 - **Do** give every slate animation a reduced-motion fallback that shows the final state.
+- **Do** scope styles for the seats around the table with `.slates > li`; the voter lists inside the slates have list items too.
 - **Do** keep every view one tap away on phones by scrolling the tab row sideways.
 
 ### Don't:
@@ -344,4 +378,5 @@ Night Slate with a line-strong border, 8px corners, 0.85rem text at 1.45 line he
 - **Don't** add glows, backdrop blur or translucent glass panels.
 - **Don't** add a second type family or a system display face.
 - **Don't** set traitor crimson text on the traitor tint (3.13:1); use ink-traitor.
+- **Don't** show 0% for a player who never voted, or a median of a value recorded only for winners.
 - **Don't** fold the tab row into a hamburger menu on small screens.

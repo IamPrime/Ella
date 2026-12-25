@@ -1,14 +1,26 @@
 const express = require("express");
 const fs = require("fs");
 const path = require("path");
+const zlib = require("zlib");
 
 const app = express();
 const basePort = Number(process.env.PORT) || 3000;
 const dataPath = path.join(__dirname, "data", "canonical-data.json");
 
+// The dataset is read once and re-read only when the file changes (after node build_dataset.js), not
+// on every request. Handlers treat it as read-only.
+let cached = { mtimeMs: 0, data: null };
 function loadData() {
-  const raw = fs.readFileSync(dataPath, "utf8");
-  return JSON.parse(raw);
+  const { mtimeMs } = fs.statSync(dataPath);
+  if (cached.data && cached.mtimeMs === mtimeMs) return cached.data;
+  const data = JSON.parse(fs.readFileSync(dataPath, "utf8"));
+  // Unverified seasons carry no title; name them "<franchise> <number>" so no view shows a blank season.
+  const franchisesById = indexById(data.franchises);
+  data.seasons.forEach((season) => {
+    if (!season.title) season.title = `${franchisesById[season.franchise_id]?.name || "Season"} ${season.season_number}`;
+  });
+  cached = { mtimeMs, data };
+  return data;
 }
 
 // A player's role at a given episode's round table. Recruitment noted as "episode N" happens that night,
@@ -129,6 +141,7 @@ function getParticipantRows(data, filters = {}) {
         season_id: season.id,
         season_number: season.season_number,
         season_country: franchise ? franchise.country : null,
+        data_status: season.data_status || "verified",
         person_id: person.id,
         name: person.name,
         occupation: person.occupation,
@@ -153,7 +166,46 @@ function getParticipantRows(data, filters = {}) {
     });
 }
 
-app.use(express.static(path.join(__dirname, "public")));
+// Gzip for clients that accept it: JSON replies are compressed as they are sent, and text files in
+// public/ are compressed once per change and kept in memory (the largest, i18n.js, shrinks ~4x).
+const acceptsGzip = (req) => /\bgzip\b/.test(req.headers["accept-encoding"] || "");
+app.use((req, res, next) => {
+  const json = res.json.bind(res);
+  res.json = (body) => {
+    if (!acceptsGzip(req)) return json(body);
+    res.set({ "Content-Type": "application/json; charset=utf-8", "Content-Encoding": "gzip", Vary: "Accept-Encoding" });
+    return res.send(zlib.gzipSync(JSON.stringify(body)));
+  };
+  next();
+});
+
+const publicDir = path.join(__dirname, "public");
+const gzipTypes = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".geojson": "application/geo+json", ".svg": "image/svg+xml" };
+const gzipCache = new Map();
+app.get(/\.(html|js|css|geojson|svg)$|\/$/, (req, res, next) => {
+  if (!acceptsGzip(req)) return next();
+  const file = path.join(publicDir, req.path.endsWith("/") ? `${req.path}index.html` : req.path);
+  if (!file.startsWith(publicDir + path.sep)) return next();
+  fs.stat(file, (error, stat) => {
+    if (error || !stat.isFile()) return next();
+    let entry = gzipCache.get(file);
+    if (!entry || entry.mtimeMs !== stat.mtimeMs) {
+      entry = { mtimeMs: stat.mtimeMs, body: zlib.gzipSync(fs.readFileSync(file)), etag: `W/"${stat.size.toString(16)}-${stat.mtimeMs.toString(16)}"` };
+      gzipCache.set(file, entry);
+    }
+    if (req.headers["if-none-match"] === entry.etag) return res.status(304).end();
+    res.set({
+      "Content-Type": `${gzipTypes[path.extname(file)]}; charset=UTF-8`,
+      "Content-Encoding": "gzip",
+      Vary: "Accept-Encoding",
+      ETag: entry.etag,
+      "Cache-Control": "public, max-age=0"
+    });
+    res.end(entry.body);
+  });
+});
+
+app.use(express.static(publicDir));
 
 app.get("/api/franchises", (req, res) => {
   const data = loadData();
@@ -392,8 +444,11 @@ app.get("/api/statistics", (req, res) => {
 
   const stats = {
     contestants: rows.length,
+    // Roles at the start and at the end of the game: recruitment turns Faithfuls into Traitors.
     traitors: rows.filter((r) => r.final_role === "traitor").length,
     faithfuls: rows.filter((r) => r.final_role === "faithful").length,
+    starting_traitors: rows.filter((r) => r.starting_role === "traitor").length,
+    starting_faithfuls: rows.filter((r) => r.starting_role === "faithful").length,
     winners: rows.filter((r) => r.winner).length,
     cities: new Set(rows.filter((r) => r.city).map((r) => r.city)).size,
     countries: new Set(rows.filter((r) => r.country).map((r) => r.country)).size,
@@ -401,12 +456,11 @@ app.get("/api/statistics", (req, res) => {
     franchises: new Set(rows.map((r) => r.franchise_id)).size,
     unplaced: rows.filter((r) => r.latitude === null || r.longitude === null).length,
     votes: (data.votes || []).filter((v) => participationIds.has(v.voter_participation_id) || participationIds.has(v.target_participation_id)).length,
+    votes_between: (data.votes || []).filter((v) => participationIds.has(v.voter_participation_id) && participationIds.has(v.target_participation_id)).length,
     // What the analytics tabs have to work with, so tabs with nothing to show can be hidden.
+    roles: rows.filter((r) => ["faithful", "traitor"].includes(r.final_role)).length,
     places: rows.filter((r) => r.city || r.region).length,
-    exits: rows.filter((r) => r.exit_type && r.exit_type !== "unknown").length,
-    exitEpisodes: rows.filter((r) => Number.isFinite(r.exit_episode)).length,
-    placements: rows.filter((r) => r.placement !== null && r.placement !== undefined).length,
-    events: (data.game_events || []).filter((e) => participationIds.has(e.actor_participation_id) || participationIds.has(e.target_participation_id)).length
+    exits: rows.filter((r) => r.exit_type && r.exit_type !== "unknown").length
   };
 
   res.json(stats);
@@ -433,7 +487,9 @@ app.get("/api/filter-context", (req, res) => {
 
   res.json({
     hosts,
-    venues
+    venues,
+    // Seasons in this selection that have not passed the source cross-checks
+    unverified: seasons.filter((season) => season.data_status === "unverified").map((season) => season.title)
   });
 });
 
@@ -509,7 +565,8 @@ app.get("/api/outcome-funnel", (req, res) => {
     total: rows.length,
     starting_roles: {
       faithful: count((row) => row.starting_role === "faithful"),
-      traitor: count((row) => row.starting_role === "traitor")
+      traitor: count((row) => row.starting_role === "traitor"),
+      not_recorded: count((row) => !row.starting_role || row.starting_role === "unknown")
     },
     outcomes: {
       murder: count((row) => row.exit_type === "murder"),
@@ -519,19 +576,14 @@ app.get("/api/outcome-funnel", (req, res) => {
       eliminated: count((row) => row.exit_type === "eliminated"),
       finalists: count((row) => row.exit_type === "finale" || row.winner),
       winners: count((row) => row.winner)
-    }
+    },
+    // Neither an exit nor the final is recorded, so every group adds up to the whole cast.
+    not_recorded: count((row) => !["murder", "banishment", "quit", "removed", "eliminated", "finale"].includes(row.exit_type) && !row.winner)
   });
 });
 
-app.get("/api/advanced-analytics", (req, res) => {
-  const data = loadData();
-  const rows = getParticipantRows(data, {
-    country: req.query.country || null,
-    seasonId: req.query.seasonId || "all",
-    role: req.query.role || null,
-    outcome: req.query.outcome || null
-  });
-
+// Per season: how each starting role fared, when players left and how, and how many places the cast came from.
+function advancedAnalytics(rows) {
   const median = (values) => {
     const sorted = values.filter(Number.isFinite).sort((a, b) => a - b);
     if (!sorted.length) return null;
@@ -544,79 +596,84 @@ app.get("/api/advanced-analytics", (req, res) => {
     return groups;
   }, {});
 
-  const bySeason = groupBy((row) => `${row.franchise_name} — S${row.season_number}`);
-  const survival = Object.entries(bySeason).map(([label, group]) => ({
-    label,
-    faithful: median(group.filter((row) => row.starting_role === "faithful").map((row) => row.exit_episode)),
-    traitor: median(group.filter((row) => row.starting_role === "traitor").map((row) => row.exit_episode))
-  })).sort((a, b) => a.label.localeCompare(b.label));
+  // Seasons in broadcast order (franchise, then season number), each labelled with its title.
+  const bySeason = Object.values(groupBy((row) => row.season_id))
+    .sort((a, b) => (a[0].franchise_name || "").localeCompare(b[0].franchise_name || "") || a[0].season_number - b[0].season_number);
 
-  const byFranchise = groupBy((row) => row.franchise_name || "Unknown");
-  const winRates = Object.entries(byFranchise).map(([label, group]) => {
-    const roleRate = (role) => {
-      const roleRows = group.filter((row) => row.starting_role === role);
-      return { total: roleRows.length, rate: roleRows.length ? Math.round((roleRows.filter((row) => row.winner).length / roleRows.length) * 100) : 0 };
+  // How each role fared, per season, by the role a player ended with: that is recorded for nearly everyone,
+  // while a third of the seasons don't say who started as a Traitor. The median needs a recorded episode for
+  // at least half of those who left; otherwise there is none.
+  const roleStats = (group, role) => {
+    const players = group.filter((row) => row.final_role === role);
+    const left = players.filter((row) => !row.winner && row.exit_type !== "finale");
+    const episodes = left.map((row) => row.exit_episode).filter(Number.isFinite);
+    return {
+      players: players.length,
+      exit_episode: episodes.length * 2 >= left.length ? median(episodes) : null,
+      finalists: players.filter((row) => row.winner || row.exit_type === "finale").length,
+      won: players.filter((row) => row.winner).length
     };
-    return { label, faithful: roleRate("faithful"), traitor: roleRate("traitor") };
-  }).sort((a, b) => a.label.localeCompare(b.label));
+  };
+  const roles = bySeason.map((group) => ({
+    season_title: group[0].season_title, season_country: group[0].season_country,
+    faithful: roleStats(group, "faithful"),
+    traitor: roleStats(group, "traitor")
+  })).filter((r) => r.faithful.players || r.traitor.players);
 
-  const byEpisode = groupBy((row) => String(row.exit_episode ?? "Unknown"));
-  const eliminationTimeline = Object.entries(byEpisode).map(([episode, group]) => ({
-    episode: Number.isFinite(Number(episode)) ? Number(episode) : null,
-    murder: group.filter((row) => row.exit_type === "murder").length,
-    banishment: group.filter((row) => row.exit_type === "banishment").length,
-    quit: group.filter((row) => row.exit_type === "quit").length,
-    removed: group.filter((row) => row.exit_type === "removed").length,
-    eliminated: group.filter((row) => row.exit_type === "eliminated").length,
-    finale: group.filter((row) => row.exit_type === "finale" || row.winner).length
-  })).sort((a, b) => (a.episode ?? Infinity) - (b.episode ?? Infinity));
+  // When players left: one row per episode, one count per way of leaving. The final counts finalists and winners.
+  const EXITS = ["murder", "banishment", "quit", "removed", "eliminated", "finale"];
+  const exitOf = (row) => (row.winner ? "finale" : row.exit_type);
+  const leaving = rows.filter((row) => EXITS.includes(exitOf(row)));
+  const eliminations = {
+    columns: EXITS.filter((exit) => leaving.some((row) => exitOf(row) === exit)),
+    rows: Object.entries(groupBy((row) => String(row.exit_episode ?? "")))
+      .filter(([, group]) => group.some((row) => EXITS.includes(exitOf(row))))
+      .map(([episode, group]) => ({
+        episode: episode === "" ? null : Number(episode),
+        counts: Object.fromEntries(EXITS.map((exit) => [exit, group.filter((row) => exitOf(row) === exit).length]))
+      }))
+      .sort((a, b) => (a.episode ?? Infinity) - (b.episode ?? Infinity))
+  };
 
-  const byPlacement = groupBy((row) => String(row.placement ?? "Unknown"));
-  const placements = Object.entries(byPlacement).map(([placement, group]) => ({
-    placement: Number.isFinite(Number(placement)) ? Number(placement) : null,
-    faithful: group.filter((row) => row.starting_role === "faithful").length,
-    traitor: group.filter((row) => row.starting_role === "traitor").length
-  })).sort((a, b) => (a.placement ?? Infinity) - (b.placement ?? Infinity));
+  // null, not 0, where nobody's city (or region) is recorded.
+  const distinct = (group, field) => new Set(group.map((row) => row[field]).filter(Boolean)).size || null;
+  const diversity = bySeason
+    .map((group) => ({ season_title: group[0].season_title, season_country: group[0].season_country, contestants: group.length, cities: distinct(group, "city"), regions: distinct(group, "region") }))
+    .filter((r) => r.cities || r.regions);
 
-  const diversity = Object.entries(bySeason).map(([label, group]) => ({
-    label,
-    cities: new Set(group.map((row) => row.city).filter(Boolean)).size,
-    regions: new Set(group.map((row) => row.region).filter(Boolean)).size
-  })).sort((a, b) => a.label.localeCompare(b.label));
+  return { roles, eliminations, diversity };
+}
 
-  res.json({ survival, win_rates: winRates, elimination_timeline: eliminationTimeline, placements, diversity });
-});
-
-app.get("/api/voting-analytics", (req, res) => {
+app.get("/api/advanced-analytics", (req, res) => {
   const data = loadData();
-  const participantRows = getParticipantRows(data, {
+  const rows = getParticipantRows(data, {
     country: req.query.country || null,
     seasonId: req.query.seasonId || "all",
     role: req.query.role || null,
     outcome: req.query.outcome || null
   });
+  res.json(advancedAnalytics(rows));
+});
 
+const roundKey = (v) => `${v.season_id}|${v.episode}|${v.round || 1}`; // revotes are their own round
+
+// Voting figures for the filtered cast (participantRows). Filters choose whose votes are counted, never what
+// a round looked like: majorities and the rounds returned always use every vote cast in that round.
+function votingAnalytics(data, participantRows) {
   const allowedPartIds = new Set(participantRows.map((p) => p.participation_id));
   const partMap = indexById(data.participations);
   const peopleMap = indexById(data.people);
   const seasonsById = indexById(data.seasons);
-  const allVotes = (data.votes || []).filter((v) => {
-    if (req.query.seasonId && req.query.seasonId !== "all" && v.season_id !== req.query.seasonId) {
-      return false;
-    }
-    return allowedPartIds.has(v.voter_participation_id) || allowedPartIds.has(v.target_participation_id);
-  });
+  const franchisesById = indexById(data.franchises);
+  const votes = data.votes || [];
+  const matches = (v) => allowedPartIds.has(v.voter_participation_id) || allowedPartIds.has(v.target_participation_id);
+  const roundsInScope = new Set(votes.filter(matches).map(roundKey));
+  const roundVotes = votes.filter((v) => roundsInScope.has(roundKey(v)));
 
-  let totalVotes = 0;
-  let correctTraitorVotes = 0;
-  let votesOnFaithfuls = 0;
-  const votesByEpisode = {};
-  const roundKey = (v) => `${v.season_id}_ep_${v.episode}_r${v.round || 1}`; // revotes are their own round
-
-  allVotes.forEach((v) => {
-    const key = roundKey(v);
-    if (!votesByEpisode[key]) votesByEpisode[key] = {};
-    votesByEpisode[key][v.target_participation_id] = (votesByEpisode[key][v.target_participation_id] || 0) + 1;
+  const tallies = {};
+  roundVotes.forEach((v) => {
+    const tally = (tallies[roundKey(v)] ||= {});
+    tally[v.target_participation_id] = (tally[v.target_participation_id] || 0) + 1;
   });
 
   const contestantStats = {};
@@ -627,94 +684,156 @@ app.get("/api/voting-analytics", (req, res) => {
       name: p.name,
       starting_role: p.starting_role,
       final_role: p.final_role,
+      season_id: p.season_id,
       season_title: p.season_title,
+      season_country: p.season_country,
       votes_cast: 0,
       correct_traitor_votes: 0,
       votes_on_faithfuls: 0,
+      votes_on_unknown: 0,
       votes_received: 0,
-      majority_aligned_votes: 0,
-      accuracy_rate: 0,
-      false_accusation_rate: 0,
-      majority_alignment_rate: 0
+      majority_aligned_votes: 0
     };
   });
 
-  allVotes.forEach((v) => {
+  roundVotes.forEach((v) => {
     const voter = contestantStats[v.voter_participation_id];
-    const targetPart = partMap[v.target_participation_id];
     const target = contestantStats[v.target_participation_id];
+    if (target) target.votes_received += 1;
+    if (!voter) return;
 
-    if (voter) {
-      voter.votes_cast += 1;
-      totalVotes += 1;
-
-      const targetRole = roleAtEpisode(targetPart, v.episode);
-      if (targetRole === "traitor") {
-        voter.correct_traitor_votes += 1;
-        correctTraitorVotes += 1;
-      } else if (targetRole === "faithful") {
-        voter.votes_on_faithfuls += 1;
-        votesOnFaithfuls += 1;
-      }
-
-      const epVotes = votesByEpisode[roundKey(v)] || {};
-      let maxVotes = 0;
-      let majorityTarget = null;
-      Object.entries(epVotes).forEach(([tId, count]) => {
-        if (count > maxVotes) {
-          maxVotes = count;
-          majorityTarget = tId;
-        }
-      });
-
-      if (majorityTarget && v.target_participation_id === majorityTarget) {
-        voter.majority_aligned_votes += 1;
-      }
-    }
-
-    if (target) {
-      target.votes_received += 1;
-    }
+    voter.votes_cast += 1;
+    const targetRole = roleAtEpisode(partMap[v.target_participation_id], v.episode);
+    if (targetRole === "traitor") voter.correct_traitor_votes += 1;
+    else if (targetRole === "faithful") voter.votes_on_faithfuls += 1;
+    else voter.votes_on_unknown += 1;
+    // In a tie, a vote for any of the tied names is with the majority.
+    const tally = tallies[roundKey(v)];
+    if (tally[v.target_participation_id] === Math.max(...Object.values(tally))) voter.majority_aligned_votes += 1;
   });
 
-  Object.values(contestantStats).forEach((s) => {
-    s.accuracy_rate = s.votes_cast > 0 ? Math.round((s.correct_traitor_votes / s.votes_cast) * 100) : 0;
-    s.false_accusation_rate = s.votes_cast > 0 ? Math.round((s.votes_on_faithfuls / s.votes_cast) * 100) : 0;
-    s.majority_alignment_rate = s.votes_cast > 0 ? Math.round((s.majority_aligned_votes / s.votes_cast) * 100) : 0;
+  // A rate needs votes behind it: null, not 0%, for someone who never voted.
+  const rate = (part, whole) => (whole ? Math.round((part / whole) * 100) : null);
+  // Unknown target roles are mostly recruited Traitors whose recruitment episode isn't recorded, so leaving
+  // them out (or counting them as misses) understates accuracy. Past one vote in ten there is no rate.
+  const roleRate = (part, c) => (c.votes_on_unknown > c.votes_cast * 0.1 ? null : rate(part, c.votes_cast - c.votes_on_unknown));
+  // Judged on the whole season's votes: in Portugal every vote for a Traitor is one of the unknown ones, so a
+  // player with none of those isn't 0% accurate.
+  const seasonVotes = {};
+  votes.forEach((v) => {
+    const season = (seasonVotes[v.season_id] ||= { cast: 0, unknown: 0 });
+    season.cast += 1;
+    if (!roleAtEpisode(partMap[v.target_participation_id], v.episode)) season.unknown += 1;
   });
+  const contestants = Object.values(contestantStats);
+  contestants.forEach((c) => {
+    c.roles_recorded = (seasonVotes[c.season_id]?.unknown || 0) <= (seasonVotes[c.season_id]?.cast || 0) * 0.1;
+    c.accuracy_rate = c.roles_recorded ? roleRate(c.correct_traitor_votes, c) : null;
+    c.false_accusation_rate = c.roles_recorded ? roleRate(c.votes_on_faithfuls, c) : null;
+    c.majority_alignment_rate = rate(c.majority_aligned_votes, c.votes_cast);
+  });
+  const sum = (field, rows = contestants) => rows.reduce((total, c) => total + c[field], 0);
+  const countries = [...new Set(contestants.filter((c) => c.votes_cast).map((c) => c.season_country))].map((country) => {
+    const rows = contestants.filter((c) => c.votes_cast && c.season_country === country);
+    const total = { country, seasons: new Set(rows.map((c) => c.season_id)).size };
+    ["votes_cast", "correct_traitor_votes", "votes_on_faithfuls", "votes_on_unknown"].forEach((field) => { total[field] = sum(field, rows); });
+    total.accuracy_rate = roleRate(total.correct_traitor_votes, total);
+    return total;
+  });
+  const totalVotes = sum("votes_cast");
 
-  const overallAccuracy = totalVotes > 0 ? Math.round((correctTraitorVotes / totalVotes) * 100) : 0;
-  const overallFalseAccusation = totalVotes > 0 ? Math.round((votesOnFaithfuls / totalVotes) * 100) : 0;
-
-  res.json({
+  return {
     summary: {
       total_votes_cast: totalVotes,
-      traitor_detection_accuracy: overallAccuracy,
-      false_accusation_rate: overallFalseAccusation,
+      traitor_detection_accuracy: rate(sum("correct_traitor_votes"), totalVotes),
+      false_accusation_rate: rate(sum("votes_on_faithfuls"), totalVotes),
+      unknown_role_rate: rate(sum("votes_on_unknown"), totalVotes),
       total_contestants: participantRows.length
     },
-    contestants: Object.values(contestantStats).sort((a, b) => b.votes_cast - a.votes_cast || b.accuracy_rate - a.accuracy_rate),
-    raw_votes: allVotes.map((v) => {
+    countries: countries.sort((a, b) => (b.accuracy_rate ?? -1) - (a.accuracy_rate ?? -1) || b.votes_cast - a.votes_cast),
+    contestants: contestants.sort((a, b) => b.votes_cast - a.votes_cast || b.accuracy_rate - a.accuracy_rate),
+    // Whole rounds; `matches` marks the votes by or for someone in the filtered cast.
+    raw_votes: roundVotes.map((v) => {
       const voterPart = partMap[v.voter_participation_id];
       const targetPart = partMap[v.target_participation_id];
+      const season = seasonsById[v.season_id];
       return {
         id: v.id,
+        matches: matches(v),
         season_id: v.season_id,
-        season_title: seasonsById[v.season_id]?.title || v.season_id,
+        season_title: season?.title || v.season_id,
+        season_country: franchisesById[season?.franchise_id]?.country || null,
+        season_number: season?.season_number ?? null,
+        season_aired: season?.first_aired || null,
         episode: v.episode,
         round: v.round || 1,
         vote_type: v.vote_type,
         voter_person_id: voterPart ? voterPart.person_id : null,
         voter_name: voterPart ? peopleMap[voterPart.person_id]?.name : "Unknown",
         voter_role: roleAtEpisode(voterPart, v.episode) || "unknown",
+        target_person_id: targetPart ? targetPart.person_id : null,
         target_name: targetPart ? peopleMap[targetPart.person_id]?.name : "Unknown",
         target_role: roleAtEpisode(targetPart, v.episode) || "unknown",
         target_exit_type: targetPart ? targetPart.exit_type : null,
         target_exit_episode: targetPart ? targetPart.exit_episode : null
       };
     })
-  });
+  };
+}
+
+app.get("/api/voting-analytics", (req, res) => {
+  const data = loadData();
+  res.json(votingAnalytics(data, getParticipantRows(data, {
+    country: req.query.country || null,
+    seasonId: req.query.seasonId || "all",
+    role: req.query.role || null,
+    outcome: req.query.outcome || null
+  })));
 });
+
+// Labels build_dataset.js writes for every event; anything else is a note from the source worth showing.
+const ROUTINE_LABEL = /^(Entered the game as an? |Left the game \(|Selected as an original Traitor$|Recruited to the Traitors$|Won the game$)/;
+
+// One player's game: an entry per season and episode, with what happened, how they voted and who named
+// them. It returns facts, not sentences, so the client can put them in the interface language.
+function playerTimeline(data, personId) {
+  const parts = data.participations.filter((p) => p.person_id === personId);
+  const partMap = indexById(data.participations);
+  const peopleMap = indexById(data.people);
+  const seasonsById = indexById(data.seasons);
+  const player = (partId, episode) => ({
+    person_id: partMap[partId]?.person_id ?? null,
+    name: peopleMap[partMap[partId]?.person_id]?.name ?? null,
+    role: roleAtEpisode(partMap[partId], episode) || "unknown"
+  });
+
+  return parts
+    .map((part) => ({ part, season: seasonsById[part.season_id] }))
+    .sort((a, b) => a.season.season_number - b.season.season_number)
+    .flatMap(({ part, season }) => {
+      const episodes = {};
+      const at = (episode) => (episodes[episode ?? ""] ||= { season_title: season.title, episode: episode ?? null, events: [], votes_cast: [], votes_received: [] });
+      (data.game_events || [])
+        .filter((e) => e.actor_participation_id === part.id || e.target_participation_id === part.id) // a recruit is the target
+        .sort((a, b) => (a.event_order || 1) - (b.event_order || 1))
+        .forEach((e) => {
+          const label = e.metadata?.label || "";
+          at(e.episode).events.push({ type: e.event_type, role: e.result, note: ROUTINE_LABEL.test(label) ? null : label || null });
+        });
+      (data.votes || []).forEach((v) => {
+        const revote = (v.round || 1) > 1;
+        if (v.voter_participation_id === part.id) at(v.episode).votes_cast.push({ ...player(v.target_participation_id, v.episode), revote });
+        if (v.target_participation_id === part.id) at(v.episode).votes_received.push({ ...player(v.voter_participation_id, v.episode), revote });
+      });
+      // An exit without a known episode has no event; it still belongs in the player's game.
+      const EXIT_EVENT = { murder: "murdered", banishment: "banishment", quit: "quit", removed: "removed", eliminated: "eliminated", finale: "finale" };
+      const exit = part.winner ? "winner" : EXIT_EVENT[part.exit_type];
+      if (exit && !Object.values(episodes).some((e) => e.events.some((event) => event.type === exit))) {
+        at(part.exit_episode).events.push({ type: exit, role: part.exit_type, note: part.note || null });
+      }
+      return Object.values(episodes).map((e) => ({ ...e, final_role: part.final_role })).sort((a, b) => (a.episode ?? Infinity) - (b.episode ?? Infinity));
+    });
+}
 
 app.get("/api/people/:personId/timeline", (req, res) => {
   const data = loadData();
@@ -723,65 +842,7 @@ app.get("/api/people/:personId/timeline", (req, res) => {
     res.status(404).json({ error: "Person not found" });
     return;
   }
-
-  const participations = data.participations.filter((p) => p.person_id === person.id);
-  const partIds = new Set(participations.map((p) => p.id));
-  const partMap = indexById(data.participations);
-  const peopleMap = indexById(data.people);
-
-  const events = (data.game_events || []).filter(
-    (e) => (e.actor_participation_id && partIds.has(e.actor_participation_id)) || (e.target_participation_id && partIds.has(e.target_participation_id))
-  );
-
-  const votesCast = (data.votes || []).filter((v) => partIds.has(v.voter_participation_id));
-  const votesReceived = (data.votes || []).filter((v) => partIds.has(v.target_participation_id));
-
-  const timelineItems = [];
-
-  events.forEach((evt) => {
-    timelineItems.push({
-      episode: evt.episode,
-      order: evt.event_order || 1,
-      type: evt.event_type,
-      title: evt.metadata?.label || evt.event_type,
-      category: "event",
-      result: evt.result
-    });
-  });
-
-  votesCast.forEach((v) => {
-    const targetPart = partMap[v.target_participation_id];
-    const targetName = targetPart ? peopleMap[targetPart.person_id]?.name : "Unknown";
-    timelineItems.push({
-      episode: v.episode,
-      order: 2,
-      type: "vote_cast",
-      title: `Voted for ${targetName} (${roleAtEpisode(targetPart, v.episode) || "unknown"})`,
-      category: "vote_cast",
-      result: "vote"
-    });
-  });
-
-  votesReceived.forEach((v) => {
-    const voterPart = partMap[v.voter_participation_id];
-    const voterName = voterPart ? peopleMap[voterPart.person_id]?.name : "Unknown";
-    timelineItems.push({
-      episode: v.episode,
-      order: 3,
-      type: "vote_received",
-      title: `Accused & received vote from ${voterName}`,
-      category: "vote_received",
-      result: "suspect"
-    });
-  });
-
-  timelineItems.sort((a, b) => a.episode - b.episode || a.order - b.order);
-
-  res.json({
-    person,
-    participations,
-    timeline: timelineItems
-  });
+  res.json({ person, timeline: playerTimeline(data, person.id) });
 });
 
 app.get("/api/voting-graph", (req, res) => {
@@ -794,6 +855,7 @@ app.get("/api/voting-graph", (req, res) => {
   });
 
   const allowedPartIds = new Set(participantRows.map((p) => p.participation_id));
+  const seasonsById = indexById(data.seasons);
   const nodes = participantRows.map((p) => ({
     id: p.participation_id,
     person_id: p.person_id,
@@ -802,7 +864,10 @@ app.get("/api/voting-graph", (req, res) => {
     starting_role: p.starting_role,
     winner: p.winner,
     placement: p.placement,
+    season_id: p.season_id,
     season_title: p.season_title,
+    season_country: p.season_country,
+    season_aired: seasonsById[p.season_id]?.first_aired || null,
     city: p.city
   }));
 
@@ -850,4 +915,4 @@ if (require.main === module) {
   startServer(basePort);
 }
 
-module.exports = { roleAtEpisode, getParticipantRows };
+module.exports = { roleAtEpisode, getParticipantRows, advancedAnalytics, votingAnalytics, playerTimeline };

@@ -27,6 +27,9 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const narrowScreen = window.matchMedia("(max-width: 620px)");
 const filtersBox = document.getElementById("filtersBox");
 const filtersSummary = document.getElementById("filtersSummary");
+const clearFiltersBtn = document.getElementById("clearFiltersBtn");
+const languageSwitch = document.querySelector(".language-switch");
+const graphSeasonSelect = document.getElementById("graphSeasonSelect");
 // Phones start with the filters folded into their one-line summary; wider screens always show them.
 if (filtersBox && narrowScreen.matches) filtersBox.open = false;
 narrowScreen.addEventListener("change", (event) => {
@@ -133,7 +136,6 @@ let activeTab = "tab-map";
 let showSources = false;
 let graphSimulation = null;
 let activeLocale = "en-US";
-let activeCountryLanguages = ["English"];
 let useCountryLanguageUi = true;
 let activeUiLanguage = "en";
 const languageKitsByCountry = new Map();
@@ -187,6 +189,11 @@ const zoomBehavior = d3.zoom().scaleExtent([0.1, 40]).on("zoom", (event) => {
 });
 
 svg.call(zoomBehavior).on("dblclick.zoom", null);
+labelsLayer.attr("pointer-events", "none");
+// Redraw the points for the new scale once a zoom settles, so clusters split and points keep their size.
+zoomBehavior.on("end", (event) => {
+  if (mapPoints && Math.abs(event.transform.k - drawnZoom) > 0.01) drawPoints(event.transform.k);
+});
 
 zoomInBtn.addEventListener("click", () => {
   svg.transition().duration(motionMs(180)).call(zoomBehavior.scaleBy, 1.4);
@@ -224,43 +231,78 @@ const tabButtons = document.querySelectorAll(".tab-btn, .analytics-menu-list but
 const analyticsTabButtons = [...tabButtons].filter((button) => button.dataset.tab);
 tabButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
-    const targetTab = btn.dataset.tab;
-    if (!targetTab) return;
-    if (activeTab === targetTab) return;
-
-    tabButtons.forEach((b) => {
-      b.classList.remove("active");
-      b.removeAttribute("aria-current");
-    });
-    document.querySelectorAll(".tab-content").forEach((panel) => panel.classList.remove("active"));
-
-    btn.classList.add("active");
-    btn.setAttribute("aria-current", "true");
-    const activePanel = document.getElementById(targetTab);
-    if (activePanel) activePanel.classList.add("active");
-
-    activeTab = targetTab;
-    if (analyticsMenu) analyticsMenu.hidden = true;
-    if (analyticsMenuBtn) analyticsMenuBtn.setAttribute("aria-expanded", "false");
-    syncAnalyticsMenuActive();
-    handleTabActivation(targetTab);
+    if (!btn.dataset.tab || btn.dataset.tab === activeTab) return;
+    showTab(btn.dataset.tab);
+    syncUrl(true);
+    handleTabActivation(activeTab);
   });
 });
+
+function showTab(tabId) {
+  activeTab = tabId;
+  analyticsTabButtons.forEach((button) => {
+    const active = button.dataset.tab === tabId;
+    button.classList.toggle("active", active);
+    if (active) button.setAttribute("aria-current", "true");
+    else button.removeAttribute("aria-current");
+  });
+  document.querySelectorAll(".tab-content").forEach((panel) => panel.classList.toggle("active", panel.id === tabId));
+  if (analyticsMenu) analyticsMenu.hidden = true;
+  if (analyticsMenuBtn) analyticsMenuBtn.setAttribute("aria-expanded", "false");
+  syncAnalyticsMenuActive();
+  scrollTabIntoRow();
+}
+
+// On phones the tab row scrolls sideways; keep the open tab in it (without moving the page).
+function scrollTabIntoRow() {
+  const button = tabNav.querySelector(`:scope > [data-tab="${activeTab}"]`);
+  if (!button) return;
+  const [row, tab] = [tabNav.getBoundingClientRect(), button.getBoundingClientRect()];
+  if (tab.left < row.left || tab.right > row.right) tabNav.scrollLeft += tab.left + tab.width / 2 - row.left - row.width / 2;
+}
 
 // Sub-tabs inside a tab: show one panel at a time, then re-render so charts size to the visible panel.
 document.querySelectorAll(".subtabs").forEach((group) => {
   group.addEventListener("click", (event) => {
     const button = event.target.closest(".subtab-btn");
     if (!button || button.classList.contains("active")) return;
-    group.querySelectorAll(".subtab-btn").forEach((b) => {
-      const selected = b === button;
-      b.classList.toggle("active", selected);
-      b.setAttribute("aria-selected", String(selected));
-      document.getElementById(b.getAttribute("aria-controls"))?.classList.toggle("active", selected);
-    });
+    showSubtab(button);
+    syncUrl();
     handleTabActivation(activeTab);
   });
 });
+
+function showSubtab(button) {
+  button.closest(".subtabs").querySelectorAll(".subtab-btn").forEach((b) => {
+    const selected = b === button;
+    b.classList.toggle("active", selected);
+    b.setAttribute("aria-selected", String(selected));
+    document.getElementById(b.getAttribute("aria-controls"))?.classList.toggle("active", selected);
+  });
+}
+
+/* With every country selected, no view may quietly stand for just one of them: Votes opens on a comparison
+   of countries, the list runs A to Z, Timeline and the round table list every season, and Network shows them
+   all in miniature. Drawing one season or round takes a choice, and the filters below undo it. */
+const everyCountry = () => !countryFilter.value && (!seasonFilter.value || seasonFilter.value === "all");
+const seasonLabel = (row) => (countryFilter.value ? row.season_title : `${countryName(row.season_country)} · ${row.season_title}`);
+function forgetChoices() {
+  selectedRoundKey = null;
+  graphSeason = null;
+  if (everyCountry()) selectedParticipationId = null;
+}
+const subCountriesBtn = document.getElementById("subCountriesBtn");
+const subRoundTableBtn = document.getElementById("subRoundTableBtn");
+let comparingCountries = false;
+
+function updateVoteSubtabs() {
+  const compare = everyCountry();
+  subCountriesBtn.hidden = !compare;
+  if (compare === comparingCountries) return;
+  comparingCountries = compare;
+  if (compare && !selectedRoundKey) showSubtab(subCountriesBtn);
+  if (!compare && subCountriesBtn.classList.contains("active")) showSubtab(subRoundTableBtn);
+}
 
 function setAnalyticsMenuOpen(open) {
   analyticsMenu.hidden = !open;
@@ -328,7 +370,12 @@ if (typeof ResizeObserver !== "undefined" && document.querySelector(".main-displ
   }).observe(document.querySelector(".main-display"));
 }
 
+// Each view load takes a number; a reply that arrives after a newer load has started is dropped, so a slow
+// answer can't overwrite the current selection.
+let viewLoad = 0;
+
 function handleTabActivation(tabId) {
+  viewLoad += 1;
   if (tabId === "tab-map") {
     renderMap(currentContestants);
   } else if (tabId === "tab-leaderboard") {
@@ -337,7 +384,7 @@ function handleTabActivation(tabId) {
     loadAndRenderVotingAnalytics();
   } else if (tabId === "tab-outcomes") {
     loadAndRenderOutcomeFunnel();
-  } else if (["tab-survival", "tab-win-rates", "tab-eliminations", "tab-placements", "tab-diversity"].includes(tabId)) {
+  } else if (tabId === "tab-roles" || tabId === "tab-diversity") {
     loadAndRenderAdvancedAnalytics(tabId);
   } else if (tabId === "tab-timeline") {
     loadAndRenderTimeline();
@@ -416,15 +463,13 @@ function applyStaticTranslations() {
   update("outcomeOptionQuitText", tr("quit"));
   update("outcomeOptionRemovedText", tr("removed"));
   update("outcomeOptionEliminatedText", tr("eliminated"));
+  update("clearFiltersBtn", tr("clearFilters"));
   update("tabMapBtnText", tr("tabMap"));
-  update("tabLeaderboardBtnText", tr("tabLeaderboard"));
+  update("tabLeaderboardBtnText", tr("citiesLabel"));
   update("tabVotingBtnText", tr("tabVoting"));
   update("analyticsMenuBtn", tr("moreAnalytics"));
   update("tabOutcomeBtnText", tr("outcomeFunnel"));
-  update("tabSurvivalBtnText", tr("survival"));
-  update("tabWinRatesBtnText", tr("winRates"));
-  update("tabEliminationsBtnText", tr("eliminationTimeline"));
-  update("tabPlacementsBtnText", tr("placements"));
+  update("tabRolesBtnText", tr("tabRoles"));
   update("tabDiversityBtnText", tr("diversity"));
   update("tabTimelineBtnText", tr("tabTimeline"));
   update("tabGraphBtnText", tr("tabGraph"));
@@ -433,26 +478,20 @@ function applyStaticTranslations() {
   update("contestantProfileTitle", tr("contestantProfile"));
   update("zoomResetBtn", tr("reset"));
   update("graphZoomResetBtn", tr("reset"));
-  update("outcomeFunnelTitle", tr("outcomeFunnelTitle"));
+  update("outcomeFunnelTitle", tr("outcomeFunnel"));
   update("outcomeFunnelHint", tr("outcomeFunnelHint"));
-  update("survivalTitle", tr("survivalTitle"));
-  update("survivalHint", tr("survivalHint"));
-  update("winRatesTitle", tr("winRatesTitle"));
-  update("winRatesHint", tr("winRatesHint"));
-  update("eliminationsTitle", tr("eliminationsTitle"));
-  update("eliminationsHint", tr("eliminationsHint"));
-  update("placementsTitle", tr("placementsTitle"));
-  update("placementsHint", tr("placementsHint"));
+  update("whenTheyLeftTitle", tr("whenTheyLeft"));
+  update("whenTheyLeftHint", tr("whenTheyLeftHint"));
+  update("rolesTitle", tr("rolesTitle"));
+  update("rolesHint", tr("rolesHint"));
   update("diversityTitle", tr("diversityTitle"));
   update("diversityHint", tr("diversityHint"));
   update("subChartBtn", tr("subChart"));
   update("subTableBtn", tr("subTable"));
+  update("subCountriesBtn", tr("countries"));
   update("subRoundTableBtn", tr("roundtable"));
-  update("subSummaryBtn", tr("subSummary"));
   update("subAccuracyBtn", tr("subAccuracy"));
   update("subVoteLogBtn", tr("subVoteLog"));
-  update("languageModeEnglishText", tr("modeEnglish"));
-  update("languageModeCountryText", tr("modeCountry"));
   update("leaderboardTitle", tr("leaderboardTitle"));
   update("leaderboardHint", tr("leaderboardHint"));
   update("votingTitle", tr("votingTitle"));
@@ -462,6 +501,7 @@ function applyStaticTranslations() {
   update("selectPlayerText", tr("selectPlayer"));
   update("graphTitle", tr("graphTitle"));
   update("graphHint", tr("graphHint"));
+  update("graphSeasonText", tr("season"));
   update("rankByLabel", tr("rankBy"));
   update("languageLabelText", tr("languageModeLabel"));
   update("legendFaithful", tr("faithful"));
@@ -470,8 +510,6 @@ function applyStaticTranslations() {
   if (rankBySelect) ["total", "traitors", "faithfuls", "winners"].forEach((key, i) => { rankBySelect.options[i].textContent = tr(key); });
   ["zoomInBtn", "graphZoomInBtn"].forEach((id) => setLabel(id, tr("zoomIn")));
   ["zoomOutBtn", "graphZoomOutBtn"].forEach((id) => setLabel(id, tr("zoomOut")));
-  // The name keeps the visible words (WCAG 2.5.3); the longer explanation is the description.
-  if (languageModeToggle) languageModeToggle.setAttribute("aria-label", `${tr("modeEnglish")} / ${tr("modeCountry")}`);
   update("languageSwitchHint", tr("languageSwitchLabel"));
   mapRoot.querySelector("svg")?.setAttribute("aria-label", tr("contestantGeography"));
   requestAnimationFrame(updateResponsiveTabs);
@@ -485,12 +523,33 @@ function setLabel(id, label) {
   node.title = label;
 }
 
-function humanizeLocationType(locationType) {
-  if (!locationType) return tr("unknown");
-  return locationType
-    .split("_")
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(" ");
+// Country names in the interface language. The browser knows every country's name, so none need translating
+// here: the data's English name gives the ISO code, and the code gives the name in the active language.
+const REGION_CODES = (() => {
+  const english = new Intl.DisplayNames("en", { type: "region", fallback: "none" });
+  const codes = {};
+  for (let a = 65; a <= 90; a += 1) for (let b = 65; b <= 90; b += 1) {
+    const code = String.fromCharCode(a, b);
+    const name = english.of(code);
+    if (name && !codes[name]) codes[name] = code;
+  }
+  return { ...codes, "United Kingdom": "GB", Czechia: "CZ", Russia: "RU" };
+})();
+
+// "Belgium (Flanders)" keeps its bracket; a language in brackets ("India (Hindi)") is translated too.
+function countryName(raw) {
+  const [, base, detail] = /^(.*?)(?: \((.+)\))?$/.exec(String(raw ?? "")) || [];
+  const code = REGION_CODES[base];
+  if (!code) return raw;
+  const name = new Intl.DisplayNames(activeLocale, { type: "region" }).of(code);
+  if (!detail) return name;
+  const language = LANGUAGE_TO_LOCALE[detail.toLowerCase()];
+  return `${name} (${language ? languageName(language, activeLocale) : detail})`;
+}
+
+function languageName(locale, inLocale = locale) {
+  const name = new Intl.DisplayNames(inLocale, { type: "language" }).of(locale.split("-")[0]);
+  return name.charAt(0).toLocaleUpperCase(inLocale) + name.slice(1);
 }
 
 function resolveLanguageKit(country) {
@@ -521,11 +580,18 @@ function applyCountryLanguageKit(country) {
   activeLocale = useCountryLanguageUi
     ? localeFromLanguage(selectedLanguage, country)
     : englishLocaleForCountry(country);
-  activeCountryLanguages = kit.languages;
   const languagePrefix = String(activeLocale).split("-")[0].toLowerCase();
   activeUiLanguage = TRANSLATIONS[languagePrefix] ? languagePrefix : "en";
   document.documentElement.lang = String(activeLocale).split("-")[0];
   document.documentElement.dir = RTL_LANGUAGES.includes(activeUiLanguage) ? "rtl" : "ltr";
+
+  // The switch names the language it switches to, in that language, and only shows when there is one.
+  const countryLocale = localeFromLanguage(preferredKitLanguage(kit.languages), country);
+  languageSwitch.hidden = countryLocale.startsWith("en");
+  const own = languageName(countryLocale);
+  document.getElementById("languageModeCountryText").textContent = own;
+  // The name keeps the visible words (WCAG 2.5.3); the longer explanation is the description.
+  languageModeToggle.setAttribute("aria-label", `English / ${own}`);
 
   applyStaticTranslations();
 }
@@ -571,75 +637,134 @@ function buildQueryString() {
   return params.toString();
 }
 
-function clearSelect(select) {
-  while (select.options.length > 0) {
-    select.remove(0);
-  }
-}
-
-function fillCountryFilter(countries) {
-  clearSelect(countryFilter);
-  countries.forEach((country) => {
-    const option = document.createElement("option");
-    option.value = country;
-    option.textContent = country;
-    countryFilter.appendChild(option);
-  });
+let allCountries = [];
+function fillCountryFilter(countries = allCountries) {
+  allCountries = countries;
+  const current = countryFilter.value;
+  const named = countries
+    .map((country) => ({ country, name: countryName(country) }))
+    .sort((a, b) => a.name.localeCompare(b.name, activeLocale));
+  countryFilter.innerHTML = [{ country: "", name: tr("allCountries") }, ...named]
+    .map(({ country, name }) => `<option value="${esc(country)}" data-search="${esc(country || "All countries")}">${esc(name)}</option>`)
+    .join("");
+  countryFilter.value = current;
 }
 
 function fillSeasonFilter(seasons) {
   const currentValue = seasonFilter.value;
-  clearSelect(seasonFilter);
-
-  const allOption = document.createElement("option");
-  allOption.value = "all";
-  allOption.textContent = tr("allSeasonsInCountry");
-  seasonFilter.appendChild(allOption);
-
-  seasons
-    .sort((a, b) => a.season_number - b.season_number)
-    .forEach((season) => {
-      const option = document.createElement("option");
-      option.value = season.id;
-      option.textContent = `${season.franchise_name} - ${tr("season")} ${season.season_number}`;
-      seasonFilter.appendChild(option);
-    });
-
-  if ([...seasonFilter.options].some((o) => o.value === currentValue)) {
-    seasonFilter.value = currentValue;
-  } else {
-    seasonFilter.value = "all";
-  }
+  // Two countries can share a franchise name ("De Verraders"), so the full list names the country too.
+  const label = (season) => [!countryFilter.value && countryName(season.country), season.franchise_name, `${tr("season")} ${season.season_number}`].filter(Boolean).join(" · ");
+  seasonFilter.innerHTML = `<option value="all">${esc(tr("allSeasonsInCountry"))}</option>`
+    + [...seasons]
+      .sort((a, b) => label(a).localeCompare(label(b), activeLocale, { numeric: true }))
+      .map((season) => `<option value="${esc(season.id)}" data-search="${esc(season.country)}">${esc(label(season))}</option>`)
+      .join("");
+  seasonFilter.value = currentValue;
+  if (!seasonFilter.value) seasonFilter.value = "all";
 }
 
+/* The address holds the whole view (filters, tab, open player, round, language), so it can be shared,
+   bookmarked and stepped through with the Back button. */
+function syncUrl(push = false) {
+  const params = new URLSearchParams();
+  if (countryFilter.value) params.set("country", countryFilter.value);
+  if (seasonFilter.value && seasonFilter.value !== "all") params.set("season", seasonFilter.value);
+  if (roleFilter.value) params.set("role", roleFilter.value);
+  if (outcomeFilter.value) params.set("outcome", outcomeFilter.value);
+  if (activeTab !== "tab-map") params.set("view", activeTab.replace("tab-", ""));
+  if (activeTab === "tab-voting" && selectedRoundKey && subRoundTableBtn.classList.contains("active")) params.set("round", selectedRoundKey);
+  if (selectedParticipationId) params.set("player", selectedParticipationId);
+  if (!useCountryLanguageUi) params.set("lang", "en");
+  const query = params.toString();
+  const url = query ? `?${query}` : window.location.pathname;
+  if (query !== window.location.search.slice(1)) window.history[push ? "pushState" : "replaceState"](null, "", url);
+
+  const tabLabel = document.querySelector(`[data-tab="${activeTab}"]`)?.textContent;
+  const place = seasonFilter.value && seasonFilter.value !== "all" ? seasonFilter.selectedOptions[0].textContent : countryName(countryFilter.value);
+  document.title = [tabLabel, place, "Ella · The Traitors"].filter(Boolean).join(" · ");
+}
+
+// Sets every control from the address. Values that don't exist fall back to "all", never to an empty view.
+async function applyUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const choose = (select, value, fallback) => {
+    select.value = value ?? fallback;
+    if (select.selectedIndex < 0) select.value = fallback;
+  };
+  useCountryLanguageUi = params.get("lang") !== "en";
+  languageModeToggle.checked = useCountryLanguageUi;
+  choose(countryFilter, params.get("country"), "");
+  applyCountryLanguageKit(countryFilter.value);
+  fillCountryFilter();
+  await loadCountryScopedSeasons();
+  choose(seasonFilter, params.get("season"), "all");
+  choose(roleFilter, params.get("role"), "");
+  choose(outcomeFilter, params.get("outcome"), "");
+  selectedParticipationId = params.get("player");
+  selectedRoundKey = params.get("round");
+  graphSeason = null;
+  comparingCountries = null; // decide the open Votes panel afresh
+  if (selectedRoundKey) showSubtab(subRoundTableBtn);
+  const view = `tab-${params.get("view")}`;
+  showTab(TAB_NEEDS[view] ? view : "tab-map");
+  await refresh();
+}
+
+window.addEventListener("popstate", () => {
+  applyUrl().catch((error) => console.error("Failed to restore the view:", error));
+});
+
+const filtersAreSet = () => (seasonFilter.value && seasonFilter.value !== "all") || roleFilter.value || outcomeFilter.value;
+const clearButton = () => `<button type="button" class="link-btn" data-clear-filters>${esc(tr("clearFilters"))}</button>`;
+
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-clear-filters]");
+  if (!button) return;
+  seasonFilter.value = "all";
+  roleFilter.value = "";
+  outcomeFilter.value = "";
+  forgetChoices();
+  syncUrl(true);
+  refresh();
+  document.getElementById("countryFilterInput").focus({ preventScroll: true }); // the button that was pressed is about to disappear
+});
+
+// Traitors and Faithfuls change during the game (recruitment), so each shows start → end when they differ.
 function renderStats(stats) {
-  statsPanel.innerHTML = "";
+  const arrow = document.documentElement.dir === "rtl" ? "←" : "→";
+  // Start → end only when both are recorded for the same number of players; otherwise "0 → 5" would read as five recruits.
+  const comparable = stats.starting_traitors + stats.starting_faithfuls === stats.traitors + stats.faithfuls;
+  const startEnd = (start, end) => (!comparable || start === end ? end : `${start} ${arrow} ${end}`);
   const rows = [
     [tr("franchises"), stats.franchises],
     [tr("seasons"), stats.seasons],
     [tr("contestants"), stats.contestants],
-    [tr("traitors"), stats.traitors],
-    [tr("faithfuls"), stats.faithfuls],
+    [tr("traitors"), startEnd(stats.starting_traitors, stats.traitors)],
+    [tr("faithfuls"), startEnd(stats.starting_faithfuls, stats.faithfuls)],
     [tr("winners"), stats.winners],
-    [tr("cities"), stats.cities],
+    [tr("cities"), stats.cities || "–"],
     [tr("countries"), stats.countries]
   ];
-
-  rows.forEach(([label, value]) => {
-    const row = document.createElement("div");
-    row.innerHTML = `<strong>${label}:</strong> ${value}`;
-    statsPanel.appendChild(row);
-  });
+  const changed = comparable && stats.starting_traitors !== stats.traitors;
+  statsPanel.innerHTML = rows.map(([label, value]) => `<div><strong>${esc(label)}:</strong> ${esc(value)}</div>`).join("")
+    + (changed ? `<p class="stats-note">${esc(tr("rolesStartEnd"))}</p>` : "")
+    // The Votes and Network tabs are hidden without votes; say why.
+    + (stats.votes === 0 && stats.contestants ? `<p class="stats-note">${esc(tr("noVoteData"))}</p>` : "");
 }
 
 function renderShowContext(context) {
   const hosts = context.hosts && context.hosts.length ? context.hosts.join(", ") : tr("unknown");
   const venues = context.venues && context.venues.length ? context.venues.join(", ") : tr("unknown");
 
-  showContextPanel.innerHTML = `
+  // Seasons that have not passed the source cross-checks say so before anyone relies on them.
+  const unverified = context.unverified && context.unverified.length
+    ? `<p class="unverified-note"><span class="unverified-pill">${esc(tr("unverified"))}</span> ${esc(tr("unverifiedNotice").replace("{seasons}", context.unverified.join(", ")))}</p>`
+    : "";
+  // Across every country the hosts and castles are a list of dozens, so they show once a country is chosen.
+  showContextPanel.innerHTML = unverified + (countryFilter.value ? `
     <div><strong>${tr("host")}:</strong> ${esc(hosts)}</div>
-    <div><strong>${tr("location")}:</strong> ${esc(venues)}</div>
-  `;
+    <div><strong>${tr("location")}:</strong> ${esc(venues)}</div>` : "");
+  showContextPanel.hidden = !showContextPanel.innerHTML.trim();
 }
 
 // "Ghent, , Belgium" / "India, null, India" -> "Ghent, Belgium" / "India". Returns escaped HTML.
@@ -649,14 +774,16 @@ function bornPrefix(row) {
 }
 
 function placeLabel(...parts) {
-  return esc([...new Set(parts.filter((part) => part && part !== "null"))].join(", ") || tr("unknown"));
+  const country = parts.pop();
+  const within = parts.filter((part) => part && part !== "null" && part !== country);
+  return esc([...new Set([...within, country && countryName(country)].filter(Boolean))].join(", ") || tr("unknown"));
 }
 
 function tooltipHtml(point) {
   return [
     `<strong>${esc(point.name)}</strong>`,
     `${esc(point.franchise_name)} S${esc(point.season_number)} | <span style="text-transform:capitalize">${point.final_role ? tr(point.final_role) : ""}</span>`,
-    bornPrefix(point) + placeLabel(point.city, point.region),
+    bornPrefix(point) + placeLabel(point.city, point.region, point.country),
     `${tr("outcome")}: ${tr(point.exit_type || "active")}`
   ].join("<br />");
 }
@@ -668,8 +795,10 @@ function showTooltip(event, htmlContent) {
 function showTooltipAt(x, y, htmlContent) {
   tooltip.hidden = false;
   tooltip.innerHTML = htmlContent;
-  tooltip.style.left = `${x + 14}px`;
-  tooltip.style.top = `${y + 14}px`;
+  // Beside the pointer, flipped to its other side near the right or bottom edge.
+  const { offsetWidth: w, offsetHeight: h } = tooltip;
+  tooltip.style.left = `${Math.max(4, x + 14 + w > window.innerWidth ? x - w - 14 : x + 14)}px`;
+  tooltip.style.top = `${Math.max(4, y + 14 + h > window.innerHeight ? y - h - 14 : y + 14)}px`;
 }
 
 // Map points and graph nodes: focusable, named, and opened with Enter or Space, with the
@@ -735,15 +864,6 @@ function featureMatchesCountry(feature, aliases, codes) {
   return nameMatch || codeMatch;
 }
 
-function isCountrySelectedFeature(feature, country, selectedFeature) {
-  if (selectedFeature && feature === selectedFeature) {
-    return true;
-  }
-  const aliases = (COUNTRY_NAME_LOOKUP[country] || [country]).map((entry) => entry.toLowerCase().trim());
-  const codes = (COUNTRY_CODE_LOOKUP[country] || []).map((entry) => entry.toUpperCase().trim());
-  return featureMatchesCountry(feature, aliases, codes);
-}
-
 // A country's largest landmass: France without French Guiana, the United States without Alaska.
 function mainland(feature) {
   if (feature.geometry.type !== "MultiPolygon") return feature;
@@ -774,6 +894,10 @@ function renderMap(contestants) {
   const unplaced = (contestants || []).length - mapContestants.length;
   mapNote.hidden = !unplaced;
   mapNote.textContent = tr("noCityOnRecord").replace("{n}", unplaced);
+  if (contestants && !contestants.length && refreshToken) {
+    mapNote.hidden = false;
+    mapNote.innerHTML = `${esc(tr("noMatchingContestants"))} ${filtersAreSet() ? clearButton() : ""}`;
+  }
   const { width, height } = dimensions(mapRoot);
   svg.attr("viewBox", `0 0 ${width} ${height}`);
 
@@ -791,15 +915,17 @@ function renderMap(contestants) {
     projection.fitExtent([[pad, pad], [width - pad, height - pad]], pointFeatureCollection(home));
   } else if (countryFeature) {
     projection.fitExtent([[64, 64], [width - 64, height - 64]], mainland(countryFeature));
-  } else if (mapContestants.length > 1) {
-    projection.fitExtent([[72, 72], [width - 72, height - 72]], pointFeatureCollection(mapContestants));
   } else {
-    projection.fitExtent([[64, 64], [width - 64, height - 64]], {
+    projection.fitExtent([[12, 12], [width - 12, height - 12]], {
       type: "FeatureCollection",
       features: worldGeoJson.features
     });
   }
 
+  // With every country selected, all the countries that have an edition are lit.
+  const lit = activeCountry ? new Set([countryFeature]) : new Set(allCountries.map(featureForCountry));
+
+  mapPoints = null; // the reset below must not redraw the previous selection's points
   svg.call(zoomBehavior.transform, d3.zoomIdentity);
 
   mapLayer.selectAll("*").remove();
@@ -821,98 +947,202 @@ function renderMap(contestants) {
     .attr("class", "country")
     .attr("d", pathGenerator)
     .attr("fill", (feature) => {
-      if (isCountrySelectedFeature(feature, activeCountry, countryFeature)) {
+      if (lit.has(feature)) {
         return cssVar("--map-land-selected");
       }
       return cssVar("--map-land");
     })
     .attr("stroke", cssVar("--map-border"))
+    .attr("vector-effect", "non-scaling-stroke") // borders stay hairlines when zoomed in
     .attr("stroke-width", (feature) => {
-      if (isCountrySelectedFeature(feature, activeCountry, countryFeature)) {
+      if (lit.has(feature)) {
         return 1.8;
       }
       return 0.6;
     });
 
-  // Labels keep clear of every point and of each other.
-  const placed = mapContestants.map((c) => projection([c.longitude, c.latitude])).filter(Boolean)
-    .map(([px, py]) => ({ x: px - 8, y: py - 8, width: 16, height: 16 }));
-  const labelled = new Set();
-  const clear = (box) => !placed.some((b) => box.x < b.x + b.width && b.x < box.x + box.width && box.y < b.y + b.height && b.y < box.y + box.height);
-  [...mapContestants].sort((a, b) => !a.city - !b.city).forEach((point) => {
-    const projected = projection([point.longitude, point.latitude]);
-    if (!projected) return;
-
-    const [x, y] = projected;
-
-    if (point.winner) {
-      pointsLayer
-        .append("circle")
-        .attr("cx", x)
-        .attr("cy", y)
-        .attr("r", 11)
-        .attr("fill", "none")
-        .attr("stroke", cssVar("--winner-ring"))
-        .attr("stroke-width", 2)
-        .attr("pointer-events", "none");
-    }
-
-    const circle = pointsLayer
-      .append("circle")
-      .datum(point)
-      .attr("class", "contestant-point")
-      .attr("cx", x)
-      .attr("cy", y)
-      .attr("r", 7)
-      .attr("fill", roleColor(point.final_role))
-      .attr("fill-opacity", 0.9)
-      .attr("stroke", cssVar("--point-stroke"))
-      .attr("stroke-width", 1.4)
-      .style("cursor", "pointer")
-      .on("mousemove", (event) => showTooltip(event, tooltipHtml(point)))
-      .on("mouseleave", hideTooltip)
-      .on("click", () => selectContestantByPerson(point.person_id));
-    makeKeyboardTarget(
-      circle,
-      `${point.name}, ${point.final_role ? tr(point.final_role) : ""}, ${[point.city, point.region].filter(Boolean).join(", ")}`,
-      tooltipHtml,
-      (d) => selectContestantByPerson(d.person_id)
-    );
-
-    const place = `${x},${y},${point.city || point.region}`;
-    if (labelled.has(place)) return;
-    labelled.add(place);
-    const label = labelsLayer
-      .append("text")
-      .attr("x", x + 10)
-      .attr("y", y - 9)
-      .attr("font-size", 12)
-      .attr("fill", cssVar("--chart-label"))
-      .text(point.city || point.region);
-    // Right of the point, else left of it, else no label (the point still has its tooltip).
-    let box = label.node().getBBox();
-    if (box.x + box.width > width - 4 || !clear(box)) {
-      label.attr("x", x - 10).attr("text-anchor", "end");
-      box = label.node().getBBox();
-    }
-    if (box.x < 4 || !clear(box)) label.remove();
-    else placed.push(box);
-  });
+  // Points are drawn by drawPoints(), which merges points too close to tell apart into one numbered marker
+  // and redraws on zoom so markers keep their screen size and split as you zoom in.
+  mapPoints = mapContestants
+    .map((point) => ({ point, xy: projection([point.longitude, point.latitude]) }))
+    .filter(({ xy }) => xy)
+    .map(({ point, xy: [x, y] }) => ({ point, x, y }));
+  expandedPlaces.clear();
+  drawPoints(1);
 
   // When nobody in the country has a city, they get one marker in the middle of it, not a dot each at a
   // made-up spot. Where some do have dots, the note under the map counts the rest.
   const centre = countryFeature && unplaced && !home.length ? projection(d3.geoCentroid(mainland(countryFeature))) : null;
   if (centre) {
     const [x, y] = centre;
-    const marker = pointsLayer.append("g").attr("class", "country-marker").attr("pointer-events", "none");
-    marker.append("circle").attr("cx", x).attr("cy", y).attr("r", 16)
+    const marker = labelsLayer.append("g").datum([x, y]).attr("class", "country-marker").attr("transform", `translate(${x},${y})`);
+    marker.append("circle").attr("r", 16)
       .attr("fill", cssVar("--map-ocean")).attr("fill-opacity", 0.75)
       .attr("stroke", cssVar("--chart-label")).attr("stroke-width", 1.4).attr("stroke-dasharray", "3 3");
-    marker.append("text").attr("x", x).attr("y", y).attr("dy", "0.35em").attr("text-anchor", "middle")
+    marker.append("text").attr("dy", "0.35em").attr("text-anchor", "middle")
       .attr("font-size", 12).attr("font-weight", 700).attr("fill", cssVar("--chart-label")).text(unplaced);
-    marker.append("text").attr("x", x).attr("y", y + 32).attr("text-anchor", "middle")
+    marker.append("text").attr("y", 32).attr("text-anchor", "middle")
       .attr("font-size", 12).attr("fill", cssVar("--chart-label")).text(tr("noCityOnRecord").replace("{n}", unplaced));
   }
+}
+
+/* Map points. Sizes are divided by the zoom scale k so they stay the same on screen. Each point sits on a
+   transparent 24px hit circle so it can be tapped. Points closer than that merge into a cluster: selecting it
+   zooms in to split it, or, when its players share one spot, fans them out around it. */
+let mapPoints = null;
+let drawnZoom = 1;
+const expandedPlaces = new Set();
+
+function drawPoints(k) {
+  drawnZoom = k;
+  pointsLayer.selectAll("*").remove();
+  // The country marker keeps its screen size too.
+  labelsLayer.selectAll("g.country-marker").attr("transform", ([x, y]) => `translate(${x},${y}) scale(${1 / k})`);
+  const clusters = clusterPoints(k);
+
+  clusters.forEach((cluster) => {
+    if (cluster.members.length === 1) return drawPoint(cluster.members[0].point, cluster.x, cluster.y, k);
+    const spread = d3.max(cluster.members, (m) => Math.hypot(m.x - cluster.x, m.y - cluster.y));
+    const sameSpot = spread * k < 2 || k >= 39;
+    const key = `${Math.round(cluster.x)},${Math.round(cluster.y)}`;
+    if (sameSpot && expandedPlaces.has(key)) return fanOut(cluster, key, k);
+    drawCluster(cluster, sameSpot, key, k);
+  });
+  drawPlaceLabels(clusters, k);
+}
+
+const clusterRadius = (n) => (n > 1 ? 12 + Math.min(n, 30) * 0.25 : 11);
+
+// Merges points whose markers would overlap at zoom k, largest first, until none do.
+function clusterPoints(k) {
+  let clusters = d3.groups(mapPoints, (p) => `${p.x},${p.y}`).map(([, members]) => ({ x: members[0].x, y: members[0].y, members }));
+  for (let merged = true; merged;) {
+    merged = false;
+    clusters.sort((a, b) => b.members.length - a.members.length);
+    const kept = [];
+    clusters.forEach((c) => {
+      const near = kept.find((o) => Math.hypot(o.x - c.x, o.y - c.y) * k < clusterRadius(o.members.length) + clusterRadius(c.members.length));
+      if (!near) return kept.push(c);
+      merged = true;
+      near.members = [...near.members, ...c.members];
+      near.x = d3.mean(near.members, (m) => m.x);
+      near.y = d3.mean(near.members, (m) => m.y);
+    });
+    clusters = kept;
+  }
+  return clusters;
+}
+
+// Names the places that stand alone at this zoom, clear of every marker and of each other; zooming in names more.
+function drawPlaceLabels(clusters, k) {
+  labelsLayer.selectAll("text.place-label").remove();
+  const { width, height } = dimensions(mapRoot);
+  const view = d3.zoomTransform(svg.node());
+  const [left, top] = view.invert([4, 4]);
+  const [right, bottom] = view.invert([width - 4, height - 4]);
+  const placed = clusters.map(({ x, y, members }) => {
+    const r = (clusterRadius(members.length) + 1) / k;
+    return { x: x - r, y: y - r, width: 2 * r, height: 2 * r };
+  });
+  const clear = (box) => box.x >= left && box.x + box.width <= right && box.y >= top && box.y + box.height <= bottom
+    && !placed.some((b) => box.x < b.x + b.width && b.x < box.x + box.width && box.y < b.y + b.height && b.y < box.y + box.height);
+  clusters.forEach(({ x, y, members }) => {
+    const names = new Set(members.map((m) => m.point.city || m.point.region));
+    const [name] = names;
+    if (names.size > 1 || !name || x < left || x > right || y < top || y > bottom) return;
+    const gap = (clusterRadius(members.length) + 4) / k;
+    const label = labelsLayer.append("text").attr("class", "place-label")
+      .attr("y", y).attr("dy", "0.35em").attr("font-size", 12 / k).attr("fill", cssVar("--chart-label")).text(name);
+    // Right of the point, else left of it, else no label (the point still has its tooltip).
+    const fits = [["start", x + gap], ["end", x - gap]].some(([anchor, at]) => {
+      label.attr("text-anchor", anchor).attr("x", at);
+      return clear(label.node().getBBox());
+    });
+    if (fits) placed.push(label.node().getBBox());
+    else label.remove();
+  });
+}
+
+function drawPoint(point, x, y, k) {
+  const group = pointsLayer.append("g").attr("class", "map-point")
+    .style("cursor", "pointer")
+    .on("mousemove", (event) => showTooltip(event, tooltipHtml(point)))
+    .on("mouseleave", hideTooltip)
+    .on("click", () => selectContestantByPerson(point.person_id));
+  group.append("circle").attr("cx", x).attr("cy", y).attr("r", 12 / k).attr("fill", "transparent");
+  if (point.winner) {
+    group.append("circle").attr("cx", x).attr("cy", y).attr("r", 11 / k)
+      .attr("fill", "none").attr("stroke", cssVar("--winner-ring")).attr("stroke-width", 2 / k);
+  }
+  const circle = group.append("circle")
+    .datum(point)
+    .attr("class", "contestant-point")
+    .attr("cx", x).attr("cy", y).attr("r", 7 / k)
+    .attr("fill", roleColor(point.final_role)).attr("fill-opacity", 0.9)
+    .attr("stroke", cssVar("--point-stroke")).attr("stroke-width", 1.4 / k);
+  makeKeyboardTarget(
+    circle,
+    `${point.name}, ${point.final_role ? tr(point.final_role) : ""}, ${[point.city, point.region].filter(Boolean).join(", ")}`,
+    tooltipHtml,
+    (d) => selectContestantByPerson(d.person_id)
+  );
+}
+
+function clusterHtml(cluster) {
+  const traitors = cluster.members.filter((m) => m.point.final_role === "traitor").length;
+  const names = cluster.members.map((m) => esc(m.point.name));
+  const shown = names.slice(0, 8).join("<br />");
+  return `<strong>${esc(tr("clusterLabel").replace("{n}", cluster.members.length))}</strong><br />${traitors ? `${esc(tr("traitors"))}: ${traitors}<br />` : ""}${shown}${names.length > 8 ? `<br />+${names.length - 8}` : ""}`;
+}
+
+function drawCluster(cluster, sameSpot, key, k) {
+  const open = () => {
+    hideTooltip();
+    if (sameSpot) {
+      expandedPlaces.add(key);
+      drawPoints(drawnZoom);
+      return;
+    }
+    // Zoom so the cluster's points are about 40px apart, centred on the cluster.
+    const { width, height } = dimensions(mapRoot);
+    const spread = Math.max(1, d3.max(cluster.members, (m) => Math.hypot(m.x - cluster.x, m.y - cluster.y)));
+    const scale = Math.min(40, Math.max(k * 2, (Math.min(width, height) / 4) / spread));
+    const transform = d3.zoomIdentity.translate(width / 2, height / 2).scale(scale).translate(-cluster.x, -cluster.y);
+    svg.transition().duration(motionMs(350)).call(zoomBehavior.transform, transform);
+  };
+  const n = cluster.members.length;
+  const radius = clusterRadius(n) / k;
+  const traitorShare = cluster.members.filter((m) => m.point.final_role === "traitor").length / n;
+  const group = pointsLayer.append("g").attr("class", "map-cluster")
+    .style("cursor", "pointer")
+    .on("mousemove", (event) => showTooltip(event, clusterHtml(cluster)))
+    .on("mouseleave", hideTooltip)
+    .on("click", open);
+  group.append("circle").attr("cx", cluster.x).attr("cy", cluster.y).attr("r", radius)
+    .attr("fill", cssVar("--surface")).attr("stroke", cssVar("--point-stroke")).attr("stroke-width", 1.4 / k);
+  // A crimson arc for the share of Traitors among them: the only colour, so it still means a role.
+  if (traitorShare > 0) {
+    const arc = d3.arc().innerRadius(radius - 3 / k).outerRadius(radius).startAngle(0).endAngle(traitorShare * 2 * Math.PI);
+    group.append("path").attr("d", arc()).attr("transform", `translate(${cluster.x},${cluster.y})`).attr("fill", cssVar("--role-traitor"));
+  }
+  group.append("text").attr("x", cluster.x).attr("y", cluster.y).attr("dy", "0.35em").attr("text-anchor", "middle")
+    .attr("font-size", 11 / k).attr("font-weight", 700).attr("fill", cssVar("--ink-strong")).text(n);
+  makeKeyboardTarget(group, `${tr("clusterLabel").replace("{n}", n)} ${cluster.members.map((m) => m.point.name).join(", ")}`, () => clusterHtml(cluster), open);
+}
+
+// Players who share one spot (same town) fan out in a ring around it, each with its own point.
+function fanOut(cluster, key, k) {
+  const n = cluster.members.length;
+  const ring = Math.max(18, n * 4) / k;
+  const hub = pointsLayer.append("g").attr("class", "map-fan");
+  cluster.members.forEach((m, i) => {
+    const angle = (i / n) * 2 * Math.PI - Math.PI / 2;
+    const [x, y] = [cluster.x + ring * Math.cos(angle), cluster.y + ring * Math.sin(angle)];
+    hub.append("line").attr("x1", cluster.x).attr("y1", cluster.y).attr("x2", x).attr("y2", y)
+      .attr("stroke", cssVar("--line-strong")).attr("stroke-width", 1 / k);
+    drawPoint(m.point, x, y, k);
+  });
+  hub.append("circle").attr("cx", cluster.x).attr("cy", cluster.y).attr("r", 3 / k).attr("fill", cssVar("--chart-label"));
 }
 
 /* ==========================================================================
@@ -921,12 +1151,15 @@ function renderMap(contestants) {
 async function loadAndRenderLeaderboard() {
   const chartBox = document.getElementById("leaderboardChart");
   const tableBox = document.getElementById("leaderboardTable");
+  const load = viewLoad;
   chartBox.innerHTML = `<div class='profile-empty'>${tr("loadingCityRankings")}</div>`;
 
   try {
     const query = buildQueryString();
     const metric = rankBySelect?.value || "total_contestants";
-    const data = (await jsonFetch(`/api/leaderboard?${query}`))
+    const cities = await jsonFetch(`/api/leaderboard?${query}`);
+    if (load !== viewLoad) return;
+    const data = cities
       .filter((d) => d[metric] > 0)
       .sort((a, b) => b[metric] - a[metric] || b.total_contestants - a.total_contestants || a.city.localeCompare(b.city, activeLocale || undefined));
     // Tied cities share a rank (1, 1, 3), so alphabetical order is never read as a ranking.
@@ -946,7 +1179,7 @@ async function loadAndRenderLeaderboard() {
     // Render D3 Bar Chart
     chartBox.innerHTML = "";
     const pad = parseFloat(getComputedStyle(chartBox).paddingLeft) * 2;
-    const width = chartBox.clientWidth - pad || 550;
+    const width = Math.max(240, chartBox.clientWidth - pad); // 0 wide while the table is the open panel
     const height = Math.max(data.length * 30 + 20, chartBox.clientHeight - pad); // fill the panel, scroll if longer
 
     const svgBar = d3
@@ -958,7 +1191,8 @@ async function loadAndRenderLeaderboard() {
     const maxCount = d3.max(data, (d) => d[metric]) || 1;
     const labelWidth = Math.min(200, 16 + 7 * d3.max(data, (d) => d.city.length));
     const x = d3.scaleLinear().domain([0, maxCount]).range([labelWidth, width - 40]);
-    const y = d3.scaleBand().domain(data.map((d) => d.city)).range([10, height - 10]).padding(0.25);
+    const place = (d) => `${d.city}|${d.country}`; // two countries can share a city name
+    const y = d3.scaleBand().domain(data.map(place)).range([10, height - 10]).padding(0.25);
 
     // Bars
     svgBar
@@ -967,7 +1201,7 @@ async function loadAndRenderLeaderboard() {
       .join("rect")
       .attr("class", "bar")
       .attr("x", labelWidth)
-      .attr("y", (d) => y(d.city))
+      .attr("y", (d) => y(place(d)))
       .attr("width", (d) => Math.max(4, x(d[metric]) - labelWidth))
       .attr("height", y.bandwidth())
       .attr("fill", barColor)
@@ -980,7 +1214,7 @@ async function loadAndRenderLeaderboard() {
       .join("text")
       .attr("class", "label")
       .attr("x", labelWidth - 10)
-      .attr("y", (d) => y(d.city) + y.bandwidth() / 2 + 4)
+      .attr("y", (d) => y(place(d)) + y.bandwidth() / 2 + 4)
       .attr("text-anchor", "end")
       .attr("font-size", "13px")
       .attr("font-weight", "600")
@@ -994,7 +1228,7 @@ async function loadAndRenderLeaderboard() {
       .join("text")
       .attr("class", "value")
       .attr("x", (d) => x(d[metric]) + 6)
-      .attr("y", (d) => y(d.city) + y.bandwidth() / 2 + 4)
+      .attr("y", (d) => y(place(d)) + y.bandwidth() / 2 + 4)
       .attr("font-size", "13px")
       .attr("font-weight", "700")
       .attr("fill", cssVar("--ink-2"))
@@ -1022,7 +1256,7 @@ async function loadAndRenderLeaderboard() {
             <tr>
               <td class="num"><span class="rank-badge">${item.rank}</span></td>
               <td><strong>${esc(item.city)}</strong></td>
-              <td>${esc(item.country)}</td>
+              <td>${esc(countryName(item.country))}</td>
               <td class="num"><strong>${item.total_contestants}</strong></td>
               <td class="num">${countPill(item.faithfuls_count, "faithful")}</td>
               <td class="num">${countPill(item.traitors_count, "traitor")}</td>
@@ -1035,7 +1269,9 @@ async function loadAndRenderLeaderboard() {
         </tbody>
       </table>
     `;
+    makeSortable(tableBox);
   } catch (err) {
+    if (load !== viewLoad) return;
     console.error("Failed to load leaderboard:", err);
     chartBox.innerHTML = `<div class='profile-empty'>${tr("loadError")}</div>`;
     tableBox.innerHTML = "";
@@ -1047,68 +1283,94 @@ function countPill(count, kind) {
   return count ? `<span class="role-pill ${kind}">${count}</span>` : `<span class="count-zero">0</span>`;
 }
 
-// Names in the leaderboard table open that contestant's profile.
-document.getElementById("leaderboardTable").addEventListener("click", (event) => {
-  const button = event.target.closest(".link-btn");
-  if (button) selectContestantByPerson(button.dataset.personId);
+// A contestant's name anywhere in the main column (table, slate, timeline) opens that contestant's profile.
+document.querySelector(".main-display").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-person-id]");
+  if (button?.dataset.personId) selectContestantByPerson(button.dataset.personId);
 });
-rankBySelect?.addEventListener("change", loadAndRenderLeaderboard);
+const nameButton = (personId, name) => (personId ? `<button type="button" class="link-btn" data-person-id="${esc(personId)}">${esc(name)}</button>` : `<strong>${esc(name)}</strong>`);
+
+rankBySelect?.addEventListener("change", () => handleTabActivation(activeTab));
+
+/* Column headings sort their table: numbers largest first, text A to Z, again to reverse. Missing values
+   ("–") always go last. With two heading rows, the lower one starts at the second column. */
+function makeSortable(box) {
+  const table = box.querySelector("table");
+  if (!table) return;
+  const rows = [...table.tHead.rows];
+  const columns = [...rows.at(-1).cells].map((th, i) => [th, i + rows.length - 1]);
+  if (rows.length > 1) columns.push([rows[0].cells[0], 0]);
+  columns.forEach(([th, column]) => {
+    const numeric = th.classList.contains("num");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "sort-btn";
+    button.append(...th.childNodes);
+    th.append(button);
+    button.addEventListener("click", () => {
+      const current = th.getAttribute("aria-sort");
+      const next = current ? (current === "ascending" ? "descending" : "ascending") : numeric ? "descending" : "ascending";
+      columns.forEach(([other]) => other.removeAttribute("aria-sort"));
+      th.setAttribute("aria-sort", next);
+      const direction = next === "ascending" ? 1 : -1;
+      const key = (row) => {
+        const text = row.cells[column].textContent.trim();
+        return numeric ? Number.parseFloat(text) : text;
+      };
+      const keyed = [...table.tBodies[0].rows].map((row) => [key(row), row]);
+      keyed.sort(([a], [b]) => {
+        if (!numeric) return direction * a.localeCompare(b, activeLocale, { numeric: true });
+        return Number.isNaN(a) - Number.isNaN(b) || direction * (a - b) || 0;
+      });
+      table.tBodies[0].append(...keyed.map(([, row]) => row));
+    });
+  });
+}
+
+// "–" for a value the data doesn't record, read out as "Not recorded".
+const orDash = (v, unit = "") => (v === null || v === undefined ? `<span class="count-zero" aria-label="${esc(tr("notRecorded"))}" role="img">–</span>` : `${esc(v)}${unit}`);
 
 /* ==========================================================================
-   TAB 3: Voting Analytics & Sabermetrics
+   TAB 3: Votes
    ========================================================================== */
 async function loadAndRenderVotingAnalytics() {
-  const summaryBox = document.getElementById("votingSummaryMetrics");
   const tableBox = document.getElementById("votingTableContainer");
   const logBox = document.getElementById("rawVoteLogContainer");
 
-  summaryBox.innerHTML = `<div class='profile-empty'>${tr("computingVoting")}</div>`;
-  roundTableView.innerHTML = summaryBox.innerHTML;
+  const load = viewLoad;
+  roundTableView.innerHTML = `<div class='profile-empty'>${tr("computingVoting")}</div>`;
 
   try {
     const query = buildQueryString();
     const data = await jsonFetch(`/api/voting-analytics?${query}`);
-    const { summary, contestants, raw_votes } = data;
+    if (load !== viewLoad) return;
+    const { summary, countries, contestants, raw_votes } = data;
 
-    if (!summary.total_votes_cast) {
-      [roundTableView, summaryBox, tableBox, logBox].forEach((box) => { box.innerHTML = `<div class='profile-empty'>${tr("noVoteData")}</div>`; });
+    if (!raw_votes.length) {
+      [roundTableView, tableBox, logBox].forEach((box) => { box.innerHTML = `<div class='profile-empty'>${tr("noVoteData")}</div>`; });
       return;
     }
 
-    renderRoundTable(raw_votes);
+    renderRoundTable(raw_votes, summary);
+    renderVotingCountries(countries);
 
-    summaryBox.innerHTML = `
-      <div class="metric-card">
-        <div class="metric-num">${summary.total_votes_cast}</div>
-        <div class="metric-label">${tr("votesCast")}</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-num">${summary.traitor_detection_accuracy}%</div>
-        <div class="metric-label">${tr("traitorAccuracy")}</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-num red">${summary.false_accusation_rate}%</div>
-        <div class="metric-label">${tr("falseAccusations")}</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-num">${summary.total_contestants}</div>
-        <div class="metric-label">${tr("contestants")}</div>
-      </div>
-    `;
-
+    // Columns with nothing to say are left out: accuracy where no season records its Traitors well enough,
+    // and unknown roles where every role is known.
+    const judged = contestants.some((c) => c.accuracy_rate !== null);
+    const unknowns = contestants.some((c) => c.votes_on_unknown);
     tableBox.innerHTML = `
-      <table class="data-table">
+      <table class="data-table pin-first">
         <thead>
           <tr>
             <th>${tr("contestant")}</th>
             <th>${tr("role")}</th>
             <th>${tr("season")}</th>
             <th class="num">${tr("votesCast")}</th>
-            <th class="num">${tr("traitorHits")}</th>
-            <th class="num">${tr("falseAccusations")}</th>
+            ${judged ? `<th class="num">${tr("traitorHits")}</th><th class="num">${tr("falseAccusations")}</th>` : ""}
+            ${unknowns ? `<th class="num">${unknownRole()}</th>` : ""}
             <th class="num">${tr("votesReceived")}</th>
             <th class="num">${tr("majorityPct")}</th>
-            <th class="num">${tr("accuracyPct")}</th>
+            ${judged ? `<th class="num">${tr("accuracyPct")}</th>` : ""}
           </tr>
         </thead>
         <tbody>
@@ -1116,15 +1378,15 @@ async function loadAndRenderVotingAnalytics() {
             .map(
               (c) => `
             <tr>
-              <td><button type="button" class="link-btn" data-person-id="${esc(c.person_id)}">${esc(c.name)}</button></td>
+              <td>${nameButton(c.person_id, c.name)}</td>
               <td>${rolePill(c.final_role)}</td>
               <td>${esc(c.season_title)}</td>
               <td class="num">${c.votes_cast}</td>
-              <td class="num">${c.correct_traitor_votes}</td>
-              <td class="num">${c.votes_on_faithfuls}</td>
+              ${judged ? `<td class="num">${orDash(c.roles_recorded ? c.correct_traitor_votes : null)}</td><td class="num">${orDash(c.roles_recorded ? c.votes_on_faithfuls : null)}</td>` : ""}
+              ${unknowns ? `<td class="num">${c.votes_on_unknown}</td>` : ""}
               <td class="num">${c.votes_received}</td>
-              <td class="num"><strong>${c.majority_alignment_rate}%</strong></td>
-              <td class="num"><strong>${c.accuracy_rate}%</strong></td>
+              <td class="num"><strong>${orDash(c.majority_alignment_rate, "%")}</strong></td>
+              ${judged ? `<td class="num"><strong>${orDash(c.accuracy_rate, "%")}</strong></td>` : ""}
             </tr>
           `
             )
@@ -1137,6 +1399,7 @@ async function loadAndRenderVotingAnalytics() {
       <table class="data-table">
         <thead>
           <tr>
+            <th>${tr("season")}</th>
             <th class="num">${tr("episode")}</th>
             <th>${tr("voter")}</th>
             <th>${tr("voterRole")}</th>
@@ -1147,13 +1410,15 @@ async function loadAndRenderVotingAnalytics() {
         </thead>
         <tbody>
           ${raw_votes
+            .filter((v) => v.matches)
             .map(
               (v) => `
             <tr>
+              <td>${esc(v.season_title)}</td>
               <td class="num">${esc(v.episode)}</td>
-              <td><strong>${esc(v.voter_name)}</strong></td>
+              <td>${nameButton(v.voter_person_id, v.voter_name)}</td>
               <td>${rolePill(v.voter_role)}</td>
-              <td><strong>${esc(v.target_name)}</strong></td>
+              <td>${nameButton(v.target_person_id, v.target_name)}</td>
               <td>${rolePill(v.target_role)}</td>
               <td>${esc(tr(v.vote_type))}</td>
             </tr>
@@ -1163,9 +1428,12 @@ async function loadAndRenderVotingAnalytics() {
         </tbody>
       </table>
     `;
+    makeSortable(tableBox);
+    makeSortable(logBox);
   } catch (err) {
+    if (load !== viewLoad) return;
     console.error("Failed to load voting analytics:", err);
-    [roundTableView, summaryBox, tableBox, logBox].forEach((box) => { box.innerHTML = `<div class='profile-empty'>${tr("loadError")}</div>`; });
+    [roundTableView, tableBox, logBox].forEach((box) => { box.innerHTML = `<div class='profile-empty'>${tr("loadError")}</div>`; });
   }
 }
 
@@ -1174,34 +1442,114 @@ async function loadAndRenderVotingAnalytics() {
 const roundTableView = document.getElementById("roundTableView");
 let selectedRoundKey = null;
 
-function renderRoundTable(votes) {
-  const rounds = d3
-    .groups(votes, (v) => `${v.season_id}|${v.episode}|${v.round}`)
-    .sort(([, [a]], [, [b]]) =>
-      a.season_title.localeCompare(b.season_title, activeLocale || undefined, { numeric: true }) || a.episode - b.episode || a.round - b.round);
-  if (!rounds.some(([key]) => key === selectedRoundKey)) selectedRoundKey = rounds[0][0];
+// "Target role – Not recorded": votes that can't be called right or wrong.
+const unknownRole = () => `${esc(tr("targetRole"))} – ${esc(tr("notRecorded").toLocaleLowerCase(activeLocale))}`;
 
-  const options = rounds
-    .map(([key, [v]]) => `<option value="${esc(key)}" ${key === selectedRoundKey ? "selected" : ""}>${esc(v.season_title)} · ${tr("episode")} ${esc(v.episode)}${v.round > 1 ? ` · ${tr("revote")}` : ""}</option>`)
-    .join("");
+// Every country with recorded votes, side by side; a country's name opens it.
+const votingCountries = document.getElementById("votingCountries");
+function renderVotingCountries(rows) {
+  if (!everyCountry()) return;
+  if (!rows.length) {
+    votingCountries.innerHTML = `<div class='profile-empty'>${tr("noVoteData")}</div>`;
+    return;
+  }
+  votingCountries.innerHTML = `
+    <table class="data-table pin-first">
+      <thead><tr><th>${tr("country")}</th><th class="num">${tr("seasons")}</th><th class="num">${tr("votesCast")}</th><th class="num">${tr("traitorHits")}</th><th class="num">${tr("falseAccusations")}</th><th class="num">${unknownRole()}</th><th class="num">${tr("accuracyPct")}</th></tr></thead>
+      <tbody>${rows.map((r) => `<tr><th scope="row"><button type="button" class="link-btn" data-country="${esc(r.country)}">${esc(countryName(r.country))}</button></th><td class="num">${r.seasons}</td><td class="num">${r.votes_cast}</td><td class="num">${r.correct_traitor_votes}</td><td class="num">${r.votes_on_faithfuls}</td><td class="num">${r.votes_on_unknown}</td><td class="num"><strong>${orDash(r.accuracy_rate, "%")}</strong></td></tr>`).join("")}</tbody>
+    </table>`;
+  makeSortable(votingCountries);
+}
+votingCountries.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-country]");
+  if (!button) return;
+  countryFilter.value = button.dataset.country;
+  countryFilter.dispatchEvent(new Event("change"));
+  subRoundTableBtn.focus(); // the table that held the button is about to close
+});
+
+// The names written most often in one round, and how often each was written.
+function tallyVotes(votes) {
+  const tally = d3.rollups(votes, (group) => group.length, (v) => v.target_name).sort((a, b) => b[1] - a[1]);
+  return { tally, top: tally.filter(([, count]) => count === tally[0][1]).map(([name]) => name) };
+}
+
+// Opens on the first round of the newest season, or, with every country selected, on a list of all rounds;
+// a link or an earlier choice can name another round.
+function renderRoundTable(votes, summary) {
+  const seasons = d3
+    .groups(votes, (v) => v.season_id)
+    .sort(([, [a]], [, [b]]) => (everyCountry() ? seasonLabel(a).localeCompare(seasonLabel(b), activeLocale, { numeric: true }) : 0) || (b.season_aired || "").localeCompare(a.season_aired || "") || b.season_number - a.season_number)
+    .map(([, group]) => ({
+      title: seasonLabel(group[0]),
+      rounds: d3.groups(group, (v) => `${v.season_id}|${v.episode}|${v.round}`).sort(([, [a]], [, [b]]) => a.episode - b.episode || a.round - b.round)
+    }));
+  const rounds = seasons.flatMap((season) => season.rounds);
+  const position = () => rounds.findIndex(([key]) => key === selectedRoundKey);
+  if (position() < 0) selectedRoundKey = everyCountry() ? null : rounds[0][0];
+
+  const roundName = ([v]) => `${seasonLabel(v)} · ${tr("episode")} ${v.episode}${v.round > 1 ? ` (${tr("revote")})` : ""}`;
+  const options = (everyCountry() ? `<option value="">${esc(tr("allSeasonsInCountry"))}</option>` : "")
+    + rounds.map(([key, group]) => `<option value="${esc(key)}" data-search="${esc(group[0].season_country)}">${esc(roundName(group))}</option>`).join("");
+  // The whole selection in one sentence, with each rate defined where it is read.
+  const summaryLine = summary.total_votes_cast ? tr("votingSummary")
+    .replace("{votes}", summary.total_votes_cast)
+    .replace("{hit}", summary.traitor_detection_accuracy)
+    .replace("{miss}", summary.false_accusation_rate) + (summary.unknown_role_rate ? ` ${unknownRole()}: ${summary.unknown_role_rate}%.` : "") : "";
+  const step = (id, key, path) => `<button type="button" class="step-btn" id="${id}" aria-label="${esc(tr(key))}" title="${esc(tr(key))}"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="${path}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
   roundTableView.innerHTML = `
+    <p class="voting-summary">${esc(summaryLine)}</p>
     <div class="round-picker">
-      <label><span>${tr("roundtable")}</span><select id="roundSelect">${options}</select></label>
+      <label for="roundSelectInput">${tr("roundtable")}</label>
+      <div class="round-steps">${step("prevRound", "prevRound", "M10 3 5 8l5 5")}<select id="roundSelect">${options}</select>${step("nextRound", "nextRound", "m6 3 5 5-5 5")}</div>
       <p class="hint">${tr("slatesHint")}</p>
     </div>
-    <div class="round-table"></div>`;
+    <div class="round-table"></div>
+    <div class="table-box round-list" hidden></div>`;
 
-  const draw = () => drawRound(rounds.find(([key]) => key === selectedRoundKey)[1]);
-  roundTableView.querySelector("#roundSelect").addEventListener("change", (event) => {
-    selectedRoundKey = event.target.value;
-    draw();
+  const select = roundTableView.querySelector("#roundSelect");
+  const [prev, next] = ["#prevRound", "#nextRound"].map((id) => roundTableView.querySelector(id));
+  typeahead(select);
+  const list = roundTableView.querySelector(".round-list");
+  const show = (index) => {
+    const listing = index < 0;
+    selectedRoundKey = listing ? null : rounds[index][0];
+    select.value = selectedRoundKey ?? "";
+    list.hidden = !listing;
+    roundTableView.querySelector(".round-table").hidden = listing;
+    roundTableView.querySelector(".hint").hidden = listing;
+    // aria-disabled, not disabled: focus stays on the button at the first and last round.
+    prev.setAttribute("aria-disabled", String(index <= 0));
+    next.setAttribute("aria-disabled", String(index === rounds.length - 1));
+    syncUrl();
+    if (!listing) return drawRound(rounds[index][1]);
+    list.innerHTML = `
+      <table class="data-table">
+        <thead><tr><th>${tr("roundtable")}</th><th>${tr("targetAccused")}</th><th class="num">${tr("votesReceived")}</th></tr></thead>
+        <tbody>${rounds.map(([key, group]) => {
+          const { tally, top } = tallyVotes(group);
+          return `<tr><th scope="row"><button type="button" class="link-btn" data-round="${esc(key)}">${esc(roundName(group))}</button></th><td>${top.map(esc).join(" / ")}</td><td class="num">${tally[0][1]} / ${group.length}</td></tr>`;
+        }).join("")}</tbody>
+      </table>`;
+    makeSortable(list);
+  };
+  list.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-round]");
+    if (!button) return;
+    selectedRoundKey = button.dataset.round;
+    show(position());
+    announce();
+    next.focus(); // the list that held the button has closed
   });
-  draw();
+  const announce = () => { liveStatus.textContent = `${select.selectedOptions[0].textContent}: ${roundTableView.querySelector(".round-centre strong")?.textContent ?? ""}`; };
+  select.addEventListener("change", () => { selectedRoundKey = select.value; show(position()); if (selectedRoundKey) announce(); });
+  prev.addEventListener("click", () => { if (position() > 0) { show(position() - 1); announce(); } });
+  next.addEventListener("click", () => { if (position() < rounds.length - 1) { show(position() + 1); announce(); } });
+  show(position());
 }
 
 function drawRound(votes) {
-  const tally = d3.rollups(votes, (group) => group.length, (v) => v.target_name).sort((a, b) => b[1] - a[1]);
-  const top = tally.filter(([, count]) => count === tally[0][1]).map(([name]) => name);
+  const { tally, top } = tallyVotes(votes);
   // The night's result, when the data records it: the most-voted player was banished that episode.
   const leader = top.length === 1 ? votes.find((v) => v.target_name === top[0]) : null;
   const result = leader && leader.target_exit_type === "banishment" && leader.target_exit_episode === leader.episode
@@ -1210,7 +1558,7 @@ function drawRound(votes) {
   const centre = `
     <div class="round-centre">
       <strong>${top.map(esc).join(" / ")}</strong>
-      <span>${tr("votesReceived")}: ${tally[0][1]} / ${votes.length}</span>
+      <span>${tr("votesReceived")}: ${tally[0][1]}&nbsp;/&nbsp;${votes.length}</span>
       ${result ? `<span class="round-result">${esc(result)}</span>` : ""}
     </div>`;
   const traitorPill = (v) => (v.voter_role === "traitor" ? rolePill("traitor") : "");
@@ -1260,6 +1608,13 @@ function drawRound(votes) {
       const a = (i / items.length) * 2 * Math.PI - Math.PI / 2;
       return [rx * Math.cos(a), ry * Math.sin(a)];
     };
+    // An open stack's list drops towards the middle of the table, so it never leaves the panel.
+    table.querySelectorAll(".slates > li").forEach((li, i) => {
+      const [x, y] = at(i);
+      li.classList.toggle("opens-up", y > 1);
+      li.classList.toggle("on-left", x < -w / 2);
+      li.classList.toggle("on-right", x > w / 2);
+    });
     return items.length < 2 || items.every((_, i) => {
       const [[x1, y1], [x2, y2]] = [at(i), at((i + 1) % items.length)];
       return Math.abs(x2 - x1) >= w + 6 || Math.abs(y2 - y1) >= h + 6;
@@ -1268,28 +1623,29 @@ function drawRound(votes) {
   const single = seat(slates) || seat(slates, true);
   if (!single && !seat(stacks)) table.classList.add("crowded");
   roundTableView.querySelector(".hint").textContent = tr(single ? "slatesHint" : "stacksHint");
+  // One list open at a time; they share the middle of the table.
+  const stacksShown = [...table.querySelectorAll(".stack")];
+  stacksShown.forEach((stack) => stack.addEventListener("toggle", () => {
+    if (stack.open) stacksShown.forEach((other) => { if (other !== stack) other.open = false; });
+  }));
 }
-
-roundTableView.addEventListener("click", (event) => {
-  const target = event.target.closest("[data-person-id]");
-  if (target?.dataset.personId) selectContestantByPerson(target.dataset.personId);
-});
-
-// Contestant names in the accuracy table open that contestant's profile.
-document.getElementById("votingTableContainer").addEventListener("click", (event) => {
-  const button = event.target.closest(".link-btn");
-  if (button) selectContestantByPerson(button.dataset.personId);
-});
 
 /* ===========================================================================
    TAB 4: Outcome Funnel
    =========================================================================== */
 async function loadAndRenderOutcomeFunnel() {
   const root = document.getElementById("outcomeFunnelRoot");
+  const grid = document.getElementById("eliminationsRoot");
+  const load = viewLoad;
   root.innerHTML = `<div class='profile-empty'>${tr("loadingFunnel")}</div>`;
+  grid.innerHTML = "";
 
   try {
-    const funnel = await jsonFetch(`/api/outcome-funnel?${buildQueryString()}`);
+    const [funnel, analytics] = await Promise.all([
+      jsonFetch(`/api/outcome-funnel?${buildQueryString()}`),
+      jsonFetch(`/api/advanced-analytics?${buildQueryString()}`)
+    ]);
+    if (load !== viewLoad) return;
     if (!funnel.total) {
       root.innerHTML = `<div class='profile-empty'>${tr("noMatchingContestants")}</div>`;
       return;
@@ -1303,60 +1659,91 @@ async function loadAndRenderOutcomeFunnel() {
           <div class="funnel-bar-track"><div class="funnel-bar ${type}" style="width: ${share}%"></div></div>
         </div>`;
     };
+    // Every group adds up to the cast: players with no recorded exit or final get their own bar.
+    const notRecorded = funnel.not_recorded ? row(tr("notRecorded"), funnel.not_recorded, "unrecorded") : "";
 
+    // A group with nobody in it (say, Endgame while filtering to murders) is left out.
+    const stage = (title, rows, counted) => (counted ? `<section class="funnel-stage"><h3>${title}</h3>${rows}</section>` : "");
+    const { starting_roles: start, outcomes: out } = funnel;
+    const startNotRecorded = start.not_recorded ? row(tr("notRecorded"), start.not_recorded, "unrecorded") : "";
     root.innerHTML = `
       <section class="funnel-stage funnel-total"><h3>${tr("fullCast")}</h3><strong>${funnel.total}</strong></section>
-      <section class="funnel-stage"><h3>${tr("startingRoles")}</h3>${row(tr("faithful"), funnel.starting_roles.faithful, "faithful")}${row(tr("traitor"), funnel.starting_roles.traitor, "traitor")}</section>
-      <section class="funnel-stage"><h3>${tr("eliminations")}</h3>${row(tr("murdered"), funnel.outcomes.murder, "murder")}${row(tr("banished"), funnel.outcomes.banishment, "banishment")}${row(tr("quit"), funnel.outcomes.quit, "quit")}${row(tr("removed"), funnel.outcomes.removed, "removed")}${row(tr("eliminated"), funnel.outcomes.eliminated, "eliminated")}</section>
-      <section class="funnel-stage"><h3>${tr("endgame")}</h3>${row(tr("finalists"), funnel.outcomes.finalists, "finalists")}${row(tr("winners"), funnel.outcomes.winners, "winners")}</section>
+      ${stage(tr("startingRoles"), (start.faithful ? row(tr("faithful"), start.faithful, "faithful") : "") + (start.traitor ? row(tr("traitor"), start.traitor, "traitor") : "") + startNotRecorded, funnel.total)}
+      ${stage(tr("eliminations"), [["murdered", "murder"], ["banished", "banishment"], ["quit", "quit"], ["removed", "removed"], ["eliminated", "eliminated"]].filter(([, exit]) => out[exit]).map(([label, exit]) => row(tr(label), out[exit], exit)).join("") + notRecorded, funnel.total - out.finalists)}
+      ${stage(tr("endgame"), row(tr("finalists"), out.finalists, "finalists") + row(tr("winners"), out.winners, "winners"), out.finalists)}
     `;
+    grid.innerHTML = eliminationGrid(analytics.eliminations);
   } catch (err) {
+    if (load !== viewLoad) return;
     console.error("Failed to load outcome funnel:", err);
     root.innerHTML = `<div class='profile-empty'>${tr("loadError")}</div>`;
   }
 }
 
+// When they left: one row per episode, one column per way of leaving that occurs, blanks for none.
+function eliminationGrid({ columns, rows }) {
+  if (!rows.length) return `<div class='profile-empty'>${tr("noMatchingData")}</div>`;
+  const label = { murder: "murdered", banishment: "banished", quit: "quit", removed: "removed", eliminated: "eliminated", finale: "finalists" };
+  const cell = (n, exit) => (n ? `<td class="num"><span class="exit-count ${exit}">${n}</span></td>` : `<td class="num"><span class="visually-hidden">0</span></td>`);
+  return `
+    <table class="data-table exit-grid">
+      <thead><tr><th class="num">${tr("episode")}</th>${columns.map((exit) => `<th class="num">${tr(label[exit])}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map((r) => `<tr><th scope="row" class="num">${r.episode ?? tr("notRecorded")}</th>${columns.map((exit) => cell(r.counts[exit], exit)).join("")}</tr>`).join("")}</tbody>
+    </table>`;
+}
+
+// How each role fared and Geographic Diversity: one table per view, units in the headings, and the
+// number of players behind every median.
 async function loadAndRenderAdvancedAnalytics(tabId) {
-  const rootByTab = {
-    "tab-survival": "survivalRoot",
-    "tab-win-rates": "winRatesRoot",
-    "tab-eliminations": "eliminationsRoot",
-    "tab-placements": "placementsRoot",
-    "tab-diversity": "diversityRoot"
-  };
-  const root = document.getElementById(rootByTab[tabId]);
+  const root = document.getElementById(tabId === "tab-roles" ? "rolesRoot" : "diversityRoot");
   if (!root) return;
+  const load = viewLoad;
   root.innerHTML = `<div class='profile-empty'>${tr("loadingAnalytics")}</div>`;
 
   try {
     const data = await jsonFetch(`/api/advanced-analytics?${buildQueryString()}`);
-    const bar = (label, value, max, type, suffix = "") => `
-      <div class="analytics-bar-line"><span>${label}</span><div class="analytics-bar-track"><div class="analytics-bar ${type}" style="width: ${max ? Math.round((value / max) * 100) : 0}%"></div></div><strong>${value}${suffix}</strong></div>`;
-    const section = (label, bars) => `<section class="analytics-chart-row"><div class="analytics-chart-label">${esc(label)}</div><div class="analytics-bars">${bars}</div></section>`;
-    const empty = `<div class='profile-empty'>${tr("noMatchingData")}</div>`;
+    if (load !== viewLoad) return;
+    const rows = (tabId === "tab-roles" ? data.roles : data.diversity)
+      .sort((a, b) => seasonLabel(a).localeCompare(seasonLabel(b), activeLocale, { numeric: true }));
+    if (!rows.length) {
+      root.innerHTML = `<div class='profile-empty'>${tr("noMatchingData")}</div>`;
+      return;
+    }
 
-    if (tabId === "tab-survival") {
-      const max = Math.max(1, ...data.survival.flatMap((row) => [row.faithful || 0, row.traitor || 0]));
-      root.innerHTML = data.survival.length ? data.survival.map((row) => section(row.label, `${bar(tr("faithful"), row.faithful ?? 0, max, "faithful")}${bar(tr("traitor"), row.traitor ?? 0, max, "traitor")}`)).join("") : empty;
+    if (tabId === "tab-roles") {
+      // A role nobody here had, or a median no season records, gets no columns.
+      const roles = ["faithful", "traitor"].filter((role) => rows.some((r) => r[role].players));
+      const withEpisode = rows.some((r) => roles.some((role) => r[role].exit_episode !== null));
+      const width = withEpisode ? 4 : 3;
+      // Two of these columns share the row, so the heading is only the bracketed part of "Left (median ep.)".
+      const median = tr("leftEpisode").match(/\((.*)\)/)[1];
+      const medianHead = median[0].toLocaleUpperCase(activeLocale) + median.slice(1);
+      const roleHead = `<th class="num group-start">${tr("contestants")}</th>${withEpisode ? `<th class="num" title="${esc(tr("leftEpisode"))}">${esc(medianHead)}</th>` : ""}<th class="num">${tr("finalists")}</th><th class="num">${tr("won")}</th>`;
+      const roleCells = (stats) => {
+        const known = (v) => orDash(stats.players ? v : null);
+        return `<td class="num group-start">${stats.players}</td>${withEpisode ? `<td class="num">${known(stats.exit_episode)}</td>` : ""}<td class="num">${known(stats.finalists)}</td><td class="num">${known(stats.won)}</td>`;
+      };
+      root.innerHTML = `
+        <table class="data-table roles-table pin-first">
+          <thead>
+            <tr><th rowspan="2">${tr("season")}</th>${roles.map((role) => `<th colspan="${width}" class="group ${role}">${rolePill(role)}</th>`).join("")}</tr>
+            <tr>${roles.map(() => roleHead).join("")}</tr>
+          </thead>
+          <tbody>${rows.map((r) => `<tr><th scope="row">${esc(seasonLabel(r))}</th>${roles.map((role) => roleCells(r[role])).join("")}</tr>`).join("")}</tbody>
+        </table>`;
+      makeSortable(root);
       return;
     }
-    if (tabId === "tab-win-rates") {
-      root.innerHTML = data.win_rates.length ? data.win_rates.map((row) => section(row.label, `${bar(tr("faithful"), row.faithful.rate, 100, "faithful", "%")}${bar(tr("traitor"), row.traitor.rate, 100, "traitor", "%")}`)).join("") : empty;
-      return;
-    }
-    if (tabId === "tab-eliminations") {
-      const max = Math.max(1, ...data.elimination_timeline.flatMap((row) => [row.murder, row.banishment, row.quit, row.removed, row.eliminated, row.finale]));
-      root.innerHTML = data.elimination_timeline.length ? data.elimination_timeline.map((row) => section(`${tr("episode")} ${row.episode ?? "?"}`, `${bar(tr("murdered"), row.murder, max, "murder")}${bar(tr("banished"), row.banishment, max, "banishment")}${bar(tr("quit"), row.quit, max, "quit")}${bar(tr("removed"), row.removed, max, "removed")}${bar(tr("eliminated"), row.eliminated, max, "eliminated")}${bar(tr("finale"), row.finale, max, "finale")}`)).join("") : empty;
-      return;
-    }
-    if (tabId === "tab-placements") {
-      const max = Math.max(1, ...data.placements.flatMap((row) => [row.faithful, row.traitor]));
-      root.innerHTML = data.placements.length ? data.placements.map((row) => section(row.placement ? `#${row.placement}` : tr("unknown"), `${bar(tr("faithful"), row.faithful, max, "faithful")}${bar(tr("traitor"), row.traitor, max, "traitor")}`)).join("") : empty;
-      return;
-    }
-    const max = Math.max(1, ...data.diversity.flatMap((row) => [row.cities, row.regions]));
-    root.innerHTML = data.diversity.length ? data.diversity.map((row) => section(row.label, `${bar(tr("citiesLabel"), row.cities, max, "cities")}${bar(tr("regionsLabel"), row.regions, max, "regions")}`)).join("") : empty;
+
+    const columns = [["cities", "citiesLabel"], ["regions", "regionsLabel"]].filter(([key]) => rows.some((r) => r[key]));
+    root.innerHTML = `
+      <table class="data-table">
+        <thead><tr><th>${tr("season")}</th><th class="num">${tr("contestants")}</th>${columns.map(([, label]) => `<th class="num">${tr(label)}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map((r) => `<tr><th scope="row">${esc(seasonLabel(r))}</th><td class="num">${r.contestants}</td>${columns.map(([key]) => `<td class="num">${orDash(r[key])}</td>`).join("")}</tr>`).join("")}</tbody>
+      </table>`;
+    makeSortable(root);
   } catch (err) {
+    if (load !== viewLoad) return;
     console.error("Failed to load advanced analytics:", err);
     root.innerHTML = `<div class='profile-empty'>${tr("loadError")}</div>`;
   }
@@ -1366,42 +1753,61 @@ async function loadAndRenderAdvancedAnalytics(tabId) {
    TAB 4: Player Journey Timeline
    ========================================================================== */
 function populateTimelineSelector() {
-  const currentSelection = timelinePlayerSelect.value;
-  clearSelect(timelinePlayerSelect);
-
-  currentContestants.forEach((c) => {
-    const opt = document.createElement("option");
-    opt.value = c.person_id;
-    opt.textContent = `${c.name} (${c.franchise_name || ""} S${c.season_number || ""} - ${c.final_role ? tr(c.final_role) : ""})`;
-    timelinePlayerSelect.appendChild(opt);
-  });
-
-  if (selectedParticipationId) {
-    const match = currentContestants.find((c) => c.participation_id === selectedParticipationId);
-    if (match) timelinePlayerSelect.value = match.person_id;
-  } else if ([...timelinePlayerSelect.options].some((o) => o.value === currentSelection)) {
-    timelinePlayerSelect.value = currentSelection;
-  }
+  const open = currentContestants.find((c) => c.participation_id === selectedParticipationId);
+  timelinePlayerSelect.innerHTML = `<option value="">${esc(tr("fullCast"))}</option>` + currentContestants
+    .map((c) => `<option value="${esc(c.participation_id)}">${esc(c.name)} (${esc(c.franchise_name)} S${esc(c.season_number)})</option>`)
+    .join("");
+  timelinePlayerSelect.value = open?.participation_id || "";
 }
 
-timelinePlayerSelect.addEventListener("change", () => {
-  loadAndRenderTimeline();
-});
+// Choosing a player here opens their profile too, so the two columns always show the same person.
+timelinePlayerSelect.addEventListener("change", () => openContestant(timelinePlayerSelect.value || null));
+
+const TIMELINE_EXITS = { murder: "murdered", banishment: "banished", quit: "quit", removed: "removed", eliminated: "eliminated", finale: "finalists", winner: "winners" };
+const timelineCard = (episode, lines) => `
+  <li class="timeline-card">
+    <div class="timeline-badge-col"><span>${tr("episode")}</span>${esc(episode ?? "–")}</div>
+    <ul class="timeline-lines">${lines}</ul>
+  </li>`;
+const timelineLine = (label, value) => `<li><span class="timeline-label">${esc(label)}</span>${value}</li>`;
+const timelineNames = (people) => `<span class="timeline-names">${people.map((p) => `<span class="name-item">${nameButton(p.person_id, p.name)}${p.role === "traitor" ? ` ${rolePill("traitor")}` : ""}</span>`).join(", ")}</span>`;
+
+// With no player chosen: each season, episode by episode, who left and how.
+function castTimeline() {
+  const exitOf = (c) => (c.winner ? "winner" : c.exit_type);
+  const left = currentContestants.filter((c) => TIMELINE_EXITS[exitOf(c)]).map((c) => ({ ...c, role: c.final_role }));
+  return d3.groups(left, (c) => c.season_id)
+    .sort(([, [a]], [, [b]]) => seasonLabel(a).localeCompare(seasonLabel(b), activeLocale, { numeric: true }))
+    .map(([, cast]) => {
+      const episodes = d3.groups(cast, (c) => c.exit_episode).sort(([a], [b]) => (a ?? Infinity) - (b ?? Infinity));
+      return `
+        <section class="timeline-season">
+          <h3 class="section-title">${esc(seasonLabel(cast[0]))}</h3>
+          <ol class="timeline">${episodes.map(([episode, group]) => timelineCard(episode, Object.keys(TIMELINE_EXITS)
+            .map((exit) => [exit, group.filter((c) => exitOf(c) === exit)])
+            .filter(([, people]) => people.length)
+            .map(([exit, people]) => timelineLine(tr(TIMELINE_EXITS[exit]), timelineNames(people)))
+            .join(""))).join("")}</ol>
+        </section>`;
+    }).join("");
+}
 
 async function loadAndRenderTimeline() {
   populateTimelineSelector();
-  const personId = timelinePlayerSelect.value;
+  const personId = currentContestants.find((c) => c.participation_id === timelinePlayerSelect.value)?.person_id;
   const container = document.getElementById("playerTimelineRoot");
 
   if (!personId) {
-    container.innerHTML = `<div class='profile-empty'>${tr("noContestantsSelection")}</div>`;
+    container.innerHTML = castTimeline() || `<div class='profile-empty'>${tr("noMatchingData")}</div>`;
     return;
   }
 
+  const load = viewLoad;
   container.innerHTML = `<div class='profile-empty'>${tr("loadingTimeline")}</div>`;
 
   try {
     const data = await jsonFetch(`/api/people/${personId}/timeline`);
+    if (load !== viewLoad) return;
     const { person, timeline } = data;
 
     if (!timeline.length) {
@@ -1409,209 +1815,234 @@ async function loadAndRenderTimeline() {
       return;
     }
 
-    container.innerHTML = timeline
-      .map((item) => {
-        let tagClass = "event";
-        if (item.category === "vote_cast") tagClass = "vote_cast";
-        if (item.category === "vote_received") tagClass = "vote_received";
+    const line = timelineLine;
+    const EXIT_LABEL = { murdered: "murdered", banishment: "banished", quit: "quit", removed: "removed", eliminated: "eliminated", finale: "finale", winner: "winner" };
+    const eventLine = (event, finalRole) => {
+      const note = event.note ? `<span class="timeline-note" lang="en">${esc(event.note)}</span>` : "";
+      if (event.type === "joined" || event.type === "traitor_selected") return line(tr("startRole"), rolePill(event.role) + note);
+      if (event.type === "traitor_recruited") return line(tr("recruited"), rolePill("traitor") + note);
+      const label = esc(tr(EXIT_LABEL[event.type] || "unknown"));
+      return line(tr("outcome"), (event.type === "winner" ? `<span class="role-pill winner">${label}</span>` : `<strong>${label}</strong>`) + (finalRole && finalRole !== "unknown" ? ` ${rolePill(finalRole)}` : "") + note);
+    };
+    // What happened in order: the start, the round table (votes cast, then votes received), then the night's exit.
+    const START = ["joined", "traitor_selected"];
+    const voteLines = (label, votes) => d3.groups(votes, (v) => v.revote)
+      .map(([revote, group]) => line(`${label}${revote ? ` (${tr("revote")})` : ""}`, timelineNames(group))).join("");
 
-        return `
-        <div class="timeline-card">
-          <div class="timeline-badge-col">
-            <span>${tr("episode")}</span>
-            ${esc(item.episode)}
-          </div>
-          <div class="timeline-content">
-            <span class="timeline-tag ${tagClass}">${esc(item.type.replace(/_/g, " "))}</span>
-            <div class="timeline-title">${esc(item.title)}</div>
-          </div>
-        </div>
-      `;
-      })
-      .join("");
+    const seasons = d3.groups(timeline, (item) => item.season_title);
+    container.innerHTML = seasons.map(([title, items]) => `
+      <h3 class="section-title">${esc(title)}</h3>
+      <ol class="timeline">${items.map((item) => timelineCard(item.episode,
+        item.events.filter((e) => START.includes(e.type)).map((e) => eventLine(e)).join("")
+        + voteLines(tr("votesCast"), item.votes_cast)
+        + voteLines(tr("votesReceived"), item.votes_received)
+        + item.events.filter((e) => !START.includes(e.type)).map((e) => eventLine(e, item.final_role)).join(""))).join("")}
+      </ol>`).join("");
   } catch (err) {
+    if (load !== viewLoad) return;
     console.error("Failed to load timeline:", err);
     container.innerHTML = `<div class='profile-empty'>${tr("loadError")}</div>`;
   }
 }
 
 /* ==========================================================================
-   TAB 5: Social / Voting Force-Directed Graph
+   TAB 5: Who voted for whom (one season at a time: players only ever vote within their own season)
    ========================================================================== */
-
-// Soft containment force: only nudges a node once it drifts past the padded
-// viewBox edge, pulling it back proportional to the overshoot. Nodes well
-// inside the bounds are left untouched, so normal clustering/spacing is
-// unaffected — this just stops weakly-connected outliers from being flung
-// off-screen by the charge force with nothing pulling them back.
-function forceContain(width, height, padding = 40, strength = 0.06) {
-  let nodes;
-  function force() {
-    for (const d of nodes) {
-      if (d.x < padding) d.vx += (padding - d.x) * strength;
-      else if (d.x > width - padding) d.vx += (width - padding - d.x) * strength;
-      if (d.y < padding) d.vy += (padding - d.y) * strength;
-      else if (d.y > height - padding) d.vy += (height - padding - d.y) * strength;
-    }
-  }
-  force.initialize = (_nodes) => {
-    nodes = _nodes;
-  };
-  return force;
+let graphSeason = null; // the season chosen here; "" is all of them in miniature, null is no choice yet
+function chooseGraphSeason(id) {
+  graphSeason = id;
+  handleTabActivation(activeTab);
 }
+graphSeasonSelect.addEventListener("change", () => chooseGraphSeason(graphSeasonSelect.value));
+document.getElementById("graphRoot").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-season]");
+  if (!button) return;
+  chooseGraphSeason(button.dataset.season);
+  document.getElementById("graphSeasonSelectInput").focus(); // the miniature that was pressed has closed
+});
+
+// One season's votes in miniature: the cast in a ring, a line for each pair where one named the other.
+function miniNetwork(cast, links) {
+  const at = new Map(cast.map((n, i) => {
+    const a = (i / cast.length) * 2 * Math.PI - Math.PI / 2;
+    return [n.id, [100 + 86 * Math.cos(a), 100 + 86 * Math.sin(a)].map((v) => v.toFixed(1))];
+  }));
+  const lines = links.map((l) => `M${at.get(l.source)}L${at.get(l.target)}`).join("");
+  const dots = cast.map((n) => {
+    const [x, y] = at.get(n.id);
+    return `<circle cx="${x}" cy="${y}" r="6" fill="${roleColor(n.role)}"/>${n.winner ? `<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="${cssVar("--winner-ring")}" stroke-width="2"/>` : ""}`;
+  }).join("");
+  return `
+    <li><button type="button" class="mini-network" data-season="${esc(cast[0].season_id)}">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><path d="${lines}" fill="none" stroke="${cssVar("--graph-edge")}" stroke-opacity="0.55"/>${dots}</svg>
+      <strong>${esc(seasonLabel(cast[0]))}</strong>
+      <span>${tr("votesCast")}: ${d3.sum(links, (l) => l.value)}</span>
+    </button></li>`;
+}
+
+// Set while a graph is drawn: picks out one player's votes, or everyone's when given nothing.
+let emphasiseInGraph = null;
 
 async function loadAndRenderSocialGraph() {
   const root = document.getElementById("graphRoot");
+  const load = viewLoad;
   root.innerHTML = `<div class='profile-empty'>${tr("generatingGraph")}</div>`;
+  emphasiseInGraph = null;
 
   try {
-    const query = buildQueryString();
-    const data = await jsonFetch(`/api/voting-graph?${query}`);
-    const { nodes = [], links = [] } = data;
+    const { nodes: allNodes = [], links: allLinks = [] } = await jsonFetch(`/api/voting-graph?${buildQueryString()}`);
+    if (load !== viewLoad) return;
 
-    if (!nodes.length) {
-      root.innerHTML = `<div class='profile-empty'>${tr("noContestantsSelection")}</div>`;
-      return;
-    }
-    if (!links.length) {
+    const nodeById = new Map(allNodes.map((n) => [n.id, n]));
+    const withVotes = new Set(allLinks.map((l) => nodeById.get(l.source).season_id));
+    const seasons = d3.groups(allNodes.filter((n) => withVotes.has(n.season_id)), (n) => n.season_id);
+    const openPlayer = nodeById.get(selectedParticipationId);
+    const compare = everyCountry() && seasons.length > 1;
+    seasons.sort(([, [a]], [, [b]]) => seasonLabel(a).localeCompare(seasonLabel(b), activeLocale, { numeric: true }));
+    graphSeasonSelect.innerHTML = (compare ? `<option value="">${esc(tr("allSeasonsInCountry"))}</option>` : "") + seasons.map(([id, [n]]) => `<option value="${esc(id)}" data-search="${esc(n.season_country)}">${esc(seasonLabel(n))}</option>`).join("");
+    graphSeasonSelect.value = withVotes.has(graphSeason) || (compare && graphSeason === "") ? graphSeason : openPlayer && withVotes.has(openPlayer.season_id) ? openPlayer.season_id : compare ? "" : d3.greatest(seasons, ([, [n]]) => n.season_aired || "")?.[0];
+    graphSeasonSelect.closest("label").hidden = seasons.length < 2;
+
+    if (!seasons.length) {
       root.innerHTML = `<div class='profile-empty'>${tr("noVoteData")}</div>`;
       return;
     }
 
+    const overview = !graphSeasonSelect.value;
+    document.querySelector("#tab-graph .map-tools").hidden = overview;
+    document.getElementById("graphHint").textContent = tr(overview ? "networksHint" : "graphHint");
+    if (overview) {
+      graphSimulation?.stop();
+      const linksBySeason = d3.group(allLinks, (l) => nodeById.get(l.source).season_id);
+      root.innerHTML = `<ul class="network-grid">${seasons.map(([id, cast]) => miniNetwork(cast, linksBySeason.get(id))).join("")}</ul>`;
+      return;
+    }
+
+    const nodes = allNodes.filter((n) => n.season_id === graphSeasonSelect.value);
+    const ids = new Set(nodes.map((n) => n.id));
+    const links = allLinks.filter((l) => ids.has(l.source) && ids.has(l.target));
+
     root.innerHTML = "";
     const { width, height } = dimensions(root);
-
-    const svgGraph = d3
-      .select("#graphRoot")
-      .append("svg")
+    const svgGraph = d3.select(root).append("svg")
       .attr("viewBox", `0 0 ${width} ${height}`)
       .attr("role", "group")
       .attr("aria-label", tr("graphTitle"))
       .style("width", "100%")
       .style("height", "100%");
+    const graphLayer = svgGraph.append("g");
 
-    // Everything pannable/zoomable lives inside this layer so outlier nodes
-    // pushed outside the viewBox by the force simulation stay reachable.
-    const graphLayer = svgGraph.append("g").attr("class", "graph-content");
-
-    graphZoomBehavior = d3.zoom().scaleExtent([0.1, 40]).on("zoom", (event) => {
-      graphLayer.attr("transform", event.transform);
-    });
-
+    graphZoomBehavior = d3.zoom().scaleExtent([0.5, 8]).on("zoom", (event) => graphLayer.attr("transform", event.transform));
     svgGraph.call(graphZoomBehavior).on("dblclick.zoom", null);
-    svgGraph.call(graphZoomBehavior.transform, d3.zoomIdentity);
     graphSvgSelection = svgGraph;
 
-    // Arrow marker definition
-    graphLayer
-      .append("defs")
-      .append("marker")
+    // Everything is sized from the room each player gets, so the whole cast fits the panel, phone or desktop.
+    const room = Math.sqrt((width * height) / nodes.length);
+    const r = Math.max(8, Math.min(14, room / 8));
+    const margin = { x: Math.min(56, width / 7), top: r + 10, bottom: r + 22 };
+
+    graphLayer.append("defs").append("marker")
       .attr("id", "arrowhead")
       .attr("viewBox", "0 -5 10 10")
-      .attr("refX", 20)
-      .attr("refY", 0)
-      .attr("markerWidth", 6)
-      .attr("markerHeight", 6)
+      .attr("refX", 10)
+      .attr("markerUnits", "userSpaceOnUse")
+      .attr("markerWidth", 9)
+      .attr("markerHeight", 9)
       .attr("orient", "auto")
-      .append("path")
-      .attr("d", "M0,-5L10,0L0,5")
-      .attr("fill", cssVar("--graph-edge"));
+      .append("path").attr("d", "M0,-4L10,0L0,4").attr("fill", cssVar("--graph-edge"));
 
     if (graphSimulation) graphSimulation.stop();
+    graphSimulation = d3.forceSimulation(nodes)
+      .force("link", d3.forceLink(links).id((d) => d.id).distance(room).strength(0.08))
+      .force("charge", d3.forceManyBody().strength(-room * 4))
+      .force("x", d3.forceX(width / 2).strength(0.06 * Math.min(1, height / width)))
+      .force("y", d3.forceY(height / 2).strength(0.06 * Math.min(1, width / height)))
+      .force("collision", d3.forceCollide().radius(room * 0.42))
+      .stop();
 
-    const cleanNodes = nodes.map((d) => ({ ...d }));
-    const cleanLinks = links.map((d) => ({ ...d }));
-
-    graphSimulation = d3
-      .forceSimulation(cleanNodes)
-      .force(
-        "link",
-        d3.forceLink(cleanLinks).id((d) => d.id).distance(120)
-      )
-      .force("charge", d3.forceManyBody().strength(-280))
-      .force("center", d3.forceCenter(width / 2, height / 2))
-      .force("collision", d3.forceCollide().radius(35))
-      .force("contain", forceContain(width, height));
-
-    const link = graphLayer
-      .append("g")
-      .selectAll("line")
-      .data(cleanLinks)
-      .join("line")
+    const link = graphLayer.append("g").attr("class", "graph-links").selectAll("path").data(links).join("path")
+      .attr("fill", "none")
       .attr("stroke", cssVar("--graph-edge"))
-      .attr("stroke-opacity", 0.6)
-      .attr("stroke-width", (d) => Math.min(6, 1.5 + (d.value || 1) * 0.8))
+      .attr("stroke-width", (d) => Math.min(6, 0.5 + d.value))
       .attr("marker-end", "url(#arrowhead)");
 
-    const node = graphLayer
-      .append("g")
-      .selectAll("g")
-      .data(cleanNodes)
-      .join("g")
+    // Narrow panels use first names, with an initial when two players share one ("James A.").
+    const firstNames = d3.rollup(nodes, (group) => group.length, (d) => d.name.split(" ")[0]);
+    const shortName = (d) => {
+      const [first, ...rest] = d.name.split(" ");
+      return firstNames.get(first) > 1 && rest.length ? `${first} ${rest.at(-1)[0]}.` : first;
+    };
+    const node = graphLayer.append("g").selectAll("g").data(nodes).join("g")
       .attr("class", "graph-node")
-      .style("cursor", "pointer")
-      .call(
-        d3
-          .drag()
-          .on("start", (event, d) => {
-            if (!event.active) graphSimulation.alphaTarget(0.3).restart();
-            d.fx = d.x;
-            d.fy = d.y;
-          })
-          .on("drag", (event, d) => {
-            d.fx = event.x;
-            d.fy = event.y;
-          })
-          .on("end", (event, d) => {
-            if (!event.active) graphSimulation.alphaTarget(0);
-            d.fx = null;
-            d.fy = null;
-          })
-      );
-
-    node
-      .append("circle")
-      .attr("r", 15)
+      .style("cursor", "pointer");
+    node.append("circle").attr("class", "node-dot").attr("r", r)
       .attr("fill", (d) => roleColor(d.role))
-      .attr("stroke", (d) => (d.winner ? cssVar("--winner-ring") : cssVar("--point-stroke")))
-      .attr("stroke-width", (d) => (d.winner ? 3.5 : 1.5));
-
-    node
-      .append("text")
-      .attr("y", 26)
+      .attr("stroke", cssVar("--point-stroke")).attr("stroke-width", 1.4);
+    // The winner's gold ring sits outside the dot, 2px clear of it, as on the map.
+    node.filter((d) => d.winner).append("circle").attr("r", r + 4)
+      .attr("fill", "none").attr("stroke", cssVar("--winner-ring")).attr("stroke-width", 2);
+    node.append("text")
+      .attr("y", r + 17)
       .attr("text-anchor", "middle")
-      .attr("font-size", "10px")
-      .attr("font-weight", "600")
+      .attr("font-size", 11)
+      .attr("font-weight", 600)
       .attr("fill", cssVar("--chart-label"))
-      .text((d) => d.name);
+      .text((d) => (room < 100 ? shortName(d) : d.name));
 
-    const nodeTooltip = (d) => `<strong>${esc(d.name)}</strong><br/>${esc(d.season_title)}<br/>${tr("role")}: ${esc(tr(d.role || "unknown"))}`;
-    node
-      .on("mousemove", (event, d) => showTooltip(event, nodeTooltip(d)))
-      .on("mouseleave", hideTooltip)
-      .on("click", (event, d) => {
-        selectContestantByPerson(d.person_id);
+    const keepInside = () => nodes.forEach((d) => {
+      d.x = Math.max(margin.x, Math.min(width - margin.x, d.x));
+      d.y = Math.max(margin.top, Math.min(height - margin.bottom, d.y));
+    });
+    const draw = () => {
+      keepInside();
+      // Gentle arcs, so two players who named each other show two arrows; each stops at the edge of the dot.
+      link.attr("d", ({ source: a, target: b }) => {
+        const length = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+        const [mx, my] = [(a.x + b.x) / 2 - (b.y - a.y) * 0.12, (a.y + b.y) / 2 + (b.x - a.x) * 0.12];
+        const toEdge = Math.hypot(b.x - mx, b.y - my) || length;
+        const stop = b.winner ? r + 6 : r + 2;
+        return `M${a.x},${a.y}Q${mx},${my} ${b.x - ((b.x - mx) / toEdge) * stop},${b.y - ((b.y - my) / toEdge) * stop}`;
       });
-    makeKeyboardTarget(node, (d) => `${d.name}, ${tr(d.role || "unknown")}`, nodeTooltip, (d) => selectContestantByPerson(d.person_id));
-
-    const ticked = () => {
-      link
-        .attr("x1", (d) => d.source.x)
-        .attr("y1", (d) => d.source.y)
-        .attr("x2", (d) => d.target.x)
-        .attr("y2", (d) => d.target.y);
-
       node.attr("transform", (d) => `translate(${d.x},${d.y})`);
     };
-    graphSimulation.on("tick", ticked);
 
-    // Reduced motion: settle the layout off-screen and draw it once instead of animating it.
-    if (reduceMotion.matches) {
-      graphSimulation.stop().tick(300);
-      ticked();
+    // The layout settles before it is shown; it only moves while someone drags a player.
+    for (let i = 0; i < 300; i += 1) {
+      graphSimulation.tick();
+      keepInside();
     }
+    draw();
+    graphSimulation.on("tick", draw);
+    node.call(d3.drag()
+      .on("start", (event) => { if (!event.active) graphSimulation.alphaTarget(0.1).restart(); })
+      .on("drag", (event, d) => { d.fx = event.x; d.fy = event.y; })
+      .on("end", (event) => { if (!event.active) graphSimulation.alphaTarget(0); }));
+
+    emphasiseInGraph = (id) => {
+      const focus = ids.has(id) ? id : null;
+      const touches = (l) => l.source.id === focus || l.target.id === focus;
+      const linked = new Set(links.filter(touches).flatMap((l) => [l.source.id, l.target.id]));
+      link.attr("opacity", (l) => (focus ? (touches(l) ? 1 : 0.06) : 0.55));
+      node.attr("opacity", (d) => (!focus || d.id === focus || linked.has(d.id) ? 1 : 0.3)).classed("selected", (d) => d.id === selectedParticipationId);
+    };
+    emphasiseInGraph(selectedParticipationId);
+
+    const names = (list, end) => list.map((l) => `${esc(l[end].name)}${l.value > 1 ? ` × ${l.value}` : ""}`).join(", ") || "–";
+    const nodeTooltip = (d) => [
+      `<strong>${esc(d.name)}</strong> ${rolePill(d.role)}`,
+      `${esc(tr("votesCast"))}: ${names(links.filter((l) => l.source === d), "target")}`,
+      `${esc(tr("votesReceived"))}: ${names(links.filter((l) => l.target === d), "source")}`
+    ].join("<br/>");
+    node
+      .on("mouseenter", (event, d) => emphasiseInGraph(d.id))
+      .on("mousemove", (event, d) => showTooltip(event, nodeTooltip(d)))
+      .on("mouseleave", () => { hideTooltip(); emphasiseInGraph?.(selectedParticipationId); })
+      .on("click", (event, d) => openContestant(d.id));
+    makeKeyboardTarget(node, (d) => `${d.name}, ${tr(d.role || "unknown")}`, nodeTooltip, (d) => openContestant(d.id));
+    node.on("focusin", (event, d) => emphasiseInGraph(d.id)).on("focusout", () => emphasiseInGraph?.(selectedParticipationId));
   } catch (err) {
-    console.error("Failed to load social graph:", err);
+    if (load !== viewLoad) return;
+    console.error("Failed to load the vote network:", err);
     root.innerHTML = `<div class='profile-empty'>${tr("loadError")}</div>`;
   }
 }
@@ -1619,91 +2050,76 @@ async function loadAndRenderSocialGraph() {
 /* ==========================================================================
    Profile Accordion & List Management
    ========================================================================== */
+// "UK S2 | Faithful → Traitor | Banishment | Leeds": the arrow only when the role changed, and nothing
+// for what isn't recorded beyond a plain "Role not recorded".
 function profileSummary(row) {
-  const arrow = document.documentElement.dir === "rtl" ? "←" : "→";
-  const role = `${tr(row.starting_role || "unknown")} ${arrow} ${tr(row.final_role || "unknown")}`;
-  const outcome = tr(row.exit_type || "unknown");
-  const place = row.city || row.region;
-  return `${esc(row.franchise_name)} S${esc(row.season_number)} | ${esc(role)} | ${esc(outcome)}${place ? ` | ${esc(place)}` : ""}`;
+  const outcome = row.exit_type && row.exit_type !== "unknown" ? tr(row.exit_type) : null;
+  const place = row.city || (row.region !== row.country && row.region);
+  return [`${row.franchise_name} S${row.season_number}`, roleChange(row), outcome, place].filter(Boolean).map(esc).join(" | ");
 }
 
-function renderProfileDetails(payload, activeContestant) {
+function roleChange(row) {
+  const arrow = document.documentElement.dir === "rtl" ? "←" : "→";
+  const known = (role) => (role && role !== "unknown" ? role : null);
+  const [start, end] = [known(row.starting_role), known(row.final_role)];
+  if (!start && !end) return tr("roleNotRecorded");
+  return !start || !end || start === end ? tr(end || start) : `${tr(start)} ${arrow} ${tr(end)}`;
+}
+
+// The open profile adds what the row above it doesn't say: job, age, hometown, then each season played,
+// every part with its source beside it. "Show sources" adds every claim, with its confidence and date.
+function renderProfileDetails(payload, contestant) {
   const { person, participations, locations, claims } = payload;
+  const claimOf = (entityId, field) => claims.find((c) => c.entity_id === entityId && c.field === field);
+  const fact = (label, value) => (value === null || value === undefined || value === "" ? "" : `<div><dt>${esc(label)}</dt><dd>${value}</dd></div>`);
+  const sourceLine = (source) => (source ? `<p class="profile-source">${tr("source")}: ${sourceLink(source)}</p>` : "");
 
-  const participationRows = participations
-    .sort((a, b) => {
-      if (a.country === b.country) {
-        return a.season_number - b.season_number;
-      }
-      return (a.country || "").localeCompare(b.country || "", activeLocale || undefined);
-    })
+  const seasons = [...participations]
+    .sort((a, b) => (a.country || "").localeCompare(b.country || "", activeLocale) || a.season_number - b.season_number)
     .map((part) => {
+      const known = part.exit_type && part.exit_type !== "unknown";
+      const episodes = part.starting_episode != null && part.exit_episode != null
+        ? fact(tr("episodes"), `${esc(part.starting_episode)}–${esc(part.exit_episode)}`)
+        : fact(tr("exitEpisode"), part.exit_episode != null ? esc(part.exit_episode) : null);
       return `
-        <div class="claim">
-          <div><strong>${tr("season")}:</strong> ${esc(part.season_title)}</div>
-          <div><strong>${tr("country")}:</strong> ${esc(part.country || tr("unknown"))}</div>
-          <div><strong>${tr("startRole")}:</strong> ${tr(part.starting_role || "unknown")}</div>
-          <div><strong>${tr("finalRole")}:</strong> ${tr(part.final_role || "unknown")}</div>
-          ${part.starting_episode != null
-            ? `<div><strong>${tr("episodes")}:</strong> ${esc(part.starting_episode)}–${esc(part.exit_episode ?? "?")}</div>`
-            : `<div><strong>${tr("exitEpisode")}:</strong> ${esc(part.exit_episode ?? tr("unknown"))}</div>`}
-          <div><strong>${tr("placement")}:</strong> ${esc(part.placement ?? tr("unknown"))}</div>
-          <div><strong>${tr("outcome")}:</strong> ${tr(part.exit_type || "unknown")}</div>
-          <div><strong>${tr("winner")}:</strong> ${tr(part.winner ? "yes" : "no")}</div>
-        </div>
-      `;
+        <section class="profile-season">
+          <h4>${esc(part.season_title || `${part.franchise_name} S${part.season_number}`)}</h4>
+          <dl class="facts">
+            ${fact(tr("role"), esc(roleChange(part)))}
+            ${fact(tr("outcome"), known ? esc(tr(part.winner ? "winner" : part.exit_type)) : esc(tr("notRecorded")))}
+            ${episodes}
+            ${fact(tr("placement"), part.placement != null ? esc(part.placement) : null)}
+            ${fact(tr("ageAtFilming"), esc(claimOf(part.id, "age_at_filming")?.value))}
+          </dl>
+          ${sourceLine(claimOf(part.id, "result")?.source || (part.season_id === contestant.season_id ? contestant.source : null))}
+        </section>`;
     })
     .join("");
 
-  const locationRows = locations
-    .map((locationRow) => {
-      const location = locationRow.location;
-      const source = locationRow.source;
-      return `
-        <div class="claim">
-          <div><strong>${tr("locationType")}:</strong> ${locationRow.location_type === "based_in" ? tr("basedIn") : locationRow.location_type === "born_in" ? tr("bornIn") : esc(humanizeLocationType(locationRow.location_type))}</div>
-          <div><strong>${tr("location")}:</strong> ${location ? placeLabel(location.city, location.region, location.country) : tr("unknown")}</div>
-          <div><strong>${tr("coordinates")}:</strong> ${location ? `${esc(location.latitude)}, ${esc(location.longitude)}` : tr("unknown")}</div>
-          <div><strong>${tr("primary")}:</strong> ${tr(locationRow.is_primary ? "yes" : "no")}</div>
-          ${showSources ? `<div><strong>${tr("source")}:</strong> ${sourceLink(source)}</div>` : ""}
-          ${showSources ? `<div><strong>${tr("retrieved")}:</strong> ${source ? humanizeTimestamp(source.retrieved_at) : tr("unknown")}</div>` : ""}
-        </div>
-      `;
-    })
+  const homes = locations
+    .map(({ location, location_type: type, source }) => `
+      <dl class="facts">${fact(tr(type === "born_in" ? "bornIn" : "basedIn"), location ? placeLabel(location.city, location.region, location.country) : esc(tr("unknown")))}</dl>
+      ${sourceLine(source)}`)
     .join("");
 
-  const claimRows = claims.length
-    ? claims
-        .map((claim) => {
-          return `
-            <div class="claim">
-              <div><strong>${tr("entity")}:</strong> ${esc(claim.entity_type)}</div>
-              <div><strong>${tr("field")}:</strong> ${esc(claim.field)}</div>
-              <div><strong>${tr("value")}:</strong> ${esc(claim.value)}</div>
-              <div><strong>${tr("confidence")}:</strong> ${esc(claim.confidence ?? "n/a")}</div>
-              <div><strong>${tr("source")}:</strong> ${sourceLink(claim.source)}</div>
-            </div>
-          `;
-        })
-        .join("")
-    : `<p class="profile-empty">${tr("noClaims")}</p>`;
+  const claimLabel = { based_in: "basedIn", born_in: "bornIn", result: "outcome", age_at_filming: "ageAtFilming" };
+  const claimRows = claims
+    .map((claim) => `
+      <li>
+        <strong>${esc(claimLabel[claim.field] ? tr(claimLabel[claim.field]) : claim.field)}:</strong> ${esc(claim.value)}
+        <span class="claim-meta">${sourceLink(claim.source)} · ${tr("confidence")} ${esc(claim.confidence ?? "–")}${claim.source?.retrieved_at ? ` · ${tr("retrieved")} ${esc(humanizeTimestamp(claim.source.retrieved_at))}` : ""}</span>
+      </li>`)
+    .join("");
 
   return `
-    <div class="profile-head">
-      <h3 class="profile-name">${esc(person.name)}</h3>
-      <p class="profile-sub">${esc(person.occupation || tr("unknownOccupation"))}</p>
-      <p class="profile-sub">${bornPrefix(activeContestant)}${placeLabel(activeContestant.city, activeContestant.region, activeContestant.country)}</p>
-    </div>
-    <div class="row"><strong>${tr("season")}:</strong> ${esc(activeContestant.franchise_name)} S${esc(activeContestant.season_number)}</div>
-    <div class="row"><strong>${tr("outcome")}:</strong> ${tr(activeContestant.exit_type || "unknown")}</div>
-    <div class="row"><strong>${tr("participations")}:</strong> ${participations.length}</div>
-    <h3>${tr("participationHistory")}</h3>
-    ${participationRows || `<p class="profile-empty">${tr("noParticipations")}</p>`}
-    <h3>${tr("locationsTitle")}</h3>
-    ${locationRows || `<p class="profile-empty">${tr("noLocations")}</p>`}
-    ${showSources ? `<h3>${tr("provenanceClaims")}</h3>${claimRows}` : ""}
+    ${person.occupation ? `<p class="profile-job">${esc(person.occupation)}</p>` : ""}
+    ${homes}
+    ${seasons}
+    ${TIMELINE_BUTTON.hidden ? "" : `<button type="button" class="ghost-btn" data-open-timeline>${esc(tr("tabTimeline"))}</button>`}
+    ${showSources ? `<h4>${tr("provenanceClaims")}</h4>${claimRows ? `<ul class="claims">${claimRows}</ul>` : `<p class="profile-empty">${tr("noClaims")}</p>`}` : ""}
   `;
 }
+const TIMELINE_BUTTON = document.querySelector('[data-tab="tab-timeline"]');
 
 async function loadProfile(personId) {
   try {
@@ -1717,108 +2133,147 @@ async function loadProfile(personId) {
   }
 }
 
+// Find a contestant: case- and accent-insensitive match on the name, applied by hiding list items so
+// the list (and the search box's focus) is not rebuilt on every keystroke.
+let contestantQuery = "";
+const fold = (text) => String(text || "").normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase();
+
+function applyContestantSearch() {
+  const query = fold(contestantQuery.trim());
+  let shown = 0;
+  profilePanel.querySelectorAll(".contestant-item").forEach((item) => {
+    const match = !query || fold(item.dataset.name).includes(query);
+    item.hidden = !match;
+    if (match) shown += 1;
+  });
+  const empty = profilePanel.querySelector(".search-empty");
+  if (empty) {
+    empty.hidden = shown > 0;
+    empty.textContent = tr("noSearchResults").replace("{q}", contestantQuery.trim());
+  }
+  const count = profilePanel.querySelector(".profile-count");
+  if (count) count.textContent = tr("contestantsFound").replace("{n}", query ? `${shown} / ${currentContestants.length}` : currentContestants.length);
+}
+
 function renderContestantList(contestants) {
   currentContestants = contestants;
+  if (!currentContestants.some((row) => row.participation_id === selectedParticipationId)) selectedParticipationId = null;
 
   if (!currentContestants.length) {
-    profilePanel.innerHTML = `<div class="profile-empty">${tr("noMatchingContestants")}</div>`;
+    profilePanel.innerHTML = `<div class="profile-empty">${tr("noMatchingContestants")} ${filtersAreSet() ? clearButton() : ""}</div>`;
     return;
   }
 
-  if (selectedParticipationId && !currentContestants.some((row) => row.participation_id === selectedParticipationId)) {
-    selectedParticipationId = null;
-  }
-
   const itemsHtml = currentContestants
-    .map((row) => {
-      const isActive = row.participation_id === selectedParticipationId;
-      return `
-        <div class="contestant-item ${isActive ? "active" : ""}" data-participation-id="${esc(row.participation_id)}">
-          <button class="contestant-header" data-participation-id="${esc(row.participation_id)}" type="button" aria-expanded="${isActive ? "true" : "false"}">
-            <span class="contestant-title">${esc(row.name)}</span>
+    .map((row) => `
+        <div class="contestant-item" data-participation-id="${esc(row.participation_id)}" data-name="${esc(row.name)}">
+          <button class="contestant-header" type="button" aria-expanded="false">
+            <span class="contestant-title">${esc(row.name)}${row.data_status === "unverified" ? ` <span class="unverified-pill">${esc(tr("unverified"))}</span>` : ""}</span>
             <span class="contestant-summary">${profileSummary(row)}</span>
           </button>
           <div class="contestant-source"><strong>${tr("source")}:</strong> ${sourceLink(row.source)}</div>
-          <div class="contestant-body" data-detail-id="${esc(row.participation_id)}">${isActive ? `<div class="profile-empty">${tr("loadingProfile")}</div>` : ""}</div>
-        </div>
-      `;
-    })
+          <div class="contestant-body"></div>
+        </div>`)
     .join("");
 
   profilePanel.innerHTML = `
+    <label class="contestant-search">
+      <span class="visually-hidden">${esc(tr("searchContestants"))}</span>
+      <input id="contestantSearch" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(tr("searchContestants"))}" value="${esc(contestantQuery)}" />
+    </label>
     <div class="profile-toolbar">
       <label class="sources-toggle">
         <input id="sourcesToggle" type="checkbox" ${showSources ? "checked" : ""} />
         ${tr("showSources")}
       </label>
-      <span class="profile-count">${tr("contestantsFound").replace("{n}", currentContestants.length)}</span>
+      <span class="profile-count"></span>
     </div>
+    <p class="profile-empty search-empty" role="status" hidden></p>
     <div class="contestant-list${showSources ? " show-sources" : ""}">${itemsHtml}</div>
   `;
 
-  const toggle = document.getElementById("sourcesToggle");
-  if (toggle) {
-    toggle.addEventListener("change", (event) => {
-      showSources = event.target.checked;
-      // Show each row's source in place, and redraw only the open profile: rebuilding the list would reset its scroll.
-      profilePanel.querySelector(".contestant-list")?.classList.toggle("show-sources", showSources);
-      hydrateActiveContestant();
-    });
-  }
-
-  const headers = profilePanel.querySelectorAll(".contestant-header");
-  headers.forEach((header) => {
-    header.addEventListener("click", () => {
-      if (selectedParticipationId === header.dataset.participationId) {
-        selectedParticipationId = null;
-      } else {
-        selectedParticipationId = header.dataset.participationId;
-      }
-      const participationId = header.dataset.participationId;
-      renderContestantList(currentContestants);
-      // The list was rebuilt, so move focus to the new copy of the button that was pressed.
-      profilePanel.querySelector(`.contestant-header[data-participation-id="${CSS.escape(participationId)}"]`)?.focus();
-      hydrateActiveContestant();
-    });
+  const search = document.getElementById("contestantSearch");
+  search.addEventListener("input", () => {
+    contestantQuery = search.value;
+    applyContestantSearch();
+  });
+  applyContestantSearch();
+  document.getElementById("sourcesToggle").addEventListener("change", (event) => {
+    showSources = event.target.checked;
+    profilePanel.querySelector(".contestant-list").classList.toggle("show-sources", showSources);
+    fillOpenProfile();
   });
 }
 
-async function hydrateActiveContestant() {
-  if (!selectedParticipationId) return;
+const contestantItem = (id) => profilePanel.querySelector(`.contestant-item[data-participation-id="${CSS.escape(id ?? "")}"]`);
 
-  const activeContestant = currentContestants.find((row) => row.participation_id === selectedParticipationId);
-  if (!activeContestant) return;
+// Opens one contestant's profile in the list (or, given null, closes the open one). The rest of the list is
+// left alone, so its scroll position and the keyboard focus stay where they were.
+function openContestant(id, { scroll = true } = {}) {
+  const row = currentContestants.find((c) => c.participation_id === id);
+  selectedParticipationId = row ? id : null;
+  profilePanel.querySelectorAll(".contestant-item.active").forEach((item) => {
+    item.classList.remove("active");
+    item.querySelector(".contestant-header").setAttribute("aria-expanded", "false");
+    item.querySelector(".contestant-body").replaceChildren();
+  });
+  syncUrl();
+  emphasiseInGraph?.(selectedParticipationId);
+  if (!row) return syncTimeline();
 
-  const detailNode = profilePanel.querySelector(`[data-detail-id="${CSS.escape(selectedParticipationId)}"]`);
-  if (!detailNode) return;
-
-  detailNode.innerHTML = `<div class="profile-empty">${tr("loadingProfile")}</div>`;
-  const payload = await loadProfile(activeContestant.person_id);
-  if (!payload) {
-    detailNode.innerHTML = `<div class="profile-empty">${tr("profileUnavailable")}</div>`;
-    return;
+  // A search that would hide the chosen player is cleared, so the profile it opens is visible.
+  if (!fold(row.name).includes(fold(contestantQuery.trim()))) {
+    contestantQuery = "";
+    document.getElementById("contestantSearch").value = "";
+    applyContestantSearch();
   }
-
-  detailNode.innerHTML = renderProfileDetails(payload, activeContestant);
+  const item = contestantItem(id);
+  item.classList.add("active");
+  item.querySelector(".contestant-header").setAttribute("aria-expanded", "true");
+  fillOpenProfile();
+  if (scroll) {
+    // Focus stays on the map or table the user came from; the profile scrolls into view and is announced.
+    item.scrollIntoView({ block: "start", behavior: reduceMotion.matches ? "auto" : "smooth" });
+    liveStatus.textContent = row.name;
+  }
+  syncTimeline();
 }
 
-function selectContestantByPerson(personId) {
-  const match = currentContestants.find((row) => row.person_id === personId);
-  if (!match) return;
+// The Timeline follows the open profile, and goes back to the whole cast when it closes.
+function syncTimeline() {
+  const open = currentContestants.find((c) => c.participation_id === selectedParticipationId);
+  if (activeTab === "tab-timeline" && timelinePlayerSelect.value !== (open?.participation_id || "")) handleTabActivation(activeTab);
+}
 
-  selectedParticipationId = match.participation_id;
-  renderContestantList(currentContestants);
-  hydrateActiveContestant();
-  // Focus stays on the map or table the user came from; the profile scrolls into view and is announced.
-  profilePanel
-    .querySelector(`.contestant-item[data-participation-id="${CSS.escape(match.participation_id)}"]`)
-    ?.scrollIntoView({ block: "start", behavior: reduceMotion.matches ? "auto" : "smooth" });
-  if (liveStatus) liveStatus.textContent = match.name;
+async function fillOpenProfile() {
+  const id = selectedParticipationId;
+  const row = currentContestants.find((c) => c.participation_id === id);
+  const body = contestantItem(id)?.querySelector(".contestant-body");
+  if (!row || !body) return;
+  if (!profileCache.has(row.person_id)) body.innerHTML = `<div class="profile-empty">${tr("loadingProfile")}</div>`;
+  const payload = await loadProfile(row.person_id);
+  if (id !== selectedParticipationId || !body.isConnected) return; // another profile was opened meanwhile
+  body.innerHTML = payload ? renderProfileDetails(payload, row) : `<div class="profile-empty">${tr("profileUnavailable")}</div>`;
+}
 
-  if (activeTab === "tab-timeline") {
-    timelinePlayerSelect.value = personId;
-    loadAndRenderTimeline();
+profilePanel.addEventListener("click", (event) => {
+  if (event.target.closest("[data-retry]")) refresh();
+  if (event.target.closest("[data-open-timeline]")) {
+    TIMELINE_BUTTON.click();
+    if (window.matchMedia("(max-width: 1080px)").matches) tabNav.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth" });
   }
+  const header = event.target.closest(".contestant-header");
+  if (!header) return;
+  const id = header.parentElement.dataset.participationId;
+  openContestant(id === selectedParticipationId ? null : id, { scroll: false });
+});
+
+// Votes and rankings name a person; someone who played twice opens at the season the view is showing.
+function selectContestantByPerson(personId) {
+  const inRound = activeTab === "tab-voting" ? selectedRoundKey?.split("|")[0] : null;
+  const matches = currentContestants.filter((row) => row.person_id === personId);
+  const match = matches.find((row) => row.season_id === inRound) || matches[0];
+  if (match) openContestant(match.participation_id);
 }
 
 let refreshToken = 0;
@@ -1847,9 +2302,12 @@ async function refresh() {
   if (token !== refreshToken) return;
 
   currentContestants = contestants;
+  clearFiltersBtn.hidden = !filtersAreSet();
+  updateVoteSubtabs();
+  if (everyCountry()) contestants.sort((a, b) => a.name.localeCompare(b.name, activeLocale));
   hideEmptyTabs(stats);
   if (filtersSummary) {
-    filtersSummary.textContent = [countryFilter.value, seasonFilter.selectedOptions[0]?.textContent, tr("contestantsFound").replace("{n}", contestants.length)]
+    filtersSummary.textContent = [countryFilter.selectedOptions[0]?.textContent, seasonFilter.value !== "all" && seasonFilter.selectedOptions[0]?.textContent, tr("contestantsFound").replace("{n}", contestants.length)]
       .filter(Boolean)
       .join(" · ");
   }
@@ -1857,28 +2315,28 @@ async function refresh() {
   if (liveStatus) liveStatus.textContent = tr("contestantsFound").replace("{n}", contestants.length);
   renderStats(stats);
   renderShowContext(context);
+  const open = selectedParticipationId;
   renderContestantList(contestants);
-  await hydrateActiveContestant();
+  if (open) openContestant(open);
+  syncUrl();
   handleTabActivation(activeTab);
 }
 
-profilePanel.addEventListener("click", (event) => {
-  if (event.target.closest("[data-retry]")) refresh();
-});
-
-// Each tab and the statistic it needs. A tab whose statistic is zero for this selection has nothing
-// to show, so it is hidden; a missing statistic is unknown and leaves the tab alone.
+// Each tab and the statistic it needs. A tab is shown only when that statistic says there is data for this
+// selection; the map always shows.
 const TAB_NEEDS = {
-  "tab-leaderboard": "places", "tab-voting": "votes", "tab-outcomes": "exits", "tab-graph": "votes",
-  "tab-survival": "exitEpisodes", "tab-win-rates": "winners", "tab-eliminations": "exitEpisodes",
-  "tab-placements": "placements", "tab-diversity": "places", "tab-timeline": "events"
+  "tab-leaderboard": "cities", "tab-voting": "votes", "tab-outcomes": "exits", "tab-graph": "votes_between",
+  "tab-roles": "roles", "tab-diversity": "places", "tab-timeline": "exits"
 };
 
 function hideEmptyTabs(stats) {
   analyticsTabButtons.forEach((button) => {
-    button.hidden = stats[TAB_NEEDS[button.dataset.tab]] === 0;
+    const need = TAB_NEEDS[button.dataset.tab];
+    button.hidden = Boolean(need) && !stats[need];
+    // Roles compares two groups, so it needs the role of at least half the cast.
+    if (button.dataset.tab === "tab-roles" && stats.roles * 2 < stats.contestants) button.hidden = true;
   });
-  if (document.querySelector(`[data-tab="${activeTab}"]`)?.hidden) document.querySelector('[data-tab="tab-map"]').click();
+  if (document.querySelector(`[data-tab="${activeTab}"]`)?.hidden) showTab("tab-map");
   updateResponsiveTabs();
 }
 
@@ -1888,28 +2346,170 @@ async function loadCountryScopedSeasons() {
   if (country === countryFilter.value) fillSeasonFilter(seasons); // ignore a reply for a country no longer selected
 }
 
-countryFilter.addEventListener("change", async () => {
+// A new country, or a new language, renames every control and reloads the season list.
+async function changeCountryOrLanguage() {
   applyCountryLanguageKit(countryFilter.value);
+  fillCountryFilter();
   try {
     await loadCountryScopedSeasons();
   } catch (error) {
     console.error("Failed to load seasons:", error); // refresh() below shows the error to the user
   }
+  syncUrl(true);
   await refresh();
+}
+countryFilter.addEventListener("change", () => {
+  seasonFilter.value = "all"; // a season from the previous country
+  forgetChoices();
+  changeCountryOrLanguage();
 });
 
-if (languageModeToggle) {
-  languageModeToggle.checked = useCountryLanguageUi;
-  languageModeToggle.addEventListener("change", async () => {
-    useCountryLanguageUi = Boolean(languageModeToggle.checked);
-    applyCountryLanguageKit(countryFilter.value);
-    await refresh();
+languageModeToggle.addEventListener("change", () => {
+  useCountryLanguageUi = languageModeToggle.checked;
+  changeCountryOrLanguage();
+});
+
+[seasonFilter, roleFilter, outcomeFilter].forEach((el) => {
+  el.addEventListener("change", () => {
+    if (el === seasonFilter) forgetChoices();
+    syncUrl(true);
+    refresh();
+  });
+});
+
+/* ==========================================================================
+   Type-to-filter fields: a long <select> gets a text field that opens the full list and narrows it as
+   you type. The select stays, hidden, as the value every view reads and writes.
+   ========================================================================== */
+const comboList = document.createElement("ul");
+comboList.id = "comboList";
+comboList.setAttribute("role", "listbox");
+comboList.popover = "manual"; // the top layer, so no scrolling column cuts the list off
+document.body.append(comboList);
+let combo = null; // the open field: { input, select, sync, matches, active }
+
+function typeahead(select) {
+  const box = document.createElement("span");
+  box.className = "combo";
+  const input = document.createElement("input");
+  input.id = `${select.id}Input`;
+  Object.entries({ type: "text", role: "combobox", autocomplete: "off", spellcheck: "false", "aria-autocomplete": "list", "aria-expanded": "false", "aria-controls": "comboList" })
+    .forEach(([name, value]) => input.setAttribute(name, value));
+  const labelText = select.closest("label")?.querySelector("span[id]");
+  if (labelText) input.setAttribute("aria-labelledby", labelText.id);
+  select.before(box);
+  box.append(input, select);
+  select.hidden = true;
+
+  // The field shows the chosen option, however the select came by it.
+  const sync = () => { if (combo?.input !== input) input.value = input.title = select.selectedOptions[0]?.textContent ?? ""; };
+  const native = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
+  Object.defineProperty(select, "value", {
+    configurable: true,
+    get() { return native.get.call(this); },
+    set(value) { native.set.call(this, value); sync(); }
+  });
+  new MutationObserver(sync).observe(select, { childList: true });
+  sync();
+
+  const open = (query = "") => {
+    if (combo?.input !== input) {
+      combo = { input, select, sync };
+      input.setAttribute("aria-expanded", "true");
+      comboList.showPopover();
+    }
+    fillCombo(query);
+  };
+  input.addEventListener("focus", () => input.select());
+  input.addEventListener("click", () => { if (combo) return; input.select(); open(); });
+  input.addEventListener("input", () => open(input.value));
+  input.addEventListener("blur", closeCombo);
+  input.addEventListener("keydown", (event) => {
+    const step = { ArrowDown: 1, ArrowUp: -1, PageDown: 10, PageUp: -10 }[event.key];
+    if (step) {
+      event.preventDefault();
+      if (!combo) open();
+      else activateOption(combo.active + step);
+    } else if (event.key === "Enter" && combo) {
+      event.preventDefault();
+      chooseOption(combo.active);
+    } else if (event.key === "Escape" && combo) {
+      event.preventDefault();
+      closeCombo();
+      input.select();
+    }
   });
 }
 
-[seasonFilter, roleFilter, outcomeFilter].forEach((el) => {
-  el.addEventListener("change", refresh);
+// Every word typed must appear, in any order. A country also answers to its English name.
+function fillCombo(query) {
+  const words = fold(query).split(/\s+/).filter(Boolean);
+  combo.matches = [...combo.select.options].filter((option) => {
+    const text = fold(`${option.textContent} ${option.dataset.search ?? ""}`);
+    return words.every((word) => text.includes(word));
+  });
+  comboList.innerHTML = combo.matches.length
+    ? combo.matches.map((option, i) => `<li role="option" id="combo-${i}" aria-selected="false"${option.selected ? ' class="current"' : ""}>${esc(option.textContent)}</li>`).join("")
+    : `<li role="option" aria-disabled="true" aria-selected="false">${esc(tr("noOptionMatches").replace("{q}", query.trim()))}</li>`;
+  placeCombo();
+  activateOption(words.length ? 0 : combo.matches.findIndex((option) => option.selected));
+}
+
+function activateOption(index) {
+  if (!combo.matches.length) {
+    combo.input.removeAttribute("aria-activedescendant");
+    return;
+  }
+  comboList.querySelector('[aria-selected="true"]')?.setAttribute("aria-selected", "false");
+  combo.active = Math.max(0, Math.min(combo.matches.length - 1, index));
+  const item = comboList.children[combo.active];
+  item.setAttribute("aria-selected", "true");
+  item.scrollIntoView({ block: "nearest" });
+  combo.input.setAttribute("aria-activedescendant", item.id);
+}
+
+function chooseOption(index) {
+  const { select, matches } = combo;
+  const option = matches[index];
+  if (!option) return;
+  const changed = !option.selected;
+  option.selected = true;
+  closeCombo();
+  if (changed) select.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
+function closeCombo() {
+  if (!combo) return;
+  const { input, sync } = combo;
+  combo = null;
+  comboList.hidePopover();
+  input.setAttribute("aria-expanded", "false");
+  input.removeAttribute("aria-activedescendant");
+  sync();
+}
+
+// Under the field, or above it when there is more room there; always inside the window.
+function placeCombo() {
+  if (!combo) return;
+  const field = combo.input.getBoundingClientRect();
+  const height = window.visualViewport?.height ?? window.innerHeight;
+  const [above, below] = [field.top - 12, height - field.bottom - 12];
+  const up = below < 220 && above > below;
+  Object.assign(comboList.style, { minWidth: `${field.width}px`, maxHeight: `${Math.min(360, up ? above : below)}px` });
+  const width = comboList.offsetWidth;
+  const start = document.documentElement.dir === "rtl" ? field.right - width : field.left;
+  comboList.style.left = `${Math.max(8, Math.min(document.documentElement.clientWidth - width - 8, start))}px`;
+  comboList.style.top = up ? "auto" : `${field.bottom + 4}px`;
+  comboList.style.bottom = up ? `${window.innerHeight - field.top + 4}px` : "auto";
+}
+window.addEventListener("scroll", placeCombo, { capture: true, passive: true });
+window.addEventListener("resize", placeCombo);
+comboList.addEventListener("mousedown", (event) => event.preventDefault()); // keeps focus in the field
+comboList.addEventListener("click", (event) => {
+  const item = event.target.closest("li");
+  if (item && combo) chooseOption([...comboList.children].indexOf(item));
 });
+[countryFilter, seasonFilter, timelinePlayerSelect, graphSeasonSelect].forEach(typeahead);
 
 // Redraw once the window stops resizing: each redraw rebuilds the map, re-fetches the
 // leaderboard or restarts the graph simulation, which is too heavy to run per resize event.
@@ -1917,10 +2517,9 @@ let resizeTimer;
 window.addEventListener("resize", () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => {
-    if (activeTab === "tab-map") renderMap(currentContestants);
-    if (activeTab === "tab-leaderboard") loadAndRenderLeaderboard();
-    if (activeTab === "tab-graph") loadAndRenderSocialGraph();
-    if (activeTab === "tab-voting") loadAndRenderVotingAnalytics(); // re-seats the round table for the new size
+    if (combo) return; // a phone's keyboard opening: redrawing would take away the field being typed in
+    // The voting view re-seats the round table for the new size.
+    if (["tab-map", "tab-leaderboard", "tab-graph", "tab-voting"].includes(activeTab)) handleTabActivation(activeTab);
   }, 200);
 });
 
@@ -1929,11 +2528,12 @@ window.addEventListener("resize", () => {
     const [countries, languageKitsPayload, geo] = await Promise.all([
       jsonFetch("/api/countries"),
       jsonFetch("/api/language-kits"),
-      // Pinned to a commit so upstream changes to the repo cannot break the map.
-      jsonFetch("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/8f12759d589c09248d841795293be9197308531b/DATA/world.geojson")
+      // Country shapes (Natural Earth, public domain, via the D3 Graph Gallery) ship with the app.
+      jsonFetch("/data/world.geojson")
     ]);
 
-    worldGeoJson = geo;
+    // Nobody comes from Antarctica, and it would take a fifth of the world map.
+    worldGeoJson = { ...geo, features: geo.features.filter((feature) => feature.properties.name !== "Antarctica") };
     const languageKits = Array.isArray(languageKitsPayload) ? languageKitsPayload : [];
     languageKits.forEach((kit) => {
       if (kit && kit.country) {
@@ -1944,14 +2544,7 @@ window.addEventListener("resize", () => {
       }
     });
     fillCountryFilter(countries);
-
-    if (countries.length > 0) {
-      countryFilter.value = countries[0];
-      applyCountryLanguageKit(countryFilter.value);
-    }
-
-    await loadCountryScopedSeasons();
-    await refresh();
+    await applyUrl();
   } catch (error) {
     console.error("Failed to initialize app:", error);
     profilePanel.innerHTML = `<div class="profile-empty">${tr("appLoadError")}</div>`;

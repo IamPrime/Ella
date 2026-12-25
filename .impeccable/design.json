@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-17T01:53:45.258Z",
+  "generatedAt": "2026-12-24T23:06:14.502Z",
   "title": "Design System: Ella",
   "extensions": {
     "colorMeta": {
@@ -8,80 +8,80 @@
         "role": "neutral",
         "displayName": "Header Black",
         "canonical": "#121315",
-        "oklch": "oklch(30.0% 0.030 56)",
+        "oklch": "oklch(18.6% 0.004 264)",
         "tonalRamp": [
-          "oklch(15% 0.012 56)",
-          "oklch(25% 0.028 56)",
-          "oklch(35% 0.028 56)",
-          "oklch(45% 0.024 56)",
-          "oklch(55% 0.020 56)",
-          "oklch(65% 0.016 56)",
-          "oklch(80% 0.009 56)",
-          "oklch(95% 0.004 56)"
+          "oklch(15% 0.004 264)",
+          "oklch(25% 0.004 264)",
+          "oklch(35% 0.003 264)",
+          "oklch(45% 0.003 264)",
+          "oklch(55% 0.002 264)",
+          "oklch(65% 0.002 264)",
+          "oklch(80% 0.001 264)",
+          "oklch(95% 0.000 264)"
         ]
       },
       "shell-2": {
         "role": "neutral",
         "displayName": "Rail Black",
         "canonical": "#181a1d",
-        "oklch": "oklch(34.4% 0.042 54)",
+        "oklch": "oklch(21.7% 0.007 258)",
         "tonalRamp": [
-          "oklch(15% 0.015 54)",
-          "oklch(25% 0.036 54)",
-          "oklch(35% 0.041 54)",
-          "oklch(45% 0.035 54)",
-          "oklch(55% 0.030 54)",
-          "oklch(65% 0.024 54)",
-          "oklch(80% 0.015 54)",
-          "oklch(95% 0.005 54)"
+          "oklch(15% 0.005 258)",
+          "oklch(25% 0.006 258)",
+          "oklch(35% 0.006 258)",
+          "oklch(45% 0.005 258)",
+          "oklch(55% 0.004 258)",
+          "oklch(65% 0.003 258)",
+          "oklch(80% 0.002 258)",
+          "oklch(95% 0.000 258)"
         ]
       },
       "shell-deep": {
         "role": "neutral",
         "displayName": "Deep Black",
         "canonical": "#0e0f11",
-        "oklch": "oklch(26.5% 0.026 56)",
+        "oklch": "oklch(16.8% 0.004 264)",
         "tonalRamp": [
-          "oklch(15% 0.011 56)",
-          "oklch(25% 0.025 56)",
-          "oklch(35% 0.023 56)",
-          "oklch(45% 0.019 56)",
-          "oklch(55% 0.015 56)",
-          "oklch(65% 0.012 56)",
-          "oklch(80% 0.006 56)",
-          "oklch(95% 0.003 56)"
+          "oklch(15% 0.004 264)",
+          "oklch(25% 0.004 264)",
+          "oklch(35% 0.003 264)",
+          "oklch(45% 0.003 264)",
+          "oklch(55% 0.002 264)",
+          "oklch(65% 0.002 264)",
+          "oklch(80% 0.001 264)",
+          "oklch(95% 0.000 264)"
         ]
       },
       "shell-line": {
         "role": "neutral",
         "displayName": "Shell Line",
         "canonical": "#34383d",
-        "oklch": "oklch(44.4% 0.051 55)",
+        "oklch": "oklch(33.9% 0.010 254)",
         "tonalRamp": [
-          "oklch(15% 0.015 55)",
-          "oklch(25% 0.037 55)",
-          "oklch(35% 0.045 55)",
-          "oklch(45% 0.051 55)",
-          "oklch(55% 0.044 55)",
-          "oklch(65% 0.036 55)",
-          "oklch(80% 0.026 55)",
-          "oklch(95% 0.007 55)"
+          "oklch(15% 0.005 254)",
+          "oklch(25% 0.008 254)",
+          "oklch(35% 0.010 254)",
+          "oklch(45% 0.009 254)",
+          "oklch(55% 0.007 254)",
+          "oklch(65% 0.005 254)",
+          "oklch(80% 0.003 254)",
+          "oklch(95% 0.001 254)"
         ]
       },
       "shell-edge": {
         "role": "neutral",
         "displayName": "Slate Frame",
         "canonical": "#464c53",
-        "oklch": "oklch(43.9% 0.058 57)",
+        "oklch": "oklch(41.4% 0.014 252)",
         "tonalRamp": [
-          "oklch(15% 0.017 57)",
-          "oklch(25% 0.043 57)",
-          "oklch(35% 0.051 57)",
-          "oklch(45% 0.057 57)",
-          "oklch(55% 0.049 57)",
-          "oklch(65% 0.041 57)",
-          "oklch(80% 0.029 57)",
-          "oklch(95% 0.008 57)"
+          "oklch(15% 0.005 252)",
+          "oklch(25% 0.009 252)",
+          "oklch(35% 0.012 252)",
+          "oklch(45% 0.013 252)",
+          "oklch(55% 0.011 252)",
+          "oklch(65% 0.008 252)",
+          "oklch(80% 0.005 252)",
+          "oklch(95% 0.001 252)"
         ]
       },
       "bg": {
@@ -90,14 +90,14 @@
         "canonical": "#1e2124",
         "oklch": "oklch(24.6% 0.007 248)",
         "tonalRamp": [
-          "oklch(15% 0.003 248)",
+          "oklch(15% 0.004 248)",
           "oklch(25% 0.007 248)",
           "oklch(35% 0.006 248)",
           "oklch(45% 0.005 248)",
           "oklch(55% 0.004 248)",
           "oklch(65% 0.003 248)",
           "oklch(80% 0.002 248)",
-          "oklch(95% 0.001 248)"
+          "oklch(95% 0.000 248)"
         ]
       },
       "surface": {
@@ -106,8 +106,8 @@
         "canonical": "#2a2e32",
         "oklch": "oklch(29.9% 0.009 248)",
         "tonalRamp": [
-          "oklch(15% 0.004 248)",
-          "oklch(25% 0.009 248)",
+          "oklch(15% 0.005 248)",
+          "oklch(25% 0.008 248)",
           "oklch(35% 0.009 248)",
           "oklch(45% 0.007 248)",
           "oklch(55% 0.006 248)",
@@ -122,13 +122,13 @@
         "canonical": "#24282c",
         "oklch": "oklch(27.4% 0.009 248)",
         "tonalRamp": [
-          "oklch(15% 0.004 248)",
+          "oklch(15% 0.005 248)",
           "oklch(25% 0.009 248)",
           "oklch(35% 0.008 248)",
           "oklch(45% 0.007 248)",
           "oklch(55% 0.006 248)",
-          "oklch(65% 0.004 248)",
-          "oklch(80% 0.002 248)",
+          "oklch(65% 0.005 248)",
+          "oklch(80% 0.003 248)",
           "oklch(95% 0.001 248)"
         ]
       },
@@ -138,13 +138,13 @@
         "canonical": "#30353a",
         "oklch": "oklch(32.6% 0.011 248)",
         "tonalRamp": [
-          "oklch(15% 0.004 248)",
-          "oklch(25% 0.010 248)",
+          "oklch(15% 0.005 248)",
+          "oklch(25% 0.009 248)",
           "oklch(35% 0.011 248)",
           "oklch(45% 0.009 248)",
           "oklch(55% 0.008 248)",
           "oklch(65% 0.006 248)",
-          "oklch(80% 0.004 248)",
+          "oklch(80% 0.003 248)",
           "oklch(95% 0.001 248)"
         ]
       },
@@ -154,8 +154,8 @@
         "canonical": "#2f3438",
         "oklch": "oklch(32.2% 0.010 242)",
         "tonalRamp": [
-          "oklch(15% 0.004 242)",
-          "oklch(25% 0.009 242)",
+          "oklch(15% 0.005 242)",
+          "oklch(25% 0.008 242)",
           "oklch(35% 0.010 242)",
           "oklch(45% 0.008 242)",
           "oklch(55% 0.007 242)",
@@ -170,13 +170,13 @@
         "canonical": "#33383d",
         "oklch": "oklch(33.8% 0.011 248)",
         "tonalRamp": [
-          "oklch(15% 0.004 248)",
-          "oklch(25% 0.010 248)",
+          "oklch(15% 0.005 248)",
+          "oklch(25% 0.008 248)",
           "oklch(35% 0.011 248)",
           "oklch(45% 0.009 248)",
           "oklch(55% 0.008 248)",
           "oklch(65% 0.006 248)",
-          "oklch(80% 0.004 248)",
+          "oklch(80% 0.003 248)",
           "oklch(95% 0.001 248)"
         ]
       },
@@ -187,12 +187,12 @@
         "oklch": "oklch(36.9% 0.011 248)",
         "tonalRamp": [
           "oklch(15% 0.004 248)",
-          "oklch(25% 0.009 248)",
-          "oklch(35% 0.011 248)",
-          "oklch(45% 0.010 248)",
+          "oklch(25% 0.007 248)",
+          "oklch(35% 0.010 248)",
+          "oklch(45% 0.009 248)",
           "oklch(55% 0.008 248)",
-          "oklch(65% 0.007 248)",
-          "oklch(80% 0.004 248)",
+          "oklch(65% 0.006 248)",
+          "oklch(80% 0.003 248)",
           "oklch(95% 0.001 248)"
         ]
       },
@@ -203,13 +203,13 @@
         "oklch": "oklch(42.8% 0.013 248)",
         "tonalRamp": [
           "oklch(15% 0.004 248)",
-          "oklch(25% 0.009 248)",
-          "oklch(35% 0.011 248)",
+          "oklch(25% 0.007 248)",
+          "oklch(35% 0.010 248)",
           "oklch(45% 0.012 248)",
           "oklch(55% 0.010 248)",
-          "oklch(65% 0.009 248)",
-          "oklch(80% 0.006 248)",
-          "oklch(95% 0.002 248)"
+          "oklch(65% 0.008 248)",
+          "oklch(80% 0.004 248)",
+          "oklch(95% 0.001 248)"
         ]
       },
       "tooltip-bg": {
@@ -218,14 +218,14 @@
         "canonical": "#0f1113",
         "oklch": "oklch(17.6% 0.005 248)",
         "tonalRamp": [
-          "oklch(15% 0.003 248)",
+          "oklch(15% 0.004 248)",
           "oklch(25% 0.005 248)",
           "oklch(35% 0.004 248)",
-          "oklch(45% 0.003 248)",
+          "oklch(45% 0.004 248)",
           "oklch(55% 0.003 248)",
           "oklch(65% 0.002 248)",
           "oklch(80% 0.001 248)",
-          "oklch(95% 0.001 248)"
+          "oklch(95% 0.000 248)"
         ]
       },
       "ink-strong": {
@@ -236,12 +236,12 @@
         "tonalRamp": [
           "oklch(15% 0.001 95)",
           "oklch(25% 0.001 95)",
-          "oklch(35% 0.001 95)",
-          "oklch(45% 0.001 95)",
-          "oklch(55% 0.002 95)",
-          "oklch(65% 0.003 95)",
+          "oklch(35% 0.002 95)",
+          "oklch(45% 0.002 95)",
+          "oklch(55% 0.003 95)",
+          "oklch(65% 0.004 95)",
           "oklch(80% 0.004 95)",
-          "oklch(95% 0.003 95)"
+          "oklch(95% 0.005 95)"
         ]
       },
       "ink": {
@@ -252,12 +252,12 @@
         "tonalRamp": [
           "oklch(15% 0.001 97)",
           "oklch(25% 0.002 97)",
-          "oklch(35% 0.002 97)",
-          "oklch(45% 0.002 97)",
-          "oklch(55% 0.003 97)",
-          "oklch(65% 0.004 97)",
-          "oklch(80% 0.005 97)",
-          "oklch(95% 0.003 97)"
+          "oklch(35% 0.003 97)",
+          "oklch(45% 0.003 97)",
+          "oklch(55% 0.004 97)",
+          "oklch(65% 0.005 97)",
+          "oklch(80% 0.006 97)",
+          "oklch(95% 0.006 97)"
         ]
       },
       "ink-2": {
@@ -267,13 +267,13 @@
         "oklch": "oklch(86.7% 0.013 92)",
         "tonalRamp": [
           "oklch(15% 0.002 92)",
-          "oklch(25% 0.003 92)",
-          "oklch(35% 0.004 92)",
-          "oklch(45% 0.005 92)",
-          "oklch(55% 0.007 92)",
-          "oklch(65% 0.009 92)",
-          "oklch(80% 0.011 92)",
-          "oklch(95% 0.006 92)"
+          "oklch(25% 0.004 92)",
+          "oklch(35% 0.005 92)",
+          "oklch(45% 0.007 92)",
+          "oklch(55% 0.008 92)",
+          "oklch(65% 0.010 92)",
+          "oklch(80% 0.012 92)",
+          "oklch(95% 0.005 92)"
         ]
       },
       "ink-3": {
@@ -283,13 +283,13 @@
         "oklch": "oklch(81.1% 0.013 92)",
         "tonalRamp": [
           "oklch(15% 0.002 92)",
-          "oklch(25% 0.003 92)",
-          "oklch(35% 0.005 92)",
-          "oklch(45% 0.006 92)",
-          "oklch(55% 0.008 92)",
+          "oklch(25% 0.004 92)",
+          "oklch(35% 0.006 92)",
+          "oklch(45% 0.007 92)",
+          "oklch(55% 0.009 92)",
           "oklch(65% 0.010 92)",
           "oklch(80% 0.013 92)",
-          "oklch(95% 0.005 92)"
+          "oklch(95% 0.003 92)"
         ]
       },
       "muted": {
@@ -298,30 +298,30 @@
         "canonical": "#b3b0a7",
         "oklch": "oklch(75.7% 0.013 92)",
         "tonalRamp": [
-          "oklch(15% 0.002 92)",
+          "oklch(15% 0.003 92)",
           "oklch(25% 0.004 92)",
           "oklch(35% 0.006 92)",
-          "oklch(45% 0.007 92)",
-          "oklch(55% 0.009 92)",
+          "oklch(45% 0.008 92)",
+          "oklch(55% 0.010 92)",
           "oklch(65% 0.011 92)",
-          "oklch(80% 0.012 92)",
-          "oklch(95% 0.005 92)"
+          "oklch(80% 0.011 92)",
+          "oklch(95% 0.003 92)"
         ]
       },
       "accent": {
         "role": "primary",
         "displayName": "Candle Gold",
         "canonical": "#e3b04a",
-        "oklch": "oklch(76.6% 0.129 75)",
+        "oklch": "oklch(78.5% 0.131 82)",
         "tonalRamp": [
-          "oklch(15% 0.016 75)",
-          "oklch(25% 0.036 75)",
-          "oklch(35% 0.054 75)",
-          "oklch(45% 0.072 75)",
-          "oklch(55% 0.090 75)",
-          "oklch(65% 0.108 75)",
-          "oklch(80% 0.123 75)",
-          "oklch(95% 0.048 75)"
+          "oklch(15% 0.025 82)",
+          "oklch(25% 0.042 82)",
+          "oklch(35% 0.059 82)",
+          "oklch(45% 0.075 82)",
+          "oklch(55% 0.092 82)",
+          "oklch(65% 0.109 82)",
+          "oklch(80% 0.123 82)",
+          "oklch(95% 0.031 82)"
         ]
       },
       "on-accent": {
@@ -330,14 +330,14 @@
         "canonical": "#1e2124",
         "oklch": "oklch(24.6% 0.007 248)",
         "tonalRamp": [
-          "oklch(15% 0.003 248)",
+          "oklch(15% 0.004 248)",
           "oklch(25% 0.007 248)",
           "oklch(35% 0.006 248)",
           "oklch(45% 0.005 248)",
           "oklch(55% 0.004 248)",
           "oklch(65% 0.003 248)",
           "oklch(80% 0.002 248)",
-          "oklch(95% 0.001 248)"
+          "oklch(95% 0.000 248)"
         ]
       },
       "role-faithful": {
@@ -346,14 +346,14 @@
         "canonical": "#7d9bb8",
         "oklch": "oklch(67.7% 0.055 248)",
         "tonalRamp": [
-          "oklch(15% 0.007 248)",
-          "oklch(25% 0.022 248)",
-          "oklch(35% 0.030 248)",
-          "oklch(45% 0.037 248)",
-          "oklch(55% 0.045 248)",
-          "oklch(65% 0.053 248)",
-          "oklch(80% 0.045 248)",
-          "oklch(95% 0.017 248)"
+          "oklch(15% 0.012 248)",
+          "oklch(25% 0.020 248)",
+          "oklch(35% 0.028 248)",
+          "oklch(45% 0.036 248)",
+          "oklch(55% 0.044 248)",
+          "oklch(65% 0.052 248)",
+          "oklch(80% 0.034 248)",
+          "oklch(95% 0.008 248)"
         ]
       },
       "role-traitor": {
@@ -362,14 +362,14 @@
         "canonical": "#d0454c",
         "oklch": "oklch(58.8% 0.175 22)",
         "tonalRamp": [
-          "oklch(15% 0.034 22)",
-          "oklch(25% 0.092 22)",
-          "oklch(35% 0.117 22)",
-          "oklch(45% 0.141 22)",
-          "oklch(55% 0.166 22)",
-          "oklch(65% 0.160 22)",
-          "oklch(80% 0.123 22)",
-          "oklch(95% 0.043 22)"
+          "oklch(15% 0.045 22)",
+          "oklch(25% 0.074 22)",
+          "oklch(35% 0.104 22)",
+          "oklch(45% 0.134 22)",
+          "oklch(55% 0.164 22)",
+          "oklch(65% 0.148 22)",
+          "oklch(80% 0.085 22)",
+          "oklch(95% 0.021 22)"
         ]
       },
       "role-unknown": {
@@ -378,14 +378,14 @@
         "canonical": "#8a8f94",
         "oklch": "oklch(64.7% 0.009 248)",
         "tonalRamp": [
-          "oklch(15% 0.001 248)",
+          "oklch(15% 0.002 248)",
           "oklch(25% 0.004 248)",
-          "oklch(35% 0.006 248)",
+          "oklch(35% 0.005 248)",
           "oklch(45% 0.007 248)",
           "oklch(55% 0.008 248)",
           "oklch(65% 0.009 248)",
-          "oklch(80% 0.007 248)",
-          "oklch(95% 0.003 248)"
+          "oklch(80% 0.005 248)",
+          "oklch(95% 0.001 248)"
         ]
       },
       "tint-faithful": {
@@ -394,14 +394,14 @@
         "canonical": "#263544",
         "oklch": "oklch(32.2% 0.033 249)",
         "tonalRamp": [
-          "oklch(15% 0.013 249)",
-          "oklch(25% 0.030 249)",
+          "oklch(15% 0.016 249)",
+          "oklch(25% 0.026 249)",
           "oklch(35% 0.032 249)",
           "oklch(45% 0.027 249)",
-          "oklch(55% 0.023 249)",
-          "oklch(65% 0.018 249)",
-          "oklch(80% 0.011 249)",
-          "oklch(95% 0.004 249)"
+          "oklch(55% 0.022 249)",
+          "oklch(65% 0.017 249)",
+          "oklch(80% 0.010 249)",
+          "oklch(95% 0.002 249)"
         ]
       },
       "ink-faithful": {
@@ -410,14 +410,14 @@
         "canonical": "#b5cbe0",
         "oklch": "oklch(83.2% 0.038 247)",
         "tonalRamp": [
-          "oklch(15% 0.005 247)",
-          "oklch(25% 0.009 247)",
-          "oklch(35% 0.012 247)",
-          "oklch(45% 0.018 247)",
-          "oklch(55% 0.023 247)",
-          "oklch(65% 0.028 247)",
+          "oklch(15% 0.007 247)",
+          "oklch(25% 0.011 247)",
+          "oklch(35% 0.016 247)",
+          "oklch(45% 0.021 247)",
+          "oklch(55% 0.025 247)",
+          "oklch(65% 0.030 247)",
           "oklch(80% 0.036 247)",
-          "oklch(95% 0.016 247)"
+          "oklch(95% 0.011 247)"
         ]
       },
       "tint-traitor": {
@@ -426,14 +426,14 @@
         "canonical": "#3d2427",
         "oklch": "oklch(29.3% 0.038 12)",
         "tonalRamp": [
-          "oklch(15% 0.015 12)",
-          "oklch(25% 0.036 12)",
+          "oklch(15% 0.020 12)",
+          "oklch(25% 0.033 12)",
           "oklch(35% 0.035 12)",
           "oklch(45% 0.030 12)",
-          "oklch(55% 0.025 12)",
+          "oklch(55% 0.024 12)",
           "oklch(65% 0.019 12)",
           "oklch(80% 0.011 12)",
-          "oklch(95% 0.005 12)"
+          "oklch(95% 0.003 12)"
         ]
       },
       "ink-traitor": {
@@ -442,14 +442,14 @@
         "canonical": "#f2a0a4",
         "oklch": "oklch(78.8% 0.098 16)",
         "tonalRamp": [
-          "oklch(15% 0.012 16)",
-          "oklch(25% 0.024 16)",
-          "oklch(35% 0.038 16)",
-          "oklch(45% 0.052 16)",
-          "oklch(55% 0.065 16)",
-          "oklch(65% 0.079 16)",
-          "oklch(80% 0.096 16)",
-          "oklch(95% 0.038 16)"
+          "oklch(15% 0.019 16)",
+          "oklch(25% 0.031 16)",
+          "oklch(35% 0.044 16)",
+          "oklch(45% 0.056 16)",
+          "oklch(55% 0.068 16)",
+          "oklch(65% 0.081 16)",
+          "oklch(80% 0.092 16)",
+          "oklch(95% 0.023 16)"
         ]
       },
       "tint-winner": {
@@ -458,14 +458,14 @@
         "canonical": "#3b3320",
         "oklch": "oklch(32.4% 0.033 88)",
         "tonalRamp": [
-          "oklch(15% 0.012 88)",
-          "oklch(25% 0.030 88)",
+          "oklch(15% 0.015 88)",
+          "oklch(25% 0.025 88)",
           "oklch(35% 0.032 88)",
           "oklch(45% 0.027 88)",
-          "oklch(55% 0.023 88)",
-          "oklch(65% 0.018 88)",
-          "oklch(80% 0.011 88)",
-          "oklch(95% 0.004 88)"
+          "oklch(55% 0.022 88)",
+          "oklch(65% 0.017 88)",
+          "oklch(80% 0.010 88)",
+          "oklch(95% 0.002 88)"
         ]
       },
       "ink-winner": {
@@ -474,46 +474,14 @@
         "canonical": "#ecd27a",
         "oklch": "oklch(86.7% 0.112 93)",
         "tonalRamp": [
-          "oklch(15% 0.014 93)",
-          "oklch(25% 0.028 93)",
-          "oklch(35% 0.031 93)",
-          "oklch(45% 0.047 93)",
-          "oklch(55% 0.062 93)",
-          "oklch(65% 0.078 93)",
-          "oklch(80% 0.102 93)",
-          "oklch(95% 0.050 93)"
-        ]
-      },
-      "tint-event": {
-        "role": "secondary",
-        "displayName": "Event Tint",
-        "canonical": "#2e2a40",
-        "oklch": "oklch(29.9% 0.040 292)",
-        "tonalRamp": [
-          "oklch(15% 0.016 292)",
-          "oklch(25% 0.037 292)",
-          "oklch(35% 0.037 292)",
-          "oklch(45% 0.031 292)",
-          "oklch(55% 0.026 292)",
-          "oklch(65% 0.020 292)",
-          "oklch(80% 0.012 292)",
-          "oklch(95% 0.005 292)"
-        ]
-      },
-      "ink-event": {
-        "role": "secondary",
-        "displayName": "Event Ink",
-        "canonical": "#c3b6f0",
-        "oklch": "oklch(80.7% 0.082 295)",
-        "tonalRamp": [
-          "oklch(15% 0.010 295)",
-          "oklch(25% 0.020 295)",
-          "oklch(35% 0.030 295)",
-          "oklch(45% 0.041 295)",
-          "oklch(55% 0.052 295)",
-          "oklch(65% 0.064 295)",
-          "oklch(80% 0.081 295)",
-          "oklch(95% 0.033 295)"
+          "oklch(15% 0.019 93)",
+          "oklch(25% 0.032 93)",
+          "oklch(35% 0.045 93)",
+          "oklch(45% 0.058 93)",
+          "oklch(55% 0.071 93)",
+          "oklch(65% 0.084 93)",
+          "oklch(80% 0.103 93)",
+          "oklch(95% 0.042 93)"
         ]
       },
       "winner-ring": {
@@ -522,14 +490,14 @@
         "canonical": "#e9cf6a",
         "oklch": "oklch(85.6% 0.125 95)",
         "tonalRamp": [
-          "oklch(15% 0.016 95)",
-          "oklch(25% 0.031 95)",
-          "oklch(35% 0.036 95)",
-          "oklch(45% 0.054 95)",
-          "oklch(55% 0.071 95)",
-          "oklch(65% 0.089 95)",
-          "oklch(80% 0.115 95)",
-          "oklch(95% 0.054 95)"
+          "oklch(15% 0.022 95)",
+          "oklch(25% 0.036 95)",
+          "oklch(35% 0.051 95)",
+          "oklch(45% 0.065 95)",
+          "oklch(55% 0.080 95)",
+          "oklch(65% 0.095 95)",
+          "oklch(80% 0.116 95)",
+          "oklch(95% 0.043 95)"
         ]
       },
       "point-stroke": {
@@ -540,12 +508,12 @@
         "tonalRamp": [
           "oklch(15% 0.001 97)",
           "oklch(25% 0.002 97)",
-          "oklch(35% 0.002 97)",
-          "oklch(45% 0.002 97)",
-          "oklch(55% 0.003 97)",
-          "oklch(65% 0.004 97)",
-          "oklch(80% 0.005 97)",
-          "oklch(95% 0.003 97)"
+          "oklch(35% 0.003 97)",
+          "oklch(45% 0.003 97)",
+          "oklch(55% 0.004 97)",
+          "oklch(65% 0.005 97)",
+          "oklch(80% 0.006 97)",
+          "oklch(95% 0.006 97)"
         ]
       },
       "out-murder": {
@@ -554,14 +522,14 @@
         "canonical": "#a78bdb",
         "oklch": "oklch(69.3% 0.118 299)",
         "tonalRamp": [
-          "oklch(15% 0.015 299)",
-          "oklch(25% 0.045 299)",
-          "oklch(35% 0.061 299)",
-          "oklch(45% 0.078 299)",
+          "oklch(15% 0.026 299)",
+          "oklch(25% 0.043 299)",
+          "oklch(35% 0.060 299)",
+          "oklch(45% 0.077 299)",
           "oklch(55% 0.094 299)",
           "oklch(65% 0.111 299)",
-          "oklch(80% 0.100 299)",
-          "oklch(95% 0.038 299)"
+          "oklch(80% 0.077 299)",
+          "oklch(95% 0.019 299)"
         ]
       },
       "out-banishment": {
@@ -570,14 +538,14 @@
         "canonical": "#d4824a",
         "oklch": "oklch(68.3% 0.124 53)",
         "tonalRamp": [
-          "oklch(15% 0.016 53)",
-          "oklch(25% 0.049 53)",
-          "oklch(35% 0.066 53)",
-          "oklch(45% 0.084 53)",
-          "oklch(55% 0.101 53)",
+          "oklch(15% 0.027 53)",
+          "oklch(25% 0.045 53)",
+          "oklch(35% 0.064 53)",
+          "oklch(45% 0.082 53)",
+          "oklch(55% 0.100 53)",
           "oklch(65% 0.118 53)",
-          "oklch(80% 0.104 53)",
-          "oklch(95% 0.039 53)"
+          "oklch(80% 0.078 53)",
+          "oklch(95% 0.020 53)"
         ]
       },
       "out-quit": {
@@ -586,14 +554,14 @@
         "canonical": "#8a929a",
         "oklch": "oklch(65.6% 0.015 248)",
         "tonalRamp": [
-          "oklch(15% 0.002 248)",
-          "oklch(25% 0.007 248)",
-          "oklch(35% 0.009 248)",
-          "oklch(45% 0.011 248)",
+          "oklch(15% 0.003 248)",
+          "oklch(25% 0.006 248)",
+          "oklch(35% 0.008 248)",
+          "oklch(45% 0.010 248)",
           "oklch(55% 0.013 248)",
           "oklch(65% 0.015 248)",
-          "oklch(80% 0.012 248)",
-          "oklch(95% 0.004 248)"
+          "oklch(80% 0.009 248)",
+          "oklch(95% 0.002 248)"
         ]
       },
       "out-removed": {
@@ -603,13 +571,13 @@
         "oklch": "oklch(56.6% 0.017 251)",
         "tonalRamp": [
           "oklch(15% 0.004 251)",
-          "oklch(25% 0.009 251)",
-          "oklch(35% 0.012 251)",
-          "oklch(45% 0.014 251)",
-          "oklch(55% 0.017 251)",
-          "oklch(65% 0.015 251)",
-          "oklch(80% 0.011 251)",
-          "oklch(95% 0.004 251)"
+          "oklch(25% 0.007 251)",
+          "oklch(35% 0.010 251)",
+          "oklch(45% 0.013 251)",
+          "oklch(55% 0.016 251)",
+          "oklch(65% 0.014 251)",
+          "oklch(80% 0.008 251)",
+          "oklch(95% 0.002 251)"
         ]
       },
       "out-eliminated": {
@@ -618,14 +586,14 @@
         "canonical": "#b4bcc4",
         "oklch": "oklch(79.1% 0.014 248)",
         "tonalRamp": [
-          "oklch(15% 0.002 248)",
-          "oklch(25% 0.004 248)",
+          "oklch(15% 0.003 248)",
+          "oklch(25% 0.005 248)",
           "oklch(35% 0.006 248)",
           "oklch(45% 0.008 248)",
           "oklch(55% 0.010 248)",
           "oklch(65% 0.012 248)",
           "oklch(80% 0.014 248)",
-          "oklch(95% 0.006 248)"
+          "oklch(95% 0.003 248)"
         ]
       },
       "out-finale": {
@@ -634,14 +602,14 @@
         "canonical": "#6fa8dc",
         "oklch": "oklch(71.3% 0.097 247)",
         "tonalRamp": [
-          "oklch(15% 0.012 247)",
+          "oklch(15% 0.020 247)",
           "oklch(25% 0.034 247)",
           "oklch(35% 0.048 247)",
           "oklch(45% 0.061 247)",
           "oklch(55% 0.075 247)",
           "oklch(65% 0.089 247)",
-          "oklch(80% 0.085 247)",
-          "oklch(95% 0.032 247)"
+          "oklch(80% 0.068 247)",
+          "oklch(95% 0.017 247)"
         ]
       },
       "out-winner": {
@@ -650,14 +618,14 @@
         "canonical": "#e9cf6a",
         "oklch": "oklch(85.6% 0.125 95)",
         "tonalRamp": [
-          "oklch(15% 0.016 95)",
-          "oklch(25% 0.031 95)",
-          "oklch(35% 0.036 95)",
-          "oklch(45% 0.054 95)",
-          "oklch(55% 0.071 95)",
-          "oklch(65% 0.089 95)",
-          "oklch(80% 0.115 95)",
-          "oklch(95% 0.054 95)"
+          "oklch(15% 0.022 95)",
+          "oklch(25% 0.036 95)",
+          "oklch(35% 0.051 95)",
+          "oklch(45% 0.065 95)",
+          "oklch(55% 0.080 95)",
+          "oklch(65% 0.095 95)",
+          "oklch(80% 0.116 95)",
+          "oklch(95% 0.043 95)"
         ]
       },
       "map-ocean": {
@@ -666,14 +634,14 @@
         "canonical": "#171a1d",
         "oklch": "oklch(21.6% 0.007 248)",
         "tonalRamp": [
-          "oklch(15% 0.003 248)",
+          "oklch(15% 0.005 248)",
           "oklch(25% 0.007 248)",
           "oklch(35% 0.006 248)",
           "oklch(45% 0.005 248)",
           "oklch(55% 0.004 248)",
           "oklch(65% 0.003 248)",
           "oklch(80% 0.002 248)",
-          "oklch(95% 0.001 248)"
+          "oklch(95% 0.000 248)"
         ]
       },
       "map-land": {
@@ -682,8 +650,8 @@
         "canonical": "#2f3438",
         "oklch": "oklch(32.2% 0.010 242)",
         "tonalRamp": [
-          "oklch(15% 0.004 242)",
-          "oklch(25% 0.009 242)",
+          "oklch(15% 0.005 242)",
+          "oklch(25% 0.008 242)",
           "oklch(35% 0.010 242)",
           "oklch(45% 0.008 242)",
           "oklch(55% 0.007 242)",
@@ -696,16 +664,16 @@
         "role": "neutral",
         "displayName": "Selected Land",
         "canonical": "#4d5560",
-        "oklch": "oklch(36.2% 0.032 63)",
+        "oklch": "oklch(44.7% 0.021 256)",
         "tonalRamp": [
-          "oklch(15% 0.011 63)",
-          "oklch(25% 0.027 63)",
-          "oklch(35% 0.032 63)",
-          "oklch(45% 0.028 63)",
-          "oklch(55% 0.024 63)",
-          "oklch(65% 0.019 63)",
-          "oklch(80% 0.012 63)",
-          "oklch(95% 0.004 63)"
+          "oklch(15% 0.007 256)",
+          "oklch(25% 0.012 256)",
+          "oklch(35% 0.016 256)",
+          "oklch(45% 0.021 256)",
+          "oklch(55% 0.017 256)",
+          "oklch(65% 0.013 256)",
+          "oklch(80% 0.007 256)",
+          "oklch(95% 0.002 256)"
         ]
       },
       "map-border": {
@@ -714,14 +682,14 @@
         "canonical": "#555b61",
         "oklch": "oklch(46.8% 0.012 248)",
         "tonalRamp": [
-          "oklch(15% 0.003 248)",
-          "oklch(25% 0.009 248)",
-          "oklch(35% 0.010 248)",
+          "oklch(15% 0.004 248)",
+          "oklch(25% 0.007 248)",
+          "oklch(35% 0.009 248)",
           "oklch(45% 0.012 248)",
-          "oklch(55% 0.011 248)",
-          "oklch(65% 0.009 248)",
-          "oklch(80% 0.007 248)",
-          "oklch(95% 0.002 248)"
+          "oklch(55% 0.010 248)",
+          "oklch(65% 0.008 248)",
+          "oklch(80% 0.005 248)",
+          "oklch(95% 0.001 248)"
         ]
       },
       "graph-edge": {
@@ -730,14 +698,14 @@
         "canonical": "#5b6268",
         "oklch": "oklch(49.2% 0.013 244)",
         "tonalRamp": [
-          "oklch(15% 0.003 244)",
-          "oklch(25% 0.009 244)",
-          "oklch(35% 0.010 244)",
+          "oklch(15% 0.004 244)",
+          "oklch(25% 0.007 244)",
+          "oklch(35% 0.009 244)",
           "oklch(45% 0.012 244)",
-          "oklch(55% 0.012 244)",
-          "oklch(65% 0.010 244)",
-          "oklch(80% 0.007 244)",
-          "oklch(95% 0.002 244)"
+          "oklch(55% 0.011 244)",
+          "oklch(65% 0.009 244)",
+          "oklch(80% 0.005 244)",
+          "oklch(95% 0.001 244)"
         ]
       },
       "ring-selected": {
@@ -887,7 +855,7 @@
       "refersTo": "select-rail",
       "description": "Filter select set into the rail.",
       "html": "<div class=\"ds-rail\"><label class=\"ds-label\">Country<select class=\"ds-select\"><option>Australia</option></select></label></div>",
-      "css": ".ds-rail{background:#181a1d;padding:1.25rem 1.5rem;color:#ecebe6;font-family:var(--font-ui),sans-serif}.ds-label{display:grid;gap:.4rem;font-size:.92rem}.ds-select{padding:.55rem;border-radius:8px;border:1px solid #34383d;background:#0e0f11;color:#ecebe6;font:inherit}.ds-select:focus-visible{outline:2px solid #e3b04a;outline-offset:2px}"
+      "css": ".ds-rail{background:#181a1d;padding:0.9rem 0.75rem;color:#ecebe6;font-family:var(--font-ui),sans-serif}.ds-label{display:grid;gap:.4rem;font-size:.92rem}.ds-select{padding:.55rem;border-radius:8px;border:1px solid #34383d;background:#0e0f11;color:#ecebe6;font:inherit}.ds-select:focus-visible{outline:2px solid #e3b04a;outline-offset:2px}"
     },
     {
       "name": "Slate",

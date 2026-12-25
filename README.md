@@ -4,23 +4,24 @@ A browser dashboard for exploring *The Traitors* across its franchises. It shows
 
 **Live demo:** [ella-vkjb.onrender.com](https://ella-vkjb.onrender.com)
 
-![Desktop view: contestant map for The Traitors Australia](docs/screenshots/ella-desktop.png)
+![Desktop view: the round table in The Traitors UK 1, episode 9, showing who wrote which name](docs/screenshots/ella-desktop.png)
 
 <p align="center">
-  <img src="docs/screenshots/ella-mobile.png" alt="Mobile view: filters and season statistics" width="300">
+  <img src="docs/screenshots/ella-mobile.png" alt="Mobile view: the world map of contestants" width="300">
 </p>
 
-[Watch the demo video](docs/screenshots/ella-demo.mp4) (MP4, 7 MB)
+[Watch the demo video](docs/screenshots/ella-demo.mp4) (MP4, a minute and a half, 6 MB)
 
 ## What you can explore
 
 - **Contestant map**: hometowns plotted per country or season, with click-through profiles
-- **City leaderboard**: which cities produce the most contestants, shown as a chart or a table
-- **Voting analytics**: round-table summary, voting accuracy, and the raw vote log
-- **More analytics**: player timelines and a voting network graph
-- **Filters**: country, season, role (Traitor or Faithful) and outcome (winner, banished, murdered, quit, removed and more)
+- **Cities**: which cities produce the most contestants, shown as a chart or a table
+- **Votes**: every round table, round by round, plus voting accuracy and the vote log
+- **Outcomes, roles, timeline, network and diversity**: how and when players left, how each role fared, one player's game by episode, and who voted for whom
+- **Shareable links**: the address holds the filters, view, round and open player
+- **Filters**: every country at once, or one country, season, role (Traitor or Faithful) and outcome (winner, banished, murdered, quit, removed and more)
 - **Contestant profiles**: role at each point in the game, exit episode, and the source claims behind each fact
-- **22 interface languages**: switch between English and the selected country's own language (for example Dutch, Hungarian, Greek, Hebrew, Hindi or Russian)
+- **23 interface languages**: switch between English and the selected country's own language (for example Dutch, Hungarian, Greek, Hebrew, Hindi or Russian)
 
 Views that hold more than one chart or table are split into sub-tabs, so each one gets the full panel.
 
@@ -124,7 +125,7 @@ git push origin master:release
 ├── public/
 │   ├── index.html
 │   ├── app.js                   # D3 dashboard
-│   ├── i18n.js                  # Interface translations (22 languages)
+│   ├── i18n.js                  # Interface translations (23 languages)
 │   └── styles.css
 ├── test/                        # node:test suites (npm test)
 └── docs/                        # Guides and screenshots

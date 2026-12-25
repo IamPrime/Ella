@@ -22,12 +22,12 @@ Ella is a browser app for exploring *The Traitors* across every franchise. It sh
 Ella claims all three of these with equal weight:
 
 - **Sourced, verified data.** Every fact carries its source, and each season links to the exact Wikipedia revision used. Seasons that fail cross-checks are rejected rather than guessed.
-- **Every franchise in one place.** 35 franchises and 104 seasons, side by side, in 22 interface languages.
+- **Every franchise in one place.** 35 franchises and 104 seasons, side by side, in 23 interface languages.
 - **Vote-level analytics.** Round table votes, traitor-detection accuracy and voting networks.
 
 ## Operating Context
 
-- Users filter by country, season, role (Traitor or Faithful) and outcome, then switch between views: the map, the city leaderboard, voting analytics, outcome funnel, social graph, and more analytics (survival, win rates, eliminations, placements, diversity, player timeline).
+- Users start from every country or filter by country, season, role (Traitor or Faithful) and outcome, then switch between views: Map, Cities, Votes, Outcomes, Roles, Timeline, Network and Diversity. The address holds the view, so it can be shared.
 - Contestant profiles open from the map, tables and graph.
 - The interface switches between English and the selected country's language. Hebrew is right-to-left.
 
@@ -40,7 +40,7 @@ Ella claims all three of these with equal weight:
 
 ## Evidence on Hand
 
-- Real dataset: about 2,000 contestants and 2,700 recorded votes, with a source for each claim.
+- Real dataset: about 2,000 contestants and 3,500 recorded votes, with a source for each claim.
 - Screenshots in `docs/screenshots/`, which predate the current redesign.
 - There are no testimonials, user counts or press. Don't invent any.
 

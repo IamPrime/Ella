@@ -3,10 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ella · The Traitors analytics</title>
+    <title>Ella · The Traitors</title>
+    <meta name="description" content="Every franchise of The Traitors in one place: where each cast came from, how they voted at the round table and how each season ended, with sources." />
+    <meta name="theme-color" content="#121315" />
+    <meta property="og:title" content="Ella · The Traitors, every franchise" />
+    <meta property="og:description" content="Where each cast came from, how they voted at the round table and how each season ended, with sources." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=IBM+Plex+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
@@ -15,9 +20,9 @@
         <h1 id="appTitleText">Ella</h1>
         <p class="subtitle" id="subtitleText">The Traitors, every franchise: where the cast came from and how they voted, with sources.</p>
         <div class="language-header-control">
-          <label class="language-switch" for="languageModeToggle">
+          <label class="language-switch" for="languageModeToggle" hidden>
             <span id="languageLabelText" class="language-label">Language</span>
-            <span id="languageModeEnglishText">English</span>
+            <span lang="en">English</span>
             <input id="languageModeToggle" type="checkbox" checked aria-label="English / Country" aria-describedby="languageSwitchHint" />
             <span id="languageSwitchHint" class="visually-hidden">Show the interface in the country&#39;s language</span>
             <span id="languageModeCountryText">Country</span>
@@ -62,6 +67,7 @@
             <option id="outcomeOptionEliminatedText" value="eliminated">Eliminated before the game</option>
           </select>
         </label>
+        <button type="button" id="clearFiltersBtn" class="ghost-btn" data-clear-filters hidden>Clear filters</button>
         <div class="stats" id="seasonStats"></div>
         <div class="show-context" id="showContext"></div>
         </div>
@@ -70,21 +76,18 @@
 
       <section class="main-display card">
         <nav class="tab-nav" aria-label="Analytics Views">
-          <button id="tabMapBtnText" class="tab-btn active" data-tab="tab-map" type="button" aria-current="true">Contestant Map</button>
-          <button id="tabLeaderboardBtnText" class="tab-btn" data-tab="tab-leaderboard" type="button">City Leaderboard</button>
-          <button id="tabVotingBtnText" class="tab-btn" data-tab="tab-voting" type="button">Voting Analytics</button>
-          <button id="tabOutcomeBtnText" class="tab-btn" data-tab="tab-outcomes" type="button">Outcome Funnel</button>
-          <button id="tabGraphBtnText" class="tab-btn" data-tab="tab-graph" type="button">Social Graph</button>
+          <button id="tabMapBtnText" class="tab-btn active" data-tab="tab-map" type="button" aria-current="true">Map</button>
+          <button id="tabLeaderboardBtnText" class="tab-btn" data-tab="tab-leaderboard" type="button">Cities</button>
+          <button id="tabVotingBtnText" class="tab-btn" data-tab="tab-voting" type="button">Votes</button>
+          <button id="tabOutcomeBtnText" class="tab-btn" data-tab="tab-outcomes" type="button">Outcomes</button>
+          <button id="tabRolesBtnText" class="tab-btn" data-tab="tab-roles" type="button">Roles</button>
+          <button id="tabTimelineBtnText" class="tab-btn" data-tab="tab-timeline" type="button">Timeline</button>
+          <button id="tabGraphBtnText" class="tab-btn" data-tab="tab-graph" type="button">Network</button>
+          <button id="tabDiversityBtnText" class="tab-btn" data-tab="tab-diversity" type="button">Diversity</button>
           <div class="analytics-menu">
             <button id="analyticsMenuBtn" class="tab-btn" type="button" aria-expanded="false" aria-controls="analyticsMenu">More analytics</button>
-            <div id="analyticsMenu" class="analytics-menu-list" hidden>
-              <button id="tabSurvivalBtnText" data-tab="tab-survival" type="button">Role Survival</button>
-              <button id="tabWinRatesBtnText" data-tab="tab-win-rates" type="button">Win Rates</button>
-              <button id="tabEliminationsBtnText" data-tab="tab-eliminations" type="button">Elimination Timeline</button>
-              <button id="tabPlacementsBtnText" data-tab="tab-placements" type="button">Placement Distribution</button>
-              <button id="tabDiversityBtnText" data-tab="tab-diversity" type="button">Geographic Diversity</button>
-              <button id="tabTimelineBtnText" data-tab="tab-timeline" type="button">Player Timeline</button>
-            </div>
+            <!-- app.js moves the tabs that don't fit the row in here. -->
+            <div id="analyticsMenu" class="analytics-menu-list" hidden></div>
           </div>
         </nav>
 
@@ -115,7 +118,7 @@
           <div class="view-header">
             <div>
               <h2 id="leaderboardTitle">Origin City Leaderboard</h2>
-              <p class="hint" id="leaderboardHint">Distribution and ranking of contestant hometowns & residences derived from canonical records.</p>
+              <p class="hint" id="leaderboardHint">Where the cast came from, city by city. Tied cities share a rank.</p>
             </div>
             <label class="rank-by">
               <span id="rankByLabel">Rank by</span>
@@ -131,8 +134,8 @@
             <button type="button" class="subtab-btn active" role="tab" aria-selected="true" aria-controls="leaderboardChart" id="subChartBtn">Chart</button>
             <button type="button" class="subtab-btn" role="tab" aria-selected="false" aria-controls="leaderboardTable" id="subTableBtn">Table</button>
           </div>
-          <div id="leaderboardChart" class="chart-box subpanel active" role="tabpanel"></div>
-          <div id="leaderboardTable" class="table-box subpanel" role="tabpanel"></div>
+          <div id="leaderboardChart" class="chart-box subpanel active" role="tabpanel" tabindex="0" aria-labelledby="subChartBtn"></div>
+          <div id="leaderboardTable" class="table-box subpanel" role="tabpanel" tabindex="0" aria-labelledby="subTableBtn"></div>
           <p id="leaderboardNote" class="hint data-note" hidden></p>
         </div>
 
@@ -140,44 +143,55 @@
         <div id="tab-voting" class="tab-content">
           <div class="view-header">
             <div>
-              <h2 id="votingTitle">Voting Analytics &amp; Sabermetrics</h2>
-              <p class="hint" id="votingHint">Traitor detection accuracy, false accusation rate, and majority alignment metrics derived from roundtables.</p>
+              <h2 id="votingTitle">How they voted</h2>
+              <p class="hint" id="votingHint">Every round table vote, round by round. Choose a round to see who wrote which name.</p>
             </div>
           </div>
           <div class="subtabs" role="tablist">
+            <button type="button" class="subtab-btn" role="tab" aria-selected="false" aria-controls="votingCountries" id="subCountriesBtn" hidden>Countries</button>
             <button type="button" class="subtab-btn active" role="tab" aria-selected="true" aria-controls="roundTableView" id="subRoundTableBtn">Round table</button>
-            <button type="button" class="subtab-btn" role="tab" aria-selected="false" aria-controls="votingSummaryMetrics" id="subSummaryBtn">Summary</button>
             <button type="button" class="subtab-btn" role="tab" aria-selected="false" aria-controls="votingTableContainer" id="subAccuracyBtn">Player accuracy</button>
             <button type="button" class="subtab-btn" role="tab" aria-selected="false" aria-controls="rawVoteLogContainer" id="subVoteLogBtn">Vote log</button>
           </div>
-          <div class="round-table-view subpanel active" id="roundTableView" role="tabpanel"></div>
-          <div class="sabermetrics-summary subpanel" id="votingSummaryMetrics" role="tabpanel"></div>
-          <div id="votingTableContainer" class="table-box subpanel" role="tabpanel"></div>
-          <div id="rawVoteLogContainer" class="table-box subpanel" role="tabpanel"></div>
+          <div id="votingCountries" class="table-box subpanel" role="tabpanel" tabindex="0" aria-labelledby="subCountriesBtn"></div>
+          <div class="round-table-view subpanel active" id="roundTableView" role="tabpanel" tabindex="0" aria-labelledby="subRoundTableBtn"></div>
+          <div id="votingTableContainer" class="table-box subpanel" role="tabpanel" tabindex="0" aria-labelledby="subAccuracyBtn"></div>
+          <div id="rawVoteLogContainer" class="table-box subpanel" role="tabpanel" tabindex="0" aria-labelledby="subVoteLogBtn"></div>
         </div>
 
         <div id="tab-outcomes" class="tab-content">
           <div class="view-header">
             <div>
-              <h2 id="outcomeFunnelTitle">Outcome Funnel</h2>
+              <h2 id="outcomeFunnelTitle">Outcomes</h2>
               <p class="hint" id="outcomeFunnelHint">Compare the filtered cast's starting roles, eliminations, finalists, and winners.</p>
             </div>
           </div>
-          <div id="outcomeFunnelRoot" class="outcome-funnel"></div>
+          <div class="outcome-scroll">
+            <div id="outcomeFunnelRoot" class="outcome-funnel"></div>
+            <h3 id="whenTheyLeftTitle" class="section-title">When they left</h3>
+            <p class="hint" id="whenTheyLeftHint">Players who left in each episode, by how they left. A blank cell means none.</p>
+            <div id="eliminationsRoot" class="table-box" tabindex="0" role="region" aria-labelledby="whenTheyLeftTitle"></div>
+          </div>
         </div>
 
-        <div id="tab-survival" class="tab-content"><div class="view-header"><div><h2 id="survivalTitle">Role Survival Chart</h2><p class="hint" id="survivalHint">Median exit episode by starting role.</p></div></div><div id="survivalRoot" class="analytics-chart"></div></div>
-        <div id="tab-win-rates" class="tab-content"><div class="view-header"><div><h2 id="winRatesTitle">Win-Rate Breakdown</h2><p class="hint" id="winRatesHint">Winning percentage by starting role and franchise.</p></div></div><div id="winRatesRoot" class="analytics-chart"></div></div>
-        <div id="tab-eliminations" class="tab-content"><div class="view-header"><div><h2 id="eliminationsTitle">Elimination Timeline</h2><p class="hint" id="eliminationsHint">Exit outcomes by episode.</p></div></div><div id="eliminationsRoot" class="analytics-chart"></div></div>
-        <div id="tab-placements" class="tab-content"><div class="view-header"><div><h2 id="placementsTitle">Placement Distribution</h2><p class="hint" id="placementsHint">Finishing placements by starting role.</p></div></div><div id="placementsRoot" class="analytics-chart"></div></div>
-        <div id="tab-diversity" class="tab-content"><div class="view-header"><div><h2 id="diversityTitle">Geographic Diversity</h2><p class="hint" id="diversityHint">Distinct contestant cities and regions by season.</p></div></div><div id="diversityRoot" class="analytics-chart"></div></div>
+        <div id="tab-roles" class="tab-content">
+          <div class="view-header">
+            <div>
+              <h2 id="rolesTitle">How each role fared</h2>
+              <p class="hint" id="rolesHint">By season and by the role each player ended with (recruits count as Traitors): players, the median episode they left in, finalists and winners.</p>
+            </div>
+          </div>
+          <div id="rolesRoot" class="table-box" tabindex="0" role="region" aria-labelledby="rolesTitle"></div>
+        </div>
+
+        <div id="tab-diversity" class="tab-content"><div class="view-header"><div><h2 id="diversityTitle">Geographic Diversity</h2><p class="hint" id="diversityHint">Distinct contestant cities and regions by season.</p></div></div><div id="diversityRoot" class="table-box" tabindex="0" role="region" aria-labelledby="diversityTitle"></div></div>
 
         <!-- Tab 4: Player Timeline -->
         <div id="tab-timeline" class="tab-content">
           <div class="view-header">
             <div>
               <h2 id="timelineTitle">Player Journey Timeline</h2>
-              <p class="hint" id="timelineHint">Episode-by-episode chronological gameplay events, shields, accusations, recruitments, and exit paths.</p>
+              <p class="hint" id="timelineHint">Episode by episode, who left and how. Choose a player to follow their own game: role, votes and exit.</p>
             </div>
             <div class="timeline-controls">
               <label><span id="selectPlayerText">Select player</span>
@@ -192,8 +206,9 @@
         <div id="tab-graph" class="tab-content">
           <div class="view-header">
             <div>
-              <h2 id="graphTitle">Social &amp; Voting Network Graph</h2>
-              <p class="hint" id="graphHint">Force-directed network of voter &rarr; target relationships. Drag nodes to explore alliances &amp; rivalries. Scroll/pinch or use the controls to zoom, and drag the background to pan.</p>
+              <h2 id="graphTitle">Who voted for whom</h2>
+              <p class="hint" id="graphHint">Each arrow runs from a voter to the name they wrote; a thicker arrow means more votes. Select a player to pick out their votes and open their profile.</p>
+              <label class="graph-season"><span id="graphSeasonText">Season</span> <select id="graphSeasonSelect"></select></label>
             </div>
             <div class="map-tools">
               <button id="graphZoomInBtn" type="button" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
@@ -210,7 +225,7 @@
 
       <section class="detail card">
         <h2 id="contestantProfileTitle">Contestant Profile</h2>
-        <div id="profilePanel" class="profile-empty">Select a contestant point to view details and sources.</div>
+        <div id="profilePanel" class="profile-empty">Loading contestants…</div>
       </section>
     </main>
 
